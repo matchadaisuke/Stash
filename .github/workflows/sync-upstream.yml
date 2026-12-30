@@ -49,7 +49,7 @@ jobs:
           git ls-tree -r --name-only "$PRE" | grep 'values-ja/' > /tmp/ja-files.txt || true
           git remote add upstream https://github.com/rawnaldclark/Stash.git
           git fetch upstream --tags
-          LATEST="$(git tag -l 'v*' --sort=-creatordate | head -n1)"
+          LATEST="$(gh api repos/rawnaldclark/Stash/releases/latest --jq .tag_name)"
           if [ -z "$LATEST" ]; then
             echo "::error::No upstream v* tag found."
             exit 1
@@ -200,35 +200,6 @@ jobs:
           print(f"Untranslated strings: {total}")
           PYEOF
 
-      - name: Record untranslated strings in an issue
-        if: steps.decide.outputs.release == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          COUNT="$(cat /tmp/untranslated.txt)"
-          TITLE="未翻訳の文字列 (Untranslated strings)"
-          NUM="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
-          if [ "$COUNT" -gt 0 ]; then
-            {
-              echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} の時点で、未翻訳の文字列が **${COUNT}件** あります（英語フォールバックで表示されます）。"
-              echo
-              cat /tmp/untranslated-details.md
-              echo
-              echo "翻訳の追加は別途判断します。このIssueは自動更新されます。"
-            } > /tmp/issue-body.md
-            if [ -n "$NUM" ]; then
-              gh issue edit "$NUM" --body-file /tmp/issue-body.md
-              echo "Updated issue #$NUM"
-            else
-              gh issue create --title "$TITLE" --body-file /tmp/issue-body.md
-            fi
-          elif [ -n "$NUM" ]; then
-            gh issue close "$NUM" --comment "未翻訳が0件になったため閉じます（上流タグ ${{ steps.sync.outputs.upstream_tag }}）。"
-          else
-            echo "No untranslated strings; no issue needed."
-          fi
-
       - name: Publish GitHub Release
         if: steps.decide.outputs.release == 'true'
         env:
@@ -271,3 +242,33 @@ jobs:
             --notes-file /tmp/release-notes.md \
             --prerelease
           echo "Published $TAG with $NAME"
+
+      - name: Record untranslated strings in an issue
+        if: steps.decide.outputs.release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COUNT="$(cat /tmp/untranslated.txt)"
+          TITLE="未翻訳の文字列 (Untranslated strings)"
+          NUM="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ "$COUNT" -gt 0 ]; then
+            {
+              echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} の時点で、未翻訳の文字列が **${COUNT}件** あります（英語フォールバックで表示されます）。"
+              echo
+              cat /tmp/untranslated-details.md
+              echo
+              echo "翻訳の追加は別途判断します。このIssueは自動更新されます。"
+            } > /tmp/issue-body.md
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file /tmp/issue-body.md
+              echo "Updated issue #$NUM"
+            else
+              gh issue create --title "$TITLE" --body-file /tmp/issue-body.md
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "未翻訳が0件になったため閉じます（上流タグ ${{ steps.sync.outputs.upstream_tag }}）。"
+          else
+            echo "No untranslated strings; no issue needed."
+          fi
