@@ -1,0 +1,1937 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › Library & Storage: "Export for Stash on the web" (the web player's library file). -->
+    <string name="web_library_export_title">ウェブ版Stash</string>
+    <string name="web_library_export_subtitle">ウェブプレーヤーで「設定 › あなたのライブラリ › インポート」を開いてください</string>
+    <string name="web_library_export_button">ウェブ版Stash向けにエクスポート</string>
+    <string name="web_library_export_working_title">ライブラリをエクスポート中</string>
+    <string name="web_library_export_done_title">ウェブ版で使えます</string>
+    <!-- %1$s likes, %2$s playlists, %3$s plays: the three counts below. -->
+    <string name="web_library_export_done_body">%1$s、%2$s、%3$sを保存しました。ウェブ版Stashを開き、「設定 › あなたのライブラリ」でこのファイルをインポートしてください。</string>
+    <plurals name="web_library_export_likes">
+        <item quantity="other">いいね%d件</item>
+    </plurals>
+    <plurals name="web_library_export_playlists">
+        <item quantity="other">プレイリスト%d件</item>
+    </plurals>
+    <plurals name="web_library_export_plays">
+        <item quantity="other">再生%d回</item>
+    </plurals>
+    <string name="web_library_export_failed_title">エクスポートできませんでした</string>
+    <string name="web_library_export_failed_body">ファイルを書き込めませんでした。もう一度お試しいただくか、別の保存先を選んでください。</string>
+    <string name="web_library_export_ok">OK</string>
+    <string name="web_library_import_button">ウェブ版Stashからインポート</string>
+    <!-- %1$s: the browser's name ("Chrome on Windows"). -->
+    <string name="web_library_sent_title">送信しました</string>
+    <!-- %1$s the browser, %2$s likes, %3$s playlists, %4$s plays. -->
+    <string name="web_library_sent_body">%2$s、%3$s、%4$sを%1$sに送信しました。追加する前に、そちらで確認が表示されます。</string>
+    <!-- Settings > About -->
+    <string name="settings_about_title">情報とヘルプ</string>
+    <string name="settings_diagnostics_section">診断</string>
+    <string name="settings_share_latest_crash">最新のクラッシュレポートを共有</string>
+    <string name="settings_attach_most_recent_crash">直近のクラッシュをバグ報告に添付</string>
+    <string name="settings_no_recent_crashes">最近のクラッシュはありません。</string>
+    <string name="settings_no_crash_report_toast">共有できるクラッシュレポートがありません。</string>
+    <string name="settings_crash_report_subject">Stash クラッシュレポート</string>
+    <string name="settings_share_crash_report_chooser">クラッシュレポートを共有</string>
+    <string name="settings_no_app_share_report_toast">レポートを共有できるアプリがありません。</string>
+    <string name="settings_share_diagnostics_bundle">診断情報を共有</string>
+    <string name="settings_bundle_recent_logs">ログと接続状態（パスワードは含まれません）</string>
+    <string name="settings_share_diagnostics">診断情報を共有</string>
+    <string name="settings_help_section">ヘルプ</string>
+    <string name="settings_about_section">情報</string>
+    <string name="settings_update_on_latest">最新バージョンです（%1$s）</string>
+    <string name="settings_update_available">アップデートがあります: %1$s</string>
+    <!-- The update sheet (UpdateSheet.kt). Header: "Update available", "Stash 0.9.123", "You have 0.9.122 · 174 MB". -->
+    <string name="update_sheet_eyebrow">アップデートがあります</string>
+    <string name="update_sheet_title">Stash %1$s</string>
+    <string name="update_sheet_you_have">現在のバージョン: %1$s</string>
+    <!-- Under the highlights: what else is in the notes, e.g. "+4 new · 4 improvements · 10 fixes", opening them all. -->
+    <string name="update_sheet_more_new">新機能 +%1$d件</string>
+    <plurals name="update_sheet_improvements">
+        <item quantity="other">改善%1$d件</item>
+    </plurals>
+    <plurals name="update_sheet_fixes">
+        <item quantity="other">修正%1$d件</item>
+    </plurals>
+    <string name="update_sheet_all_notes">リリースノートをすべて見る</string>
+    <string name="update_sheet_notes_on_github">GitHubで全文を見る</string>
+    <string name="update_sheet_update_now">今すぐアップデート</string>
+    <string name="update_sheet_later">あとで</string>
+    <string name="update_sheet_skip">このバージョンをスキップ</string>
+    <string name="update_sheet_hide">非表示</string>
+    <string name="update_sheet_close">閉じる</string>
+    <string name="update_sheet_downloading">ダウンロード中…</string>
+    <string name="update_sheet_downloading_pct">ダウンロード中… %1$d%%</string>
+    <!-- "82 of 174 MB": the megabytes downloaded so far, then the whole size. -->
+    <string name="update_sheet_progress">%2$s中 %1$d</string>
+    <string name="update_sheet_downloading_note">そのままStashを使えます。ダウンロードが終わるとアップデートがインストールされます。</string>
+    <string name="update_sheet_installing">まもなく完了します。Androidで確認が表示されたら「アップデート」をタップしてください。</string>
+    <string name="update_sheet_ready">ダウンロードと確認が完了しました。「今すぐインストール」をタップし、Androidで確認が表示されたら「アップデート」をタップしてください。</string>
+    <string name="update_sheet_install_now">今すぐインストール</string>
+    <string name="update_sheet_permission_title">あと1手順だけ（今回のみ）</string>
+    <string name="update_sheet_permission_step_1">「設定を開く」をタップしてください。</string>
+    <string name="update_sheet_permission_step_2">「この提供元を許可する」をオンにしてください。</string>
+    <string name="update_sheet_permission_step_3">ここに戻ってください。アップデートが再開します。</string>
+    <string name="update_sheet_open_settings">設定を開く</string>
+    <string name="update_sheet_try_again">もう一度試す</string>
+    <string name="update_sheet_github">GitHubからダウンロード</string>
+    <string name="update_failed_not_an_update">このダウンロードはStashのアップデートではないため、何もインストールされませんでした。</string>
+    <string name="update_failed_already_newer">このバージョンまたはそれより新しいバージョンがすでにインストールされています。</string>
+    <string name="update_failed_download">ダウンロードが中断されました。接続を確認して、もう一度お試しください。</string>
+    <string name="update_failed_install">Androidでアップデートをインストールできませんでした。もう一度お試しいただくか、GitHubからダウンロードしてください。</string>
+    <string name="settings_update_see_releases">リリースを見る</string>
+    <string name="settings_update_check_failed">アップデートを確認できませんでした。しばらくしてからもう一度お試しください</string>
+    <string name="settings_version_label">バージョン</string>
+    <string name="settings_license_label">ライセンス</string>
+    <string name="settings_album_art_credit">アルバムアート</string>
+    <string name="settings_album_art_credit_detail">裏表紙や内側のページはCover Art ArchiveとDiscogsから取得しています。本アプリはDiscogsのAPIを使用していますが、Discogsとの提携・後援・推奨関係はありません。「Discogs」はZink Media, LLCの商標です。</string>
+    <string name="settings_open_source_notices">オープンソースの表示</string>
+    <string name="settings_open_source_notices_detail">チューニングにはSignalsmith StretchとSignalsmith Linear（MITライセンス）を使用しています。ALACファイルはFFmpeg（GPL v3）で再生します。</string>
+    <string name="settings_open_source_notices_close">閉じる</string>
+    <string name="settings_checking_updates_toast">アップデートを確認中…</string>
+    <string name="settings_checking_updates">確認中…</string>
+    <string name="settings_check_updates">アップデートを確認</string>
+
+    <!-- Settings > Hub -->
+    <string name="settings_playback_title">再生</string>
+    <string name="settings_audio_quality_title">オーディオと音質</string>
+    <string name="settings_accounts_sync_title">アカウントと同期</string>
+    <string name="settings_library_storage_title">ライブラリとストレージ</string>
+    <string name="settings_appearance_title">外観</string>
+    <string name="settings_search_no_results">「%1$s」に一致する設定がありません</string>
+    <string name="settings_search_placeholder">設定を検索</string>
+    <string name="settings_search_clear">検索をクリア</string>
+    <string name="settings_search_online_or_offline">オンラインとオフライン</string>
+    <string name="settings_search_sync_your_likes">いいねを同期</string>
+    <!-- Settings search's name for Library & Storage › Your record › "Use your record in mixes" (the row's own words). -->
+    <string name="settings_search_record_in_mixes">再生記録をミックスに使う</string>
+
+    <!-- Settings > Support Banner -->
+    <string name="settings_support_title">Stashを応援</string>
+    <string name="settings_support_subtitle">Stashは無料で、ボランティアが開発しています。役に立ったら、プロジェクトの応援をご検討ください。</string>
+    <string name="settings_support_donate">寄付する</string>
+    <string name="settings_donate_sheet_title">Stashを応援</string>
+    <string name="settings_donate_sheet_thanks">Stashは無料です。継続のご支援ありがとうございます。</string>
+    <string name="settings_donate_role_owner">Stashの作者、メイン開発者</string>
+    <string name="settings_donate_role_codev">Stashの共同開発者</string>
+    <string name="settings_donate_kofi">Ko-fi</string>
+    <string name="settings_donate_paypal">PayPal</string>
+    <string name="settings_donate_sponsors">GitHub Sponsors</string>
+    <string name="settings_donate_upi">UPI（インド）</string>
+    <string name="settings_donate_upi_hint">UPIはインドの支援者向けです。</string>
+    <string name="settings_support_star_button">スター</string>
+    <string name="settings_support_star">スター</string>
+    <string name="settings_support_tagline">Stashの運営と更新、サーバーとホスティングの費用に充てられます。</string>
+    <string name="settings_support_goal">今月 %2$s中 %1$s</string>
+    <string name="settings_support_thanks_title">Stashを応援いただきありがとうございます</string>
+    <string name="settings_support_thanks_line">支援者特典として、Tidalが無制限になっています。</string>
+    <string name="settings_support_donate_again">もう一度寄付する</string>
+    <string name="settings_about_star">GitHubでStashにスターを付ける</string>
+    <string name="settings_about_star_detail">github.com/rawnaldclark/Stash</string>
+
+    <!-- Settings > Accounts & Sync -->
+    <string name="settings_accounts_connections_section">接続</string>
+    <string name="settings_yt_music_error_title">YouTube Music</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_cancel">キャンセル</string>
+    <string name="settings_enable">有効にする</string>
+    <string name="settings_disable">無効にする</string>
+    <string name="settings_discord_risk_title">Discordに接続する前に</string>
+    <string name="settings_discord_risk_body">Discordには、スマホアプリからステータスを設定する公式の方法がありません。そのためStashはあなたとしてログインし、アカウント自身のセッションを使います。Discordの規約ではこれはセルフボットとみなされ、アカウントへの措置が認められています。\n\n取り締まりの対象は主にスパムで、ステータスの更新ではないため、可能性は低いと考えられます。ただし、あなたのアカウントなので、判断はお任せします。\n\n接続を解除するとステータスが消去され、このスマホからトークンが削除されます。</string>
+    <string name="settings_discord_risk_connect">それでも接続</string>
+    <string name="settings_discord_finish_connecting">接続を完了</string>
+    <!-- Settings > Accounts > Discord Login & Token -->
+    <string name="settings_discord_signin_title">Discordにログイン</string>
+    <string name="settings_discord_paste_token_action">トークンを貼り付け</string>
+    <string name="settings_login_successful_connecting">ログインしました。接続中…</string>
+    <string name="settings_signin_blocked_question">ログインがブロックされた、またはうまくいきませんか？</string>
+    <string name="settings_discord_paste_token_instead">代わりにトークンを貼り付け</string>
+    <string name="settings_discord_connect_dialog_title">Discordに接続</string>
+    <string name="settings_discord_token_instructions">Discordアカウントのトークンを貼り付けてください（DevTools → Application → Local Storage → discord.com → 「token」）。</string>
+    <string name="settings_discord_token_label">トークン</string>
+
+    <!-- Settings > Accounts > Spotify Login & Cookie -->
+    <string name="settings_spotify_signin_title">Spotifyにログイン</string>
+    <string name="settings_spotify_paste_cookie_action">Cookieを貼り付け</string>
+    <string name="settings_spotify_paste_cookie_instead">代わりにCookieを貼り付け</string>
+    <string name="settings_spotify_connect_dialog_title">Spotifyに接続</string>
+    <string name="settings_spotify_cookie_dialog_desc">実際のブラウザでSpotifyにログインし、sp_dc Cookieを貼り付けてください。Spotifyのボットチェックでアプリ内ログインがブロックされる場合でも使えます。</string>
+    <string name="settings_spotify_how_to_get_cookie">sp_dc Cookieの取得方法:</string>
+    <string name="settings_spotify_how_to_get_cookie_steps">パソコンが一番簡単です:\n1. open.spotify.comを開いてログイン\n2. F12 → Application → Cookies\n3. 「sp_dc」の値をコピー\n\nスマホでは、Cookieを表示できるブラウザ（FirefoxのアドオンやCookie表示アプリなど）を使ってください。</string>
+    <string name="settings_spotify_cookie_label">sp_dc Cookie</string>
+    <string name="settings_spotify_cookie_placeholder">sp_dc Cookieをここに貼り付け</string>
+    <string name="settings_spotify_username_label">Spotifyユーザー名（任意）</string>
+    <string name="settings_spotify_username_placeholder">Spotifyユーザー名</string>
+    <string name="settings_spotify_username_hint">spotify.com/account の「ユーザー名」で確認できます</string>
+    <string name="settings_spotify_other_account_title">別のSpotifyアカウントです</string>
+    <string name="settings_spotify_other_account_body">Stashは%1$sとしてSpotifyに接続されていますが、%2$sとしてログインしました。%1$sを再接続するには、%1$sのメールアドレスまたはGoogleアカウントでもう一度ログインしてください。%2$sに切り替えるには、先にSpotifyカードの「接続解除」をタップしてください。</string>
+    <string name="settings_spotify_other_account_body_unnamed">Stashは%1$sとしてSpotifyに接続されていますが、別のアカウントでログインしました。%1$sを再接続するには、%1$sのメールアドレスまたはGoogleアカウントでもう一度ログインしてください。アカウントを切り替えるには、先にSpotifyカードの「接続解除」をタップしてください。</string>
+
+    <string name="settings_spotify_others_read_only">読み取り専用: いいねは%1$sに付きます</string>
+    <string name="settings_spotify_others_read_only_unnamed">読み取り専用</string>
+    <string name="settings_spotify_others_signed_out">ログアウトしています。同期を続けるにはもう一度ログインしてください。</string>
+    <string name="settings_spotify_others_sign_in_again">もう一度ログイン</string>
+    <string name="settings_spotify_others_open">設定を開く</string>
+    <string name="settings_spotify_others_add_title">別のSpotifyアカウントを追加</string>
+    <string name="settings_spotify_others_add_subtitle">Stashがそのプレイリストと高く評価した曲を読み取ります。いいねは引き続き%1$sに付きます。</string>
+    <string name="settings_spotify_others_add_subtitle_unnamed">Stashがそのプレイリストと高く評価した曲を読み取ります。</string>
+    <string name="settings_spotify_others_add_signin_title">Spotifyアカウントを追加</string>
+    <string name="settings_spotify_others_google_hint">「Googleで続行」は、もう一方のSpotifyアカウントが別のGoogleアカウントを使っている場合のみ使ってください。それ以外はメールアドレスでログインしてください。</string>
+    <string name="settings_spotify_others_again_hint">前回と同じメールアドレスまたはGoogleアカウントで、%1$sとしてログインしてください。</string>
+    <string name="settings_spotify_others_error_invalid">ログインできませんでした。もう一度お試しください。</string>
+    <string name="settings_spotify_others_error_not_saved">このスマホで完了できませんでした。もう一度お試しください。</string>
+    <string name="settings_spotify_others_already_connected_title">すでに接続されています</string>
+    <string name="settings_spotify_others_already_connected_body">これは%1$sで、Stashがすでに接続しているSpotifyアカウントです。別のアカウントを追加するには、異なるアカウントでログインしてください。「Googleで続行」でそのまま再ログインしてしまう場合は、もう一方のアカウントのメールアドレスを使ってください。</string>
+    <string name="settings_spotify_others_already_connected_body_unnamed">これはStashがすでに接続しているSpotifyアカウントです。別のアカウントを追加するには、異なるアカウントでログインしてください。「Googleで続行」でそのまま再ログインしてしまう場合は、もう一方のアカウントのメールアドレスを使ってください。</string>
+    <string name="settings_spotify_others_unidentified_title">アカウントを特定できませんでした</string>
+    <string name="settings_spotify_others_unidentified_body">Spotifyがどのアカウントかを示さなかったため、Stashでは他のアカウントと区別できません。しばらくしてからもう一度お試しください。</string>
+    <string name="settings_spotify_others_main_unchecked_title">このアカウントを確認できませんでした</string>
+    <string name="settings_spotify_others_main_unchecked_body">接続中のSpotifyアカウント%1$sと照合できなかったため、何も保存されませんでした。しばらくしてからもう一度お試しいただくか、先に%1$sを再接続してください。</string>
+    <string name="settings_spotify_others_main_unchecked_body_unnamed">接続中のSpotifyアカウントと照合できなかったため、何も保存されませんでした。しばらくしてからもう一度お試しいただくか、先にそのアカウントを再接続してください。</string>
+    <string name="settings_spotify_others_different_body">別のSpotifyアカウントです。%1$sの同期を続けるには、前回と同じメールアドレスまたはGoogleアカウントで%1$sとしてログインしてください。</string>
+    <string name="settings_spotify_others_full_title">これ以上アカウントを追加できません</string>
+    <string name="settings_spotify_others_full_body">Stashが同期できる他のSpotifyアカウントは最大%1$d件です。追加するには、どれか1件を削除してください。</string>
+    <string name="settings_spotify_others_name_title">このアカウントに名前を付ける</string>
+    <string name="settings_spotify_others_rename_title">名前を変更</string>
+    <string name="settings_spotify_others_name_hint">このスマホのStashのカードにだけ表示されます。</string>
+    <string name="settings_spotify_others_name_skip">スキップ</string>
+    <string name="settings_spotify_others_sync_now_title">今すぐ同期しますか？</string>
+    <string name="settings_spotify_others_sync_now_body">%1$sのプレイリストと高く評価した曲を今すぐ取り込むか、次回の同期で取り込んでください。</string>
+    <string name="settings_spotify_others_sync_now">今すぐ同期</string>
+    <string name="settings_spotify_others_sync_later">あとで</string>
+    <string name="settings_spotify_others_name_row">名前</string>
+    <string name="settings_spotify_others_sync_label">このアカウントから同期</string>
+    <string name="settings_spotify_others_playlists_title">プレイリスト</string>
+    <string name="settings_spotify_others_playlists_subtitle">自分のプレイリストとフォロー中のプレイリスト</string>
+    <string name="settings_spotify_others_liked_title">高く評価した曲</string>
+    <string name="settings_spotify_others_liked_subtitle">Spotifyの他の高く評価した曲と一緒に表示されます</string>
+    <string name="settings_spotify_others_albums_title">保存済みアルバム</string>
+    <string name="settings_spotify_others_albums_subtitle">ライブラリ › アルバムに表示</string>
+    <string name="settings_spotify_others_mixes_title">ミックス</string>
+    <string name="settings_spotify_others_mixes_subtitle">Daily Mix、Discover Weeklyなど。オフにすると、ホームに同じものが2つ表示されなくなります。</string>
+    <string name="settings_spotify_others_remove">%1$sを削除</string>
+    <string name="settings_spotify_others_remove_title">%1$sを削除しますか？</string>
+    <string name="settings_spotify_others_remove_body">このスマホで%1$sからログアウトし、そのプレイリスト、アルバム、高く評価した曲をライブラリから取り除きます。ダウンロード済みの曲はこのスマホに残ります。\n\n%1$sをいつでも追加し直せば、プレイリストが戻ります。</string>
+    <string name="settings_spotify_others_remove_confirm">削除</string>
+    <string name="settings_spotify_others_signed_in_again">%1$sに再ログインしました。</string>
+    <string name="settings_spotify_others_removed">%1$sを削除しました。ダウンロード済みの曲はこのスマホに残ります。</string>
+    <string name="settings_spotify_others_already_removed">そのアカウントはすでに削除されています。</string>
+    <string name="settings_spotify_others_not_removed">このスマホで%1$sからログアウトできなかったため、削除されませんでした。もう一度お試しください。</string>
+    <string name="settings_spotify_others_remove_unfinished">%1$sの削除を完了できませんでした。もう一度削除して完了してください。</string>
+    <string name="settings_spotify_others_added_first_sync">%1$sを追加しました。その音楽は初回の同期で取り込まれます。</string>
+    <string name="settings_spotify_others_syncing">同期中です。</string>
+    <string name="settings_spotify_disconnect_all_title">すべてのSpotifyアカウントの接続を解除しますか？</string>
+    <string name="settings_spotify_disconnect_all_body">このスマホですべてのSpotifyアカウント（%1$s）からログアウトし、同期を停止します。他のアカウントのプレイリストはライブラリから消え、ダウンロード待ちのSpotifyの曲はキューから外れます。\n\nダウンロード済みの曲はこのスマホに残ります。</string>
+    <string name="settings_spotify_disconnect_all_confirm">すべて接続解除</string>
+    <string name="settings_spotify_disconnect_stopped_title">Spotifyはまだ接続されています</string>
+    <string name="settings_spotify_disconnect_stopped_body">このスマホで%1$sからログアウトできなかったため、Spotifyは接続されたままです。もう一度お試しください。</string>
+    <string name="settings_spotify_disconnect_stopped_body_unnamed">このスマホで他のSpotifyアカウントからログアウトできなかったため、Spotifyは接続されたままです。もう一度お試しください。</string>
+    <string name="settings_spotify_already_other_title">すでに追加されています</string>
+    <string name="settings_spotify_already_other_body">%1$sはすでに他のSpotifyアカウントの1つです。ここに接続し直すには、先に%1$sを削除してから接続してください。</string>
+
+    <!-- Settings > Accounts > YouTube Login & Fallbacks -->
+    <string name="settings_youtube_signin_title">YouTube Musicにログイン</string>
+    <string name="settings_youtube_paste_cookie_action">Cookieを貼り付け</string>
+    <string name="settings_youtube_connect_dialog_title">YouTube Musicに接続</string>
+    <string name="settings_youtube_cookie_dialog_desc">YouTube MusicのCookieを貼り付けて接続してください。</string>
+    <string name="settings_youtube_how_to_get_cookies">Cookieの取得方法:</string>
+    <string name="settings_youtube_how_to_get_cookies_steps">1. プライベート／シークレットウィンドウを開く\n2. music.youtube.comにアクセスしてログイン\n3. F12を押してDevToolsを開く\n4. Networkタブで任意のリクエストをクリック\n5. Request Headersの「Cookie」を探す\n6. Cookieの値全体をコピー\n\n含まれる必要があります: SAPISID、LOGIN_INFO、SID</string>
+    <string name="settings_youtube_cookie_label">Cookie</string>
+    <string name="settings_youtube_cookie_placeholder">Cookieをここに貼り付け</string>
+    <string name="settings_lastfm_connect_first">先にLast.fmに接続してください。</string>
+    <string name="settings_lastfm_reach_error">Last.fmに接続できませんでした。再生記録はキューのまま残り、あとで送信されます。</string>
+    <string name="settings_lastfm_no_new_scrobbles">送信する新しいスクロブルがありません。</string>
+    <plurals name="settings_lastfm_scrobbles_sent">
+        <item quantity="other">スクロブル%d件をLast.fmに送信しました。</item>
+    </plurals>
+
+    <!-- Settings > Accounts > AccountConnectionCard -->
+    <string name="settings_account_reconnect">再接続</string>
+    <string name="settings_account_disconnect">接続解除</string>
+    <string name="settings_account_not_connected">未接続</string>
+    <string name="settings_like_mirror_row_title">%1$sでもいいねする</string>
+    <string name="settings_like_mirror_lastfm_title">Last.fmでもお気に入りにする</string>
+    <string name="settings_like_mirror_row_subtitle">今後Stashでハートを付けた曲</string>
+    <string name="settings_like_status_up_to_date">最新です</string>
+    <string name="settings_like_status_waiting">%1$d件待機中</string>
+    <string name="settings_like_status_offline">接続待ち %1$d件</string>
+    <string name="settings_like_status_retrying">%1$d件待機中 · 再試行中</string>
+    <string name="settings_like_status_needs_you">直近のエラー: %1$s · タップして再試行</string>
+    <string name="settings_like_error_signed_out">ログインの有効期限切れ</string>
+    <string name="settings_like_error_rate_limited">リクエストが多すぎます</string>
+    <string name="settings_like_error_refused">受け付けられませんでした</string>
+    <string name="settings_like_error_offline">接続がありません</string>
+    <string name="settings_listenbrainz_dialog_title">ListenBrainzに接続</string>
+    <string name="settings_scrobbles_send_now">今すぐ送信</string>
+    <plurals name="settings_scrobbles_waiting">
+        <item quantity="other">送信待ちの再生%d回分</item>
+    </plurals>
+    <string name="settings_account_connect">接続</string>
+
+    <!-- Settings > Accounts > DisconnectAccountDialog -->
+    <string name="settings_disconnect_account_title">%1$sの接続を解除しますか？</string>
+    <string name="settings_disconnect_account_body">このスマホで%1$sからログアウトし、同期を停止します。ダウンロード待ちの%1$sの曲はキューから外れます。\n\nダウンロード済みの曲はライブラリに残り、いつでも再接続できます。</string>
+    <string name="settings_disconnect_spotify_refresh_note">Spotifyは更新モードで同期しています。次に別のアカウントを接続すると、その初回同期でこのアカウントのプレイリストがStashから取り除かれます。同期履歴の「前回の同期を取り消す」で戻せます（次回の同期が実行されるまで）。</string>
+
+    <!-- Settings > Accounts > LikeMirrorWarningDialog -->
+    <string name="settings_like_mirror_warning_title">いいねを%1$sにも反映しますか？</string>
+    <string name="settings_like_mirror_risk_body">Stashで曲にハートを付けると%1$sでもいいねが付き、ハートを外すとそのいいねも外れます。ただし、もともと付いていたいいねは外れません。反映されるのは今後追加するいいねだけです。\n\nこれは公式APIではなく、%1$sのウェブプレーヤーが使う非公開エンドポイントを使います。いつ動作しなくなってもおかしくなく、まれに非公式なアクセスでアカウントにフラグが立つ場合があります。</string>
+    <string name="settings_like_mirror_warning_confirm">理解しました</string>
+
+    <!-- Settings > Accounts > YouTubeProfileSheet -->
+    <string name="settings_youtube_profile_title">プロフィール</string>
+    <string name="settings_youtube_profile_default">あなたのアカウント</string>
+    <string name="settings_youtube_profile_subtitle">Stashがライブラリを同期するプロフィール</string>
+    <string name="settings_youtube_profile_sheet_title">音楽があるのはどのプロフィールですか？</string>
+    <string name="settings_youtube_profile_sheet_desc">GoogleアカウントのYouTubeプロフィールです。Stashは選んだものを同期します。</string>
+    <string name="settings_youtube_profile_load_failed">プロフィールを読み込めませんでした</string>
+    <string name="settings_youtube_profile_enter_id_button">プロフィールが表示されませんか？IDを入力</string>
+    <string name="settings_youtube_profile_enter_id_desc">myaccount.google.com/brandaccounts でプロフィールを開き、アドレスの番号をコピーしてください。</string>
+    <string name="settings_youtube_profile_brand_id_label">ブランドアカウントID</string>
+    <string name="settings_youtube_profile_brand_account">ブランドアカウント</string>
+    <string name="settings_youtube_profile_in_use_desc">使用中</string>
+    <string name="settings_youtube_profile_use_button">このプロフィールを使う</string>
+    <string name="settings_yt_sync_title">再生をYouTube Musicの履歴に追加</string>
+    <string name="settings_yt_sync_retry">YouTube同期を再試行</string>
+    <string name="settings_yt_status_up_to_date">最新です</string>
+    <string name="settings_yt_status_pending">保留中 %1$d件</string>
+    <string name="settings_yt_status_pending_offline">保留中 %1$d件 · YouTube Musicに接続できません</string>
+    <string name="settings_yt_status_auth_failed">YouTube Musicとの接続が切れました。再接続してください</string>
+    <string name="settings_yt_status_protocol_broken">エラーのため無効です。次回のアップデートで再び有効になります</string>
+    <string name="settings_yt_status_disabled">オフ</string>
+    <string name="settings_yt_sync_dialog_title">再生をYouTube Musicの履歴に追加しますか？</string>
+    <string name="settings_yt_sync_dialog_body">Stashで聴き終えた曲がYouTube Musicの履歴に表示され、おすすめがそこから学習します。</string>
+    <string name="settings_yt_sync_dialog_risk_body">これは非公式のYouTubeエンドポイントを使います。動作しなくなる可能性があり、YouTubeにアカウントのレート制限をかけられる可能性もわずかにあります。Stashはエラーを検知すると自動で停止します。</string>
+
+    <!-- Settings > Accounts > LastFmSection -->
+    <string name="settings_lastfm_waiting_approval_body">last.fmでStashを承認してから「完了」をタップしてください。</string>
+    <string name="settings_lastfm_finish_connecting">完了</string>
+    <string name="settings_lastfm_connected_as">%1$sとして接続中</string>
+    <string name="settings_lastfm_first_artist_only_title">最初のアーティストだけスクロブル</string>
+    <string name="settings_lastfm_first_artist_only_desc">コラボ曲はメインアーティストに数えられます。</string>
+    <string name="settings_lastfm_syncing">同期中…</string>
+
+    <!-- Settings > Accounts > ListenBrainzSection -->
+    <string name="settings_listenbrainz_title">ListenBrainz</string>
+    <string name="settings_listenbrainz_paste_token">listenbrainz.org/profile のユーザートークンを貼り付けてください。再生は今後分から送信されます。</string>
+    <string name="settings_listenbrainz_user_token_label">ユーザートークン</string>
+    <string name="settings_listenbrainz_validating">トークンを確認中…</string>
+    <string name="settings_listenbrainz_connected">接続済み</string>
+    <string name="settings_listenbrainz_now_playing_title">再生中の曲を表示</string>
+    <string name="settings_listenbrainz_weekly_jams">Weekly Jams</string>
+    <string name="settings_listenbrainz_weekly_exploration">Weekly Exploration</string>
+    <string name="settings_listenbrainz_daily_jams">Daily Jams</string>
+    <string name="settings_listenbrainz_playlist">ListenBrainzプレイリスト</string>
+    <string name="settings_listenbrainz_weekly_open">開く</string>
+    <string name="settings_listenbrainz_weekly_loading">週間プレイリストを探しています…</string>
+    <string name="settings_listenbrainz_weekly_none_yet">ListenBrainzは、約1週間分の再生記録が集まるとWeekly JamsとWeekly Explorationを作成します。</string>
+    <string name="settings_listenbrainz_weekly_unavailable">週間プレイリストを読み込めませんでした。</string>
+    <string name="settings_listenbrainz_weekly_retry">もう一度試す</string>
+
+    <!-- Settings > Common / Reusable components -->
+    <string name="settings_back">戻る</string>
+    <string name="settings_reset">リセット</string>
+    <string name="settings_beta">ベータ</string>
+    <string name="settings_dismiss">閉じる</string>
+    <string name="settings_close">閉じる</string>
+    <string name="settings_done">完了</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_retry">再試行</string>
+
+    <!-- Settings > Appearance -->
+    <string name="settings_theme_system">システム</string>
+    <string name="settings_home_section">ホーム</string>
+    <string name="settings_home_mixes_section">ミックス</string>
+    <string name="settings_mix_rotation_title">ミックスを入れ替え</string>
+    <string name="settings_mix_rotation_off">オフ</string>
+    <string name="settings_mix_rotation_daily">毎日</string>
+    <string name="settings_mix_rotation_3_days">3日ごと</string>
+    <string name="settings_mix_rotation_weekly">毎週</string>
+    <string name="settings_mix_rotation_footer">「あなた向け」と「ムードと年代」は、午前0時に別のミックスを前面に出します。オフの場合は新しい順です。</string>
+    <string name="settings_unplayed_mixes_first_title">未再生のミックスを先に</string>
+    <string name="settings_unplayed_mixes_first_subtitle">ほとんど再生していないミックスが先頭に来ます</string>
+    <string name="settings_home_mixes_favorite_hint">ホームでミックスを長押しするとお気に入りにできます。お気に入りは常に先頭に来ます。</string>
+    <string name="settings_home_layout_summary">%2$dセクション中 %1$dセクションを表示中</string>
+    <string name="settings_language_section">言語</string>
+    <string name="settings_language_title">アプリの言語</string>
+    <string name="settings_language_system_default">システムのデフォルト</string>
+    <string name="settings_theme_section">テーマ</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_display_size_section">表示サイズ</string>
+    <string name="settings_ui_scale_title">UIスケール</string>
+    <string name="settings_ui_scale_subtitle">アプリ全体の文字とレイアウトのサイズ</string>
+    <string name="settings_amoled_title">ピュアブラック（AMOLED）</string>
+    <string name="settings_amoled_subtitle">ダークテーマで背景を黒にします</string>
+    <string name="settings_album_colours_title">アルバムカラー</string>
+    <string name="settings_album_colours_subtitle">ボタン、スイッチ、ハイライトが再生中の曲の色になります</string>
+    <string name="settings_album_colours_follow">曲に合わせる</string>
+    <string name="settings_album_colours_neutral">ニュートラル</string>
+    <string name="settings_now_playing_section">再生中</string>
+    <string name="settings_ambient_motion_title">アンビエントモーション</string>
+    <string name="settings_ambient_motion_subtitle">再生中画面の背景で色が動きます</string>
+    <string name="settings_cycle_album_art_title">アルバムアートを切り替え</string>
+    <string name="settings_cycle_album_art_subtitle">アルバムの裏表紙や内側があれば、ゆっくり表示します</string>
+    <string name="settings_discogs_art_title">Discogsのアート</string>
+    <string name="settings_discogs_art_subtitle">Cover Art Archiveにない裏表紙や内側のページをDiscogsで補います。画像はユーザー投稿のため、画質が低いものもあります。</string>
+    <string name="settings_title_align_title">タイトルの配置</string>
+    <string name="settings_title_align_center">中央</string>
+    <string name="settings_title_align_left">左</string>
+    <string name="settings_title_button_title">タイトルの横のボタン</string>
+    <string name="settings_title_button_subtitle">いいねのハートの反対側</string>
+    <string name="settings_title_button_sleep_timer">スリープタイマー</string>
+    <string name="settings_title_button_none">なし</string>
+    <string name="settings_title_button_lyrics">歌詞</string>
+    <string name="settings_title_button_queue">キュー</string>
+    <string name="settings_title_button_radio">ラジオ</string>
+    <string name="settings_title_button_speed">再生速度</string>
+    <string name="settings_title_button_save">プレイリストに保存</string>
+    <string name="settings_title_button_share">共有</string>
+    <string name="settings_title_button_download">ダウンロード</string>
+    <string name="settings_title_button_album">アルバムを表示</string>
+    <string name="settings_full_art_section">フルアート</string>
+    <string name="settings_full_art_blend_title">フルアートのブレンド</string>
+    <string name="settings_full_art_blend_subtitle">コントロールの下でアートが何に溶け込むか</string>
+    <string name="settings_full_art_blend_blurred">ぼかしたアート</string>
+    <string name="settings_full_art_blend_solid">単色</string>
+    <string name="settings_full_art_zoom_title">フルアートのズーム</string>
+    <string name="settings_full_art_zoom_subtitle">フルアートでアルバムをどれだけ大きく表示するか。1.0xでは表紙全体が画面幅に収まります。</string>
+    <string name="settings_full_art_pan_title">フルアートのパン</string>
+    <string name="settings_full_art_pan_subtitle">画面に表示できない部分を、各ページがどれだけ速く移動するか</string>
+    <string name="settings_full_art_pan_off">オフ</string>
+    <string name="settings_full_art_pan_slow">遅い</string>
+    <string name="settings_full_art_pan_normal">標準</string>
+    <string name="settings_full_art_pan_fast">速い</string>
+    <string name="settings_ambient_style_soft_glow">ソフトグロー</string>
+    <string name="settings_ambient_style_classic">クラシック</string>
+    <string name="settings_open_stash_on_section">起動時に開く画面</string>
+    <string name="settings_start_tab_home">ホーム</string>
+    <string name="settings_start_tab_library">ライブラリ</string>
+    <string name="settings_start_tab_search">検索</string>
+    <string name="settings_search_section">検索</string>
+    <string name="settings_search_browse_title">検索にムードとジャンルを表示</string>
+    <string name="settings_search_browse_subtitle">入力前に閲覧できるタイル</string>
+    <string name="settings_home_layout_section">ホームのレイアウト</string>
+    <string name="settings_home_layout_desc">ホームのセクションを好きな順にドラッグしたり、使わないものを非表示にしたりできます。</string>
+    <string name="settings_home_section_community_desc">他のStashリスナーが聴いているプレイリストと曲。あなたの投稿には名前が表示されます。</string>
+    <string name="settings_home_section_listening_desc">最近再生した曲と履歴。初めて聴いたあとに表示されます。</string>
+    <string name="settings_home_section_record_desc">聴いてきた年々を、1枚のレコードに刻みます。</string>
+    <string name="settings_home_show_liked_title">ホームに高く評価した曲を表示</string>
+    <string name="settings_home_show_liked_subtitle">Stash、Spotify、YouTubeのいいねを「あなたのプレイリスト」の1枚のカードにまとめます</string>
+    <string name="settings_home_section_discover">Daily Discoverとあなたのミックス</string>
+    <string name="settings_home_section_discover_desc">ホームでカードを長押しすると、好きな順に並べられます。</string>
+    <string name="settings_home_section_your_playlists">あなたのプレイリスト</string>
+    <string name="settings_home_section_new_releases">新着リリース</string>
+    <string name="settings_home_section_qobuz_playlists">Qobuzプレイリスト</string>
+    <string name="settings_home_section_top_albums">人気のアルバム</string>
+    <string name="settings_home_section_made_for_you">あなた向け</string>
+    <string name="settings_home_section_radios">ラジオ</string>
+    <string name="settings_home_section_mood_decades">ムードと年代</string>
+    <string name="settings_home_section_community">コミュニティ</string>
+    <string name="settings_home_section_your_listening">あなたの再生</string>
+    <string name="settings_home_section_your_record">あなたの再生記録</string>
+    <string name="settings_home_section_record_mixes">再生記録から</string>
+    <string name="settings_home_section_record_mixes_desc">長年の再生記録からしか作れないミックス。履歴が取り込まれると表示されます。</string>
+    <string name="settings_home_section_new_from_artists">フォロー中アーティストの新着</string>
+    <string name="settings_home_section_new_from_artists_desc">よく聴くアーティストの最新のアルバムとシングル。</string>
+    <string name="settings_home_section_because_you_like">あなたが好きな曲に似た曲…</string>
+    <string name="settings_home_section_because_you_like_desc">最近よく聴く曲に似た曲。しばらく聴くと表示されます。</string>
+    <string name="settings_home_section_move_up">%1$sを上に移動</string>
+    <string name="settings_home_section_move_down">%1$sを下に移動</string>
+    <string name="settings_home_section_show_desc">%1$sをホームに表示</string>
+
+    <!-- Settings > Audio & Quality -->
+    <string name="settings_download_quality_title">ダウンロードの音質</string>
+    <string name="settings_download_mode_lossless">ロスレス（FLAC）</string>
+    <string name="settings_download_mode_lossless_desc">最高音質、ファイルは最大です。</string>
+    <string name="settings_download_mode_aac">AAC 320</string>
+    <string name="settings_download_mode_aac_desc">Tidalの320 kbps。1日の上限を消費します。</string>
+    <string name="settings_download_mode_opus">Opus（最小）</string>
+    <string name="settings_download_mode_opus_desc">YouTubeから取得します。</string>
+    <string name="settings_flac_quality_title">FLACの音質</string>
+    <string name="settings_youtube_quality_title">YouTubeの音質</string>
+    <string name="settings_download_quality_rates_desc">YouTubeのダウンロードは下のビットレートに、JioSaavnは低・標準で96 kbps、高で160、最高・最大で320に設定します。</string>
+    <string name="settings_save_data_title">データセーバー</string>
+    <string name="settings_data_saver_subtitle">モバイルデータと従量制Wi-Fiでは、ストリーミング音質と画像サイズを下げ、プリフェッチしません。ダウンロードには影響しません。</string>
+    <string name="settings_lossless_title">ロスレス</string>
+    <string name="settings_lossless_subtitle_off">オフ: 曲はJioSaavnまたはYouTubeから再生されます</string>
+    <string name="settings_lossless_subtitle_no_source">ロスレスのソースがまだ設定されていません</string>
+    <string name="settings_lossless_subtitle_active">FLACでストリーミング中</string>
+    <string name="settings_qobuz_no_source_warning">ロスレスのソースが設定されていません。下で自分のQobuzアカウントを接続してください</string>
+    <string name="settings_qobuz_account_title">あなたのQobuzアカウント</string>
+    <string name="settings_connected_as">%1$sとして接続中</string>
+    <string name="settings_qobuz_connected_token">接続済み（トークン）</string>
+    <string name="settings_disconnect">接続解除</string>
+    <string name="settings_qobuz_signin_desc">自分のQobuzサブスクリプションでログインすると、確実にロスレスで再生できます。</string>
+    <string name="settings_qobuz_email_label">Qobuzのメールアドレス</string>
+    <string name="settings_password_label">パスワード</string>
+    <string name="settings_connecting">接続中…</string>
+    <string name="settings_connect">接続</string>
+    <string name="settings_auto_flac_upgrade_title">同期後にFLACへアップグレード</string>
+    <string name="settings_catalogue_tags_title">不足しているタグをAppleの音楽カタログで補う</string>
+    <string name="settings_catalogue_tags_subtitle">ファイルにない場合、曲のアルバム、年、トラック番号、ジャンルを追加します。曲のアーティストとタイトルがAppleの公開検索に送信されます。</string>
+    <string name="settings_auto_flac_upgrade_subtitle">古いダウンロードのロスレス版を探します</string>
+    <string name="settings_tidal_aac_fallback_title">FLACがないときはTidal AAC</string>
+    <string name="settings_tidal_aac_fallback_subtitle">FLACがないときはTidalの320 kbps AACを使います</string>
+    <string name="settings_lossless_sources_title">ロスレスのソース</string>
+    <string name="settings_lossless_sources_needs_setup">まだ設定されていません</string>
+    <string name="settings_output_section">出力</string>
+    <string name="settings_hires_output_title">ハイレゾ出力</string>
+    <string name="settings_hires_value_match_rate">DACに合わせる</string>
+    <string name="settings_hires_value_bit_perfect">ビットパーフェクト</string>
+    <string name="settings_hires_value_exclusive">USBドライバー</string>
+    <string name="settings_lossless_tier_max_short">最大</string>
+    <string name="settings_lossless_tier_hires_short">ハイレゾ</string>
+    <string name="settings_lossless_tier_hires_48_short">ハイレゾ 48</string>
+    <string name="settings_lossless_tier_cd_short">CD</string>
+    <string name="settings_streaming_on_wifi_title">Wi-Fiでのストリーミング</string>
+    <string name="settings_streaming_on_cellular_title">モバイルデータでのストリーミング</string>
+    <string name="settings_streaming_section">ストリーミング</string>
+    <string name="settings_on_wifi">Wi-Fi接続時</string>
+    <string name="settings_on_cellular">モバイルデータ接続時</string>
+    <string name="settings_prefer_cloud_copies_title">自分のクラウドのコピーを先に再生</string>
+    <string name="settings_prefer_cloud_copies_subtitle">QobuzやTidalより先に、クラウドストレージのロスレスファイルを使います</string>
+    <string name="settings_prefer_tidal_aac_streaming_title">ストリーミングではTidal AACを優先</string>
+    <string name="settings_prefer_tidal_aac_streaming_subtitle">Tidalに曲があるときは、より小さいストリームを使います</string>
+    <string name="settings_state_expanded">展開中</string>
+    <string name="settings_state_collapsed">閉じています</string>
+    <string name="settings_lossy_fallback_title">非可逆圧縮へのフォールバック</string>
+    <string name="settings_state_on">オン</string>
+    <string name="settings_state_off">オフ</string>
+    <string name="settings_lossy_fallback_switch_label">ロスレスが見つからない場合はJioSaavn、次にYouTubeを使います</string>
+    <string name="settings_lossy_fallback_switch_label_aac">TidalにAACがない場合はJioSaavn、次にYouTubeを使います</string>
+    <string name="settings_advanced">詳細設定</string>
+    <string name="settings_url_placeholder">https://…</string>
+    <string name="settings_equalizer_title">イコライザー</string>
+
+    <!-- Settings > Audio &amp; Quality > Lossless tiers -->
+    <string name="settings_lossless_tier_max">最大（24-bit/192 kHz）</string>
+    <string name="settings_lossless_tier_max_hint">約140 MB / 4分</string>
+    <string name="settings_lossless_tier_hires">ハイレゾ（24-bit/96 kHz）</string>
+    <string name="settings_lossless_tier_hires_hint">約70 MB / 4分</string>
+    <string name="settings_lossless_tier_hires_48">ハイレゾ 48（24-bit/48 kHz）</string>
+    <string name="settings_lossless_tier_hires_48_hint">約40 MB / 4分</string>
+    <string name="settings_lossless_tier_cd">CD（16-bit/44.1 kHz）</string>
+    <string name="settings_lossless_tier_cd_hint">約28 MB / 4分</string>
+    <string name="settings_flac_quality_dac">Androidによると、%1$sは最大%2$sまで対応しています。対応する選択肢は%3$sです。</string>
+    <string name="settings_flac_quality_not_picked">まだ選択していないため、印の付いた選択肢より高音質の曲も取得されます。印の付いたものを含め、選択肢をタップするとそれが上限になります。</string>
+    <string name="settings_flac_quality_note">DACが再生できる最大の音質を選んでください。それを超える曲は、ダウンロード後にこのスマートフォンで変換されます。すでにある曲はそのままです。</string>
+
+    <!-- Settings > Audio &amp; Quality > HiResOutputSection -->
+    <string name="settings_hires_verdict_idle">曲を再生すると、耳に届くまでの経路が表示されます。</string>
+    <string name="settings_hires_verdict_now">現在: %1$s</string>
+    <string name="settings_hires_verdict_now_with_device">現在: %1$s · %2$s</string>
+    <string name="settings_hires_mode_standard">標準</string>
+    <string name="settings_hires_mode_standard_desc">Androidのミキサーを使います。通常は48 kHzで、すべてのアプリに適用されます。</string>
+    <string name="settings_hires_mode_match_rate">USB DACを曲ごとに合わせる</string>
+    <string name="settings_hires_mode_match_rate_desc">スマートフォンがそのレートに対応している場合、DACが曲ごとのサンプルレートに切り替わります。DACが持つレートでもスマートフォン側にない場合があり、そのときはAndroidがリサンプリングし、「信号経路」に表示されます。</string>
+    <string name="settings_hires_needs_android_14">Android 14以降が必要です。</string>
+    <string name="settings_hires_mode_bit_perfect">ビットパーフェクトUSB</string>
+    <string name="settings_hires_mode_bit_perfect_desc">スマートフォンが曲のレートでDAC向けにビットパーフェクトを提供する場合、音声をそのまま出力します。イコライザー、音量の正規化、クロスフェードはオフになり、音量はDACで設定します。</string>
+    <string name="settings_hires_mode_exclusive">Stash USBドライバー</string>
+    <string name="settings_hires_mode_exclusive_desc">スマートフォンの対応状況にかかわらず、Stashが曲本来のサンプルレートでDACへ直接再生します。イコライザーは使え、音量キーでDACの音量を設定できます。クロスフェードはオフになり、その間ほかのアプリはDACを使えません。</string>
+    <string name="settings_hires_exclusive_unavailable">このスマートフォンでは利用できません。</string>
+    <string name="settings_hires_exclusive_dialog_title">DACは小さい音量で始まります</string>
+    <string name="settings_hires_exclusive_dialog_body">DACでの最初の曲は非常に小さい音量で始まります。再生中に音量キーで上げてください。StashはDACごとに音量を記憶します。\n\nDACを接続した後に曲を再生すると、AndroidがStashの使用許可を求めます。「OK」をタップしてください。\n\n一時停止してから30秒後、ほかのアプリが再びDACを使えるようになります。</string>
+    <string name="settings_hires_exclusive_confirm">オンにする</string>
+    <string name="settings_hires_footer_note">USB DACとUSB-Cドングル用です。Bluetooth、スピーカー、イヤホンジャックは常にAndroidのミキサーを通ります。</string>
+    <string name="settings_hires_bit_perfect_dialog_title">先にDACの音量を下げてください</string>
+    <string name="settings_hires_bit_perfect_dialog_body">ビットパーフェクトモードではAndroidは音量を調整せず、DACが設定します。DAC自体に音量調整がない場合、スマートフォンの音量キーが効かなくなり、最大音量で再生されることがあります。\n\n再生する前に音量を下げてください。ビットパーフェクトが有効な間、イコライザー、音量の正規化、クロスフェードは迂回されます。</string>
+    <string name="settings_hires_bit_perfect_confirm">ビットパーフェクトを使う</string>
+
+    <!-- Settings > Audio &amp; Quality > Output > Tuning -->
+    <string name="settings_tuning_title">チューニング</string>
+    <string name="settings_tuning_value_standard">標準</string>
+    <string name="settings_tuning_value_hz">A = %1$s Hz</string>
+    <string name="settings_tuning_subtitle_lower">音程が少し低くなります。速度は同じです。</string>
+    <string name="settings_tuning_subtitle_higher">音程が少し高くなります。速度は同じです。</string>
+    <string name="settings_tuning_unavailable">このスマートフォンでは利用できません</string>
+    <string name="settings_tuning_cents_lower">%1$sセント低く</string>
+    <string name="settings_tuning_cents_higher">%1$sセント高く</string>
+    <string name="settings_tuning_cents_standard">録音どおりの標準の音程</string>
+    <string name="settings_tuning_preset_standard">%1$s · 標準</string>
+    <string name="settings_tuning_preset_528">%1$s · C = %2$s</string>
+    <string name="settings_tuning_preset_baroque">%1$s · バロック</string>
+    <string name="settings_tuning_slider">チューニング基準</string>
+    <string name="settings_tuning_exact_label">正確なHz</string>
+    <string name="settings_tuning_exact_range">%1$s〜%2$s Hzの任意の値</string>
+    <string name="settings_tuning_exact_lowest">最低の%1$s Hzを設定します</string>
+    <string name="settings_tuning_exact_highest">最高の%1$s Hzを設定します</string>
+    <string name="settings_tuning_exact_invalid">%1$sや%2$sのような数値を入力してください</string>
+    <string name="settings_tuning_set">設定</string>
+    <string name="settings_tuning_reset">%1$sに戻す</string>
+    <string name="settings_tuning_hz_suffix">Hz</string>
+    <string name="settings_tuning_footer">ストリーミングとダウンロードのどちらでも、再生するすべてに適用されます。速度と歌詞は変わりません。キャスト中は使われません。チューニングがオンの間、ビットパーフェクトはオフになります。</string>
+
+    <!-- Settings > Audio &amp; Quality > SupporterSection -->
+    <string name="settings_supporter_active">サポーター · Tidal無制限</string>
+    <string name="settings_supporter_remove_from_device">この端末から削除</string>
+    <string name="settings_supporter_offer">サポーター向けTidal無制限</string>
+    <string name="settings_supporter_sheet_title">Tidal無制限</string>
+    <string name="settings_supporter_sheet_desc">Ko-fiで5ドル以上支援すると、FLACとAACの両方でTidalが無制限になります。Ko-fiで使ったメールアドレスを入力すると、コードを送信します。</string>
+    <string name="settings_supporter_kofi_email_label">Ko-fiのメールアドレス</string>
+    <string name="settings_supporter_email_code_button">コードをメールで送信</string>
+    <string name="settings_supporter_code_sent_desc">%1$sがKo-fiリストにあれば、コードを送信中です。届くまで少し時間がかかる場合があります。</string>
+    <string name="settings_supporter_code_label">6桁のコード</string>
+    <string name="settings_supporter_unlock_button">ロック解除</string>
+    <string name="settings_supporter_resend_code_button">新しいコードを送信</string>
+    <string name="settings_supporter_different_email_button">別のメールアドレスを使う</string>
+    <string name="settings_supporter_donate_button">Ko-fiで支援する</string>
+    <string name="settings_supporter_remove_code_button">この端末からサポーターコードを削除</string>
+
+    <!-- Settings > Audio &amp; Quality > AudioQualityPicker -->
+    <string name="settings_audio_quality_bitrate_size">%1$d kbps  約%2$s MB/分</string>
+    <string name="settings_quality_tier_max">最大</string>
+    <string name="settings_quality_tier_best">最高</string>
+    <string name="settings_quality_tier_high">高</string>
+    <string name="settings_quality_tier_normal">標準</string>
+    <string name="settings_quality_tier_low">低</string>
+
+    <!-- Settings > Audio &amp; Quality > LosslessRoutingStatus -->
+    <string name="settings_lossless_routing_header">経路</string>
+    <string name="settings_lossless_routing_footer">ロスレスは上記のソースから取得されます。見つからない場合はYouTubeにフォールバックする前にJioSaavnを試し、再生中は「via YT」と表示されます。</string>
+    <string name="settings_sources_check_again">再確認</string>
+    <string name="settings_lossless_routing_change_order">順序を変更</string>
+    <string name="settings_sources_checking">確認中…</string>
+    <string name="source_state_ready">準備完了</string>
+    <string name="source_state_off">オフ</string>
+    <string name="source_state_not_answering">応答なし</string>
+    <string name="source_state_paused">一時停止中</string>
+    <string name="source_state_limit_reached">上限に達しました</string>
+
+    <!-- Settings > Playback -->
+    <string name="settings_mode_online">オンライン</string>
+    <string name="settings_mode_offline">オフライン</string>
+    <string name="settings_stream_on_cellular_title">モバイルデータでストリーミング</string>
+    <string name="settings_stream_on_cellular_desc">モバイルデータを使います</string>
+    <string name="settings_force_qobuz_debug_title">Qobuzのみを強制（デバッグ）</string>
+    <string name="settings_force_qobuz_debug_desc">デバッグビルドのみ。YouTubeへのフォールバックなしで、ストリーミングとダウンロードをQobuz経由にします。</string>
+    <string name="settings_streaming_unavailable">このビルドではストリーミングを利用できません。</string>
+    <string name="settings_autoplay_radio_title">ラジオを自動再生</string>
+    <string name="settings_autoplay_radio_desc">キューが終わるとラジオが再生を続けます</string>
+    <string name="settings_song_tap_radio_title">曲のタップで曲ラジオを開始</string>
+    <string name="settings_song_tap_radio_desc">「すべての曲」、ホーム、検索、アーティストの人気曲で曲をタップするとラジオを開始します。アルバム、プレイリスト、高く評価した曲は通常のキューを維持します。</string>
+    <string name="settings_radio_engine_title">ラジオエンジン</string>
+    <string name="settings_radio_engine_desc">「ラジオを開始」と自動再生が曲を見つける場所</string>
+    <string name="settings_radio_engine_youtube_music">YouTube Music</string>
+    <string name="settings_radio_engine_connect_first">使うには「アカウント」でYouTube Musicを接続してください</string>
+    <string name="settings_radio_engine_youtube_music_desc">YouTube Music独自のステーションアルゴリズムです。アカウントの再生履歴から学習します。</string>
+    <string name="settings_radio_engine_stash">Stash</string>
+    <string name="settings_radio_engine_stash_desc">開始点に近いアーティストから、わかりやすい候補の先まで広げ、最近聴いた曲は除きます。YouTube Musicアカウントなしで使えます。</string>
+    <string name="settings_radio_engine_classic">Stash Classic</string>
+    <string name="settings_radio_engine_classic_desc">最初のStashラジオです。最も近いアーティストの代表曲を中心に、開始した曲を1曲おきに挟みます。</string>
+    <string name="settings_radio_start_at_once_title">ラジオをすぐに開始</string>
+    <string name="settings_radio_start_at_once_desc">ラジオシートを省略し、保存したエンジンと範囲を使います。再生中のラジオオプションからは引き続き開けます。</string>
+    <string name="settings_radio_reach_title">ラジオの範囲</string>
+    <string name="settings_radio_reach_desc">ステーションが開始点からどれだけ広がるか</string>
+    <string name="settings_crossfade_title">クロスフェード</string>
+    <string name="settings_crossfade_desc">次の曲へ滑らかにつなぎます。スキップ時はすぐに切り替わります。</string>
+    <string name="settings_battery_saver_note">バッテリーセーバーがオンのとき、Stashはループアニメーションとバックグラウンドの先読みを一時停止します。</string>
+    <string name="settings_search_battery_saver">バッテリーセーバー</string>
+    <string name="settings_crossfade_duration_label">長さ</string>
+    <plurals name="settings_crossfade_duration_seconds">
+        <item quantity="other">%d秒</item>
+    </plurals>
+    <string name="settings_playing_section">再生</string>
+    <string name="settings_other_apps_section">ほかのアプリ</string>
+    <string name="settings_other_app_sound_title">ほかのアプリが音を鳴らしたとき</string>
+    <string name="settings_other_app_sound_desc">案内音声やメッセージ音などです。通話では常に音楽が一時停止します。</string>
+    <string name="settings_other_app_sound_lower">Stashの音量を下げる</string>
+    <string name="settings_other_app_sound_lower_desc">ほかの音が終わるまで音楽が小さくなります。</string>
+    <string name="settings_other_app_sound_pause">Stashを一時停止</string>
+    <string name="settings_other_app_sound_pause_desc">音楽が一時停止し、ほかの音が終わると戻ります。</string>
+    <string name="settings_other_app_sound_keep">再生を続ける</string>
+    <string name="settings_other_app_sound_keep_desc">音楽は最大の音量のままで、ほかの音が重なって鳴ります。</string>
+    <string name="settings_headphones_section">ヘッドホン</string>
+    <string name="settings_headphone_resume_on_reconnect_title">ヘッドホンの再接続時に再開</string>
+    <string name="settings_headphone_resume_on_reconnect_desc">外したことで音楽が一時停止した場合、数分以内に戻すと続きから再生します。</string>
+    <string name="settings_lyrics_section">歌詞</string>
+    <string name="settings_lyrics_apple_music">Apple Music</string>
+    <string name="settings_lyrics_lrc_only">LRCのみ</string>
+    <string name="settings_lyrics_lrc_only_desc">行単位で同期した歌詞のみを使います。保存済みの単語単位で同期した歌詞は削除されます。</string>
+    <string name="settings_lyrics_apple_music_desc">Apple Musicにある場合は単語単位で同期した歌詞を使います</string>
+    <string name="settings_lyrics_recheck_title">単語単位で同期した歌詞をライブラリで再確認</string>
+    <string name="settings_lyrics_recheck_desc">まだ同期歌詞がない曲について調べます。バックグラウンドでゆっくり実行されます。</string>
+    <string name="settings_lyrics_recheck_dialog_title">ライブラリを再確認しますか？</string>
+    <string name="settings_lyrics_recheck_dialog_body">Stashは、単語単位で同期した歌詞がまだないすべての曲について歌詞サービスへ問い合わせます。数秒に1曲のペースのため、大きなライブラリでは数時間かかる場合があります。Wi-Fi接続中でバッテリー残量が十分なときだけ実行され、いつでもキャンセルできます。見つからなかった曲は現在の歌詞を維持します。</string>
+    <string name="settings_lyrics_recheck_dialog_confirm">再確認</string>
+    <string name="settings_lyrics_recheck_progress">確認中… %1$,d / %2$,d</string>
+    <string name="settings_lyrics_recheck_starting">確認中…</string>
+    <string name="settings_lyrics_recheck_waiting">Wi-Fiと十分なバッテリー残量を待っています…</string>
+    <string name="settings_lyrics_recheck_last_checked">前回の確認 %1$s</string>
+    <string name="settings_lyrics_recheck_partway">途中で停止しました。タップすると続きから再開します。</string>
+    <string name="settings_lyrics_recheck_stopped_early">早めに停止しました。歌詞サービスが混み合っています。タップして後でもう一度お試しください。</string>
+
+    <!-- Settings > Library &amp; Storage -->
+    <string name="settings_storage_section">ストレージ</string>
+    <string name="settings_cache_stash_total">Stash: %1$s</string>
+    <string name="settings_cache_phone_free">空き %1$s</string>
+    <string name="settings_cache_legend_downloads">ダウンロード</string>
+    <string name="settings_cache_legend_song_cache">曲キャッシュ</string>
+    <string name="settings_cache_legend_other">ほかのアプリ</string>
+    <string name="settings_cache_limit_title">曲キャッシュの上限</string>
+    <string name="settings_cache_limit_desc">ストリーミングした曲をStashが保持する最大容量です。最近の曲はデータ通信なしで再生できます。</string>
+    <string name="settings_cache_using">%2$s中%1$sを使用中 · 約%3$s曲分</string>
+    <string name="settings_cache_empty">空です · 約%1$s曲分</string>
+    <string name="settings_cache_clear_title">キャッシュを消去</string>
+    <string name="settings_cache_clear_frees">%1$s空きます。ダウンロードは残ります。</string>
+    <string name="settings_cache_clear_nothing">消去するものがありません</string>
+    <string name="settings_cache_clear_button">消去</string>
+    <string name="settings_cache_clear_dialog_title">キャッシュを消去しますか？</string>
+    <string name="settings_cache_clear_dialog_body">最近再生した曲は、次回またストリーミングされます。ダウンロードとライブラリはそのままです。</string>
+    <string name="settings_downloads_section">ダウンロード</string>
+    <string name="settings_library_section">ライブラリ</string>
+
+    <string name="settings_discovery_section">発見</string>
+    <string name="settings_backup_section">バックアップと転送</string>
+    <string name="settings_download_recommendations_title">バックグラウンド更新</string>
+    <string name="settings_download_mode_wifi_charging_label">Wi-Fi + 充電中</string>
+    <string name="settings_download_mode_wifi_charging_desc">充電中のWi-Fi接続時です。バッテリーとデータ通信への負担が最も小さい設定です。</string>
+    <string name="settings_download_mode_wifi_any_label">Wi-Fi接続時はいつでも</string>
+    <string name="settings_download_mode_wifi_any_desc">充電中かどうかを問わず、Wi-Fi接続時です。</string>
+    <string name="settings_download_mode_any_network_label">すべてのネットワーク</string>
+    <string name="settings_download_mode_any_network_desc">モバイルデータも含みます。</string>
+
+    <string name="settings_stash_mixes_title">Stash Mixes（ベータ）</string>
+    <string name="settings_stash_mixes_subtitle_enabled">Daily Discover、Deep Cuts、First Listenが自動で更新されます</string>
+    <string name="settings_stash_mixes_subtitle_disabled">ミックスは非表示で、バックグラウンドの発見は行われません</string>
+    <string name="settings_stash_bot_title">Stash Bot</string>
+    <string name="settings_stash_bot_subtitle_on">依頼したときに送信される再生傾向の要約から、AIでプレイリストを作成します</string>
+    <string name="settings_stash_bot_subtitle_off">オフで、何も送信しません。作成済みのプレイリストは再生できます</string>
+    <string name="settings_qobuz_discovery_title">ホームにQobuzの発見を表示</string>
+    <string name="settings_qobuz_discovery_subtitle_enabled">ホームに新着リリース、Qobuzプレイリスト、トップアルバムを表示します</string>
+    <string name="settings_qobuz_discovery_subtitle_disabled">ホームには自分のミックスと音楽だけを表示します</string>
+
+    <string name="settings_library_health_title">ライブラリの状態</string>
+    <string name="settings_listening_history_title">再生履歴</string>
+    <string name="settings_listening_history_paused_subtitle">一時停止中: 新しい再生は保存されません</string>
+    <string name="settings_listening_history_active_subtitle">このスマートフォンが記憶している内容を一時停止または消去します</string>
+    <string name="settings_web_link_nav_title">Web版Stashと連携</string>
+    <string name="settings_web_link_nav_subtitle">続きから再生、ミラーリング、ライブラリの送信</string>
+
+    <string name="settings_storage_external_folder_fallback">外部フォルダー</string>
+    <string name="settings_backup_status_exporting_title">データベースをエクスポート中</string>
+    <string name="settings_backup_status_importing_title">バックアップをインポート中</string>
+    <string name="settings_backup_status_success_title">成功</string>
+    <string name="settings_backup_status_error_title">エラー</string>
+    <string name="settings_backup_status_processing">処理中…</string>
+    <string name="settings_backup_status_ok">OK</string>
+
+    <string name="settings_backup_export_dialog_title">バックアップをエクスポート</string>
+    <string name="settings_backup_export_dialog_subtitle">このバックアップに含める内容を選んでください:</string>
+    <string name="settings_backup_export_scope_likes_only_label">高く評価した曲のみ</string>
+    <string name="settings_backup_export_scope_likes_only_desc">高く評価したものすべてで、それ以外は含みません。小さいファイルです。</string>
+    <string name="settings_backup_export_scope_everything_label">すべて</string>
+    <string name="settings_backup_export_scope_everything_desc">ライブラリと設定です。どちらの場合もログイン情報は復元できません。</string>
+    <string name="settings_backup_export_scope_library_only_label">ライブラリのみ</string>
+    <string name="settings_backup_export_scope_library_only_desc">曲、プレイリスト、履歴です。設定は含みません。</string>
+    <string name="settings_backup_export_scope_settings_only_label">設定のみ</string>
+    <string name="settings_backup_export_scope_settings_only_desc">ライブラリを含まない設定です。</string>
+    <string name="settings_backup_export_choose_file_button">ファイルを選択</string>
+
+    <string name="settings_backup_import_dialog_title">バックアップをインポート</string>
+    <string name="settings_backup_import_dialog_subtitle">このバックアップから復元する内容を選んでください:</string>
+    <string name="settings_backup_import_scope_merge_label">ライブラリに統合</string>
+    <string name="settings_backup_import_scope_merge_desc">バックアップから不足している曲とプレイリストを追加します。削除も置き換えもせず、設定はそのままです。</string>
+    <string name="settings_backup_import_scope_merge_confirm">統合</string>
+    <string name="settings_backup_import_scope_replace_library_label">ライブラリのみ置き換え</string>
+    <string name="settings_backup_import_scope_replace_library_desc">バックアップのライブラリを復元します。現在の設定は保持されます。</string>
+    <string name="settings_backup_import_scope_replace_library_confirm">ライブラリを置き換え</string>
+    <string name="settings_backup_import_scope_restore_settings_label">設定のみ復元</string>
+    <string name="settings_backup_import_scope_restore_settings_desc">バックアップから設定を復元します。現在のライブラリは保持されます。</string>
+    <string name="settings_backup_import_scope_restore_settings_confirm">設定を復元</string>
+    <string name="settings_backup_import_scope_replace_everything_label">すべて置き換え</string>
+    <string name="settings_backup_import_scope_replace_everything_desc">バックアップどおりに完全復元し、ライブラリ全体とすべての設定を置き換えます。</string>
+    <string name="settings_backup_import_scope_replace_everything_confirm">すべて上書き</string>
+    <string name="settings_backup_import_destructive_warning">この操作は取り消せません。</string>
+
+    <string name="settings_storage_backup_title">バックアップ</string>
+    <string name="settings_storage_backup_subtitle">設定とライブラリを1つのファイルに</string>
+    <string name="settings_storage_export_backup_button">バックアップをエクスポート</string>
+    <string name="settings_storage_import_backup_button">バックアップをインポート</string>
+
+    <string name="settings_storage_total_tracks_label">曲の合計</string>
+    <plurals name="settings_storage_tracks">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <string name="settings_storage_used_label">使用中のストレージ</string>
+    <string name="settings_storage_download_location_label">ダウンロード先</string>
+    <string name="settings_storage_location_internal">内部</string>
+    <string name="settings_storage_location_external_unknown">外部フォルダー（SDカード / USB）</string>
+    <string name="settings_storage_location_external_desc">アンインストールしても残ります。USB経由で表示できます。</string>
+    <string name="settings_storage_change_folder_button">フォルダーを変更</string>
+    <string name="settings_storage_pick_folder_button">SD / フォルダーを選択</string>
+    <string name="settings_storage_use_internal_button">内部ストレージを使う</string>
+    <string name="settings_storage_new_downloads_location_note">新しいダウンロードはここに保存されます</string>
+
+    <string name="settings_storage_folder_structure_label">フォルダー構成</string>
+    <string name="settings_storage_layout_artist_album_label">アーティスト / アルバム</string>
+    <string name="settings_storage_layout_artist_album_desc">入れ子フォルダーです。アーティストごとに1つ、その中にアルバムごとに1つ作成します。</string>
+    <string name="settings_storage_layout_single_folder_label">1つのフォルダー</string>
+    <string name="settings_storage_layout_single_folder_desc">すべての曲を1つのフォルダーに直接入れ、アーティスト - タイトルという名前を付けます。</string>
+    <string name="settings_storage_layout_playlist_label">プレイリストごと</string>
+    <string name="settings_storage_layout_playlist_desc">プレイリストごとに1つのフォルダーを作成します。プレイリストにない曲は「アーティスト / アルバム」を使います。</string>
+
+    <!-- Settings > Library &amp; Storage > Move Library -->
+    <string name="settings_storage_move_library_title">既存のライブラリ</string>
+    <plurals name="settings_storage_move_library_has_external_desc">
+        <item quantity="other">まだ端末内にある%d曲を上記のフォルダーへ移動し、USB経由でもアクセスできるようにします。</item>
+    </plurals>
+    <plurals name="settings_storage_move_library_no_external_desc">
+        <item quantity="other">端末内の%d曲を外部フォルダー（SD / USB）へ移動し、USB経由でもアクセスできるようにします。次に移動先を選択します。</item>
+    </plurals>
+    <plurals name="settings_storage_move_library_to_folder_button">
+        <item quantity="other">%d曲をこのフォルダーへ移動</item>
+    </plurals>
+    <string name="settings_storage_move_library_pick_dest_button">移動先を選んでライブラリを移動</string>
+    <string name="settings_storage_move_library_progress">%2$d曲中%1$d曲を移動中…</string>
+    <plurals name="settings_storage_move_library_done_moved">
+        <item quantity="other">%d曲を移動しました</item>
+    </plurals>
+    <string name="settings_storage_move_library_done_failed">" • %d曲が失敗"</string>
+    <string name="settings_storage_move_library_failed_note">失敗した曲は内部ストレージに残ります。後でもう一度お試しください。</string>
+    <string name="settings_storage_move_library_error_title">ライブラリを移動できませんでした</string>
+    <string name="settings_storage_dismiss_button">閉じる</string>
+
+    <!-- Settings > Library &amp; Storage > Reorganize Library -->
+    <string name="settings_storage_reorganize_title">既存の曲を整理し直す</string>
+    <string name="settings_send_computer_title">コンピューターへ送信</string>
+    <plurals name="settings_send_computer_desc">
+        <item quantity="other">ダウンロード済みの%1$d曲（%2$s）をコンピューターへ移します。このスマートフォンを接続して「ファイル転送」を選び、コンピューターでStashを開いてから「コンピューターへ送信」をタップしてください。</item>
+    </plurals>
+    <plurals name="settings_send_computer_desc_new">
+        <item quantity="other">コンピューターにまだないダウンロード済みの%1$d曲（%2$s）を移します。このスマートフォンを接続して「ファイル転送」を選び、コンピューターでStashを開いてから「コンピューターへ送信」をタップしてください。</item>
+    </plurals>
+    <plurals name="settings_send_computer_there">
+        <item quantity="other">%1$d曲はすでにコンピューターにあるため、再びコピーされません。</item>
+    </plurals>
+    <string name="settings_send_computer_library_only_chosen">選択したダウンロードはすべてコンピューターにあります。最新の「高く評価した曲」、プレイリスト、再生履歴を送信してください。</string>
+    <plurals name="settings_send_computer_left_out">
+        <item quantity="other">コンピューター側で除外した%1$d曲は再び送信されません。</item>
+    </plurals>
+    <string name="settings_send_computer_left_out_too">それらも送信</string>
+    <string name="settings_send_computer_library_only">ダウンロードはすべてコンピューターにあります。最新の「高く評価した曲」、プレイリスト、再生履歴を送信してください。</string>
+    <string name="settings_send_computer_library_too">「高く評価した曲」、プレイリスト、再生履歴も一緒に送信されます。</string>
+    <string name="settings_send_computer_copy_too">それらもコピー</string>
+    <string name="settings_send_computer_send_again">再び送信</string>
+    <string name="settings_send_computer_button">コンピューターへ送信</string>
+    <string name="settings_send_computer_usb_unplugged">まだコンピューターに接続されていません。</string>
+    <string name="settings_send_computer_usb_no_mtp">接続されていますが、ファイル転送がオフです。USB通知をタップして「ファイル転送」を選んでください。</string>
+    <string name="settings_send_computer_usb_ready">コンピューターに接続され、ファイル転送がオンです。</string>
+    <string name="settings_send_computer_copying">曲を準備中: %2$d曲中%1$d曲</string>
+    <string name="settings_send_computer_copying_desc">コンピューターからアクセスできる場所へコピーしています。</string>
+    <string name="settings_send_computer_preparing">曲を準備中…</string>
+    <string name="settings_send_computer_copying_keeps">コンピューターからアクセスできる場所へコピーしています。この画面を離れたり画面が消えたりしても続きます。</string>
+    <string name="settings_send_computer_cancelling">停止中…</string>
+    <string name="settings_send_computer_cancelling_desc">コピーを削除しています。ダウンロードは残ります。</string>
+    <plurals name="settings_send_computer_waiting">
+        <item quantity="other">%1$d曲の準備ができました。コンピューターを待っています…</item>
+    </plurals>
+    <string name="settings_send_computer_waiting_desc">コンピューターでStashを開き、受け取る曲を選んでください。</string>
+    <string name="settings_send_computer_waiting_library">「高く評価した曲」、プレイリスト、再生履歴の準備ができました。コンピューターでStashを開いて取り込んでください。</string>
+    <string name="settings_send_computer_library_left_out">今回は「高く評価した曲」、プレイリスト、再生履歴を一緒に送信できませんでした。</string>
+    <plurals name="settings_send_computer_not_copied">
+        <item quantity="other">%1$d曲をコピーできませんでした。</item>
+    </plurals>
+    <plurals name="settings_send_computer_full">
+        <item quantity="other">スマートフォンの空き容量がなくなりました。%1$d曲はコンピューター向けに準備できています。残りは、コンピューターが受け取った後でもさらに%2$s必要です。空き容量を確保してから「コンピューターへ送信」をもう一度タップしてください。</item>
+    </plurals>
+    <plurals name="settings_send_computer_full_room">
+        <item quantity="other">スマートフォンの空き容量がなくなりました。%1$d曲はコンピューター向けに準備できています。コンピューターが受け取ったら、残りのために「コンピューターへ送信」をもう一度タップしてください。</item>
+    </plurals>
+    <string name="settings_send_computer_remove_copies">コピーを削除</string>
+    <string name="settings_send_computer_library_in_the_way">別のStashのコピーによる古い stash-library.json が「Download › Stash transfer」にあります。ファイルアプリで削除するか、コンピューターにその送信を受け取らせてから、「コンピューターへ送信」をもう一度タップしてください。</string>
+    <string name="settings_send_computer_list_in_the_way">別のStashのコピーによる古い stash-transfer.json が「Download › Stash transfer」にあります。ファイルアプリで削除するか、コンピューターにその送信を受け取らせてから、「コンピューターへ送信」をもう一度タップしてください。</string>
+    <string name="settings_send_computer_no_answer">スマートフォンのストレージが応答しませんでした。「コンピューターへ送信」をもう一度タップしてください。</string>
+    <string name="settings_send_computer_taking">コンピューターが受け取り中: %2$d曲中%1$d曲</string>
+    <string name="settings_send_computer_taking_desc">スマートフォンを接続したままにしてください。</string>
+    <plurals name="settings_send_computer_finished">
+        <item quantity="other">全%1$d曲がコンピューターにあります。</item>
+    </plurals>
+    <string name="settings_send_computer_finished_desc">スマートフォンを取り外してかまいません。ダウンロードはスマートフォンにも残ります。</string>
+    <string name="settings_send_computer_finished_library">「高く評価した曲」、プレイリスト、再生履歴がコンピューターにあります。</string>
+    <plurals name="settings_send_computer_finished_rest_full">
+        <item quantity="other">スマートフォンの空き容量がなくなったため、さらに%1$d曲をコピーできませんでした。送信するには「コンピューターへ送信」をもう一度タップしてください。</item>
+    </plurals>
+    <plurals name="settings_send_computer_finished_rest_free">
+        <item quantity="other">スマートフォンの空き容量がなくなったため、さらに%1$d曲をコピーできませんでした。%2$s空けてから「コンピューターへ送信」をもう一度タップしてください。</item>
+    </plurals>
+    <plurals name="settings_send_computer_finished_failed">
+        <item quantity="other">さらに%1$d曲をコピーできませんでした。</item>
+    </plurals>
+    <string name="settings_send_computer_partly">コンピューターは%2$d曲中%1$d曲を受け取りました。</string>
+    <string name="settings_send_computer_chosen">コンピューターには現在、%2$d曲中%1$d曲があります。</string>
+    <string name="settings_send_computer_chosen_desc">コンピューター側で選んだとおり、ほかの曲は受け取りませんでした。スマートフォンを取り外してかまいません。ダウンロードはすべてスマートフォンに残ります。</string>
+    <string name="settings_send_computer_partly_desc">残りを受け取る前に停止しました。スマートフォンを再び接続して（ファイル転送）完了するか、「コンピューターへ送信」をもう一度タップしてください。</string>
+    <plurals name="settings_storage_reorganize_desc">
+        <item quantity="other">ダウンロード済みの%1$d曲はまだ「%2$s」構成に従っていません。今すぐ移動しますか？新しいダウンロードではすでに使われています。</item>
+    </plurals>
+    <plurals name="settings_storage_reorganize_button">
+        <item quantity="other">%1$d曲を「%2$s」へ移動</item>
+    </plurals>
+    <string name="settings_storage_reorganize_progress">%2$d曲中%1$d曲を移動中…</string>
+    <plurals name="settings_storage_reorganize_done_moved">
+        <item quantity="other">%d曲を移動しました</item>
+    </plurals>
+    <string name="settings_storage_reorganize_done_skipped">" • %d曲は整理済み"</string>
+    <string name="settings_storage_reorganize_done_failed">" • %d曲が失敗"</string>
+    <string name="settings_storage_reorganize_failed_note">失敗した曲は元の場所に残ります。後でもう一度お試しください。</string>
+    <string name="settings_storage_reorganize_error_title">ライブラリを整理し直せませんでした</string>
+
+    <!-- Settings > Library &amp; Storage > Listening History Sheet -->
+    <string name="settings_listening_history_sheet_subtitle_empty">このスマートフォンが、再生した曲について記憶している内容です。</string>
+    <string name="settings_listening_history_sheet_subtitle_nonempty">このスマートフォンは%1$s%2$sを記憶しています。</string>
+    <string name="settings_listening_history_since_date">"（%s以降）"</string>
+    <plurals name="settings_listening_history_plays_count">
+        <item quantity="other">%,d回再生</item>
+    </plurals>
+    <string name="settings_listening_history_pause_title">履歴を一時停止</string>
+    <string name="settings_listening_history_pause_subtitle">一時停止中は、再生したものが保存されず、Last.fmやListenBrainzにも送信されません。</string>
+    <string name="settings_listening_history_clear_section">消去</string>
+    <string name="settings_listening_history_clear_range_title">日付範囲を消去</string>
+    <string name="settings_listening_history_clear_range_subtitle">最初と最後の日を選んでください</string>
+    <string name="settings_listening_history_clear_everything_title">すべて消去</string>
+    <string name="settings_listening_history_nothing_to_clear">消去するものがありません</string>
+    <string name="settings_listening_history_clear_footer">消去すると、このスマートフォンからのみ再生履歴が削除されます。%s</string>
+    <string name="settings_listening_history_clear_keeps_scrobbles">Last.fm、ListenBrainz、YouTube Musicへすでに送信されたものは削除されません。</string>
+    <string name="settings_listening_history_picker_title">消去する日</string>
+    <string name="settings_listening_history_picker_next">次へ</string>
+    <string name="settings_listening_history_confirm_everything_title">再生履歴をすべて消去しますか？</string>
+    <string name="settings_listening_history_confirm_range_title">%sを消去しますか？</string>
+    <plurals name="settings_listening_history_confirm_plays_leave">
+        <item quantity="other">%1$sがこのスマートフォンの履歴から削除され、それらを除いて再生回数が再計算されます。%2$s</item>
+    </plurals>
+    <string name="settings_listening_history_confirm_no_listens">その日には再生履歴がありません。%s</string>
+    <string name="settings_listening_history_confirm_clear_button">消去</string>
+    <string name="settings_listening_history_clear_failed">履歴を消去できませんでした。もう一度お試しください。</string>
+    <plurals name="settings_listening_history_cleared_plays">
+        <item quantity="other">%d回分の再生履歴を消去しました</item>
+    </plurals>
+
+    <!-- Settings > Web Library Sheets -->
+    <string name="web_library_export_what_to_include">含める内容</string>
+    <string name="web_library_export_save_as_file">ファイルとして保存</string>
+    <string name="web_library_export_send_to_target">%sへ送信</string>
+    <string name="web_library_export_send_to_picker">送信先…</string>
+    <string name="web_library_export_send_to_title">送信先</string>
+    <string name="web_library_export_plays_detail">最近の%,d回分</string>
+    <string name="web_library_export_history_label">再生履歴全体</string>
+    <plurals name="web_library_export_history_detail">
+        <item quantity="other">%2$s以降に%1$s回再生</item>
+    </plurals>
+    <string name="web_library_export_history_none">まだ再生していません</string>
+    <string name="web_library_export_history_note">Web版の「あなたの記録」用に、このスマートフォンでのすべての再生を含みます。聴いた年ごとに、1枚のレコードに刻まれます。</string>
+    <string name="web_library_export_recent_plays">最近の再生</string>
+    <string name="web_library_export_history_file_only">再生履歴全体は保存したファイルにのみ入り、送信には含まれません。</string>
+    <string name="web_library_export_done_history">再生履歴全体も送信されました: %s。</string>
+    <string name="web_library_import_what_to_import">インポートする内容</string>
+    <string name="web_library_import_action_import">インポート</string>
+    <string name="web_library_import_reading_title">ファイルを読み取り中</string>
+    <string name="web_library_import_adding_title">ライブラリに追加中</string>
+    <string name="web_library_import_done_title">インポートしました</string>
+    <string name="web_library_import_failed_title">インポートできませんでした</string>
+    <!-- Settings > Blocked Songs -->
+    <string name="blocked_songs_title">ブロックした曲</string>
+    <string name="blocked_songs_subtitle">これらの曲はすべての同期でスキップされます。「ブロック解除」をタップすると再び許可されます。</string>
+    <string name="blocked_songs_empty_title">ブロックした曲はありません</string>
+    <string name="blocked_songs_empty_desc">「削除してブロック」でブロックした曲がここに表示されます。「ブロック解除」をタップすると、次の同期で再び許可されます。</string>
+    <plurals name="blocked_songs_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <string name="blocked_songs_unblock_button">ブロック解除</string>
+
+    <!-- Settings > Library Health -->
+    <string name="settings_library_health_desc">ダウンロード済みのすべての曲の形式とビットレートの内訳です。同期で実際に取得している内容を確認できます。</string>
+    <string name="settings_library_health_section_breakdown">ライブラリの内訳</string>
+    <string name="settings_library_health_empty_hint">ダウンロード済みの曲はまだありません。先に同期を実行してください。</string>
+    <string name="settings_library_health_total_downloaded">ダウンロード合計</string>
+    <string name="settings_library_health_count_and_pct">%1$d · %2$s</string>
+    <string name="settings_library_health_avg_kbps">平均 %d kbps</string>
+    <string name="settings_library_health_format_unknown">不明</string>
+    <string name="settings_library_health_section_backfill">メタデータを補完</string>
+    <plurals name="settings_library_health_backfill_idle_desc">
+        <item quantity="other">%d曲はv0.8.1より前にダウンロードされ、形式が不明と表示されたままです。一度だけスキャンして、ディスクから実際のコーデックとビットレートを読み取ってください。</item>
+    </plurals>
+    <string name="settings_library_health_scan_files">ファイルをスキャン</string>
+    <string name="settings_library_health_scanning_progress">スキャン中… %1$d / %2$d</string>
+    <plurals name="settings_library_health_scan_complete">
+        <item quantity="other">スキャン完了: %2$d曲中%1$d曲を更新しました。</item>
+    </plurals>
+    <plurals name="settings_library_health_scan_unreadable">
+        <item quantity="other">%d曲はまだ読み取れませんでした。ディスク上にないか、MediaMetadataRetrieverで対応していない可能性があります。</item>
+    </plurals>
+    <string name="settings_library_health_retry_scan">スキャンを再試行</string>
+    <string name="settings_library_health_section_missing_downloads">不足しているダウンロード</string>
+    <plurals name="settings_library_health_restore_queued">
+        <item quantity="other">%d曲をキューに追加しました。バックグラウンドでダウンロードされ、「同期」タブに進捗が表示されます。</item>
+    </plurals>
+    <string name="settings_library_health_done">完了</string>
+    <plurals name="settings_library_health_missing_downloads_desc">
+        <item quantity="other">%d曲は以前ダウンロードされましたが、ファイルがこの端末にありません。先に取得元のアカウントを接続してから、再びダウンロードしてください。</item>
+    </plurals>
+    <plurals name="settings_library_health_download_again_button">
+        <item quantity="other">%d曲を再びダウンロード</item>
+    </plurals>
+    <string name="settings_library_health_section_verify_library">ライブラリを検証</string>
+    <string name="settings_library_health_verify_idle_desc">ダウンロードキューとライブラリを照合し、「同期」タブに表示される曲とストレージの統計を再構築します。プレイリストには触れず、ネットワーク同期も開始しません。</string>
+    <string name="settings_library_health_verify_button">検証</string>
+    <string name="settings_library_health_checking_library_progress">ライブラリを確認中… %1$d / %2$d</string>
+    <plurals name="settings_library_health_verified_missing_files">
+        <item quantity="other">不足しているファイルが%d件見つかりました</item>
+    </plurals>
+    <plurals name="settings_library_health_verified_stale_entries">
+        <item quantity="other">古いエントリを%d件整理しました</item>
+    </plurals>
+    <string name="settings_library_health_verified_summary">検証しました — %1$s、%2$s。</string>
+    <plurals name="settings_library_health_adopted_songs">
+        <item quantity="other">すでにディスク上にある%d曲を見つけ、ライブラリに追加しました。</item>
+    </plurals>
+    <plurals name="settings_library_health_scanned_tracks_none_matched">
+        <item quantity="other">まだダウンロードしていない曲%d曲を確認しましたが、端末内のファイルと一致するものはありませんでした。</item>
+    </plurals>
+    <string name="settings_library_health_verify_again_button">もう一度確認</string>
+    <string name="settings_library_health_verification_failed">確認を完了できませんでした: %s</string>
+    <string name="settings_library_health_retry">再試行</string>
+    <string name="settings_library_health_section_quality_info">音質情報</string>
+    <string name="settings_library_health_refresh_quality_info_title">音質情報を更新</string>
+    <string name="settings_library_health_refresh_quality_info_desc">情報が欠けているFLACの曲について、ビット深度とサンプリングレートを再取得します。バックグラウンドで実行されます。</string>
+    <string name="settings_library_health_refreshing_quality_info_toast">音質情報を更新しています。バックグラウンドで実行中です。</string>
+    <string name="settings_library_health_refresh_button">更新</string>
+    <string name="settings_library_health_section_flac_upgrades">FLACへのアップグレード</string>
+    <string name="settings_library_health_flac_upgrades_desc">まだFLACになっていないダウンロード済みの曲について、ロスレス版を探します。バックグラウンドで実行が続きます。同期のたびに実行するには、「オーディオと音質」でオンにしてください。</string>
+    <string name="settings_library_health_check_upgrades_button">アップグレードを確認</string>
+    <string name="settings_library_health_section_duplicates">重複</string>
+    <plurals name="settings_duplicates_count">
+        <item quantity="other">重複の可能性がある組み合わせが%d件あります。2つの項目が同じ曲かもしれません。</item>
+    </plurals>
+    <string name="settings_duplicates_none">重複の可能性があるものはありません。</string>
+    <string name="settings_duplicates_last_run">%1$sに整理しました: %2$d件を統合し、使われていないミックスの曲%3$d曲を削除しました。</string>
+    <string name="settings_duplicates_review">確認</string>
+    <string name="settings_duplicates_title">重複の可能性</string>
+    <string name="settings_duplicates_desc">同じ曲かもしれない項目の組み合わせです。統合すると、チェックした方を残し、両方のプレイリスト・再生回数・高く評価した状態を引き継ぎます。「重複ではない」を選ぶと、その組み合わせは二度と表示されません。</string>
+    <string name="settings_duplicates_kind_same_song">同じ曲</string>
+    <string name="settings_duplicates_kind_two_uploads">同じ曲の2つのアップロードまたは掲載</string>
+    <string name="settings_duplicates_kind_two_files">同じ曲がこの端末に2つあります</string>
+    <string name="settings_duplicates_kind_version_words">タイトルと長さは同じで、バージョンの表記が異なります</string>
+    <string name="settings_duplicates_merge">統合</string>
+    <string name="settings_duplicates_not_duplicate">重複ではない</string>
+    <string name="settings_duplicates_confirm_title">余分なコピーを削除しますか？</string>
+    <string name="settings_duplicates_confirm_text">どちらもこの端末にあります。統合すると「%1$s」を残し、もう一方のファイル（%2$s）を削除します。</string>
+    <string name="settings_duplicates_confirm_yes">統合して削除</string>
+    <string name="settings_duplicates_cancel">キャンセル</string>
+    <string name="settings_duplicates_merged">統合しました。</string>
+    <string name="settings_duplicates_merged_file_removed">統合しました。余分なコピーを削除しました。</string>
+    <string name="settings_duplicates_not_merged">この2つを統合できませんでした。</string>
+    <string name="settings_duplicates_kept_file_missing">残そうとしているコピーはもうこの端末にありません。もう一方を残してください。</string>
+    <string name="settings_duplicates_dismissed">今後は表示されません。</string>
+    <string name="settings_duplicates_merge_all">すべて統合（%1$d）</string>
+    <string name="settings_duplicates_merge_all_title">すべての組み合わせを統合しますか？</string>
+    <plurals name="settings_duplicates_merge_all_text">
+        <item quantity="other">%1$d件の組み合わせを統合し、それぞれチェックした項目を残します。元に戻すことはできません。</item>
+    </plurals>
+    <plurals name="settings_duplicates_merge_all_files">
+        <item quantity="other">うち%1$d件では、余分なファイルがこの端末から削除されます。</item>
+    </plurals>
+    <plurals name="settings_duplicates_merge_all_left_out">
+        <item quantity="other">バージョンの表記が異なる%1$d件は対象外です。区別できるのはあなただけです。</item>
+    </plurals>
+    <plurals name="settings_duplicates_merge_all_cant_merge">
+        <item quantity="other">今は統合できない%1$d件は対象外です。理由はそれぞれのカードに表示されます。</item>
+    </plurals>
+    <string name="settings_duplicates_merge_all_yes">すべて統合</string>
+    <string name="settings_duplicates_merge_all_progress">%2$d件中%1$d件を統合中</string>
+    <string name="settings_duplicates_merge_all_stop">停止</string>
+    <plurals name="settings_duplicates_merge_all_done">
+        <item quantity="other">%1$d件を統合しました。</item>
+    </plurals>
+    <string name="settings_duplicates_merge_all_done_some_failed">%1$d件を統合しました。%2$d件は統合できませんでした。</string>
+    <string name="settings_duplicates_merge_all_stopped">停止しました。%1$d件を統合しました。</string>
+    <string name="settings_duplicates_merge_all_stopped_some_failed">停止しました。%1$d件を統合しました。%2$d件は統合できませんでした。</string>
+    <string name="settings_duplicates_why_backed_up_twice">どちらも別々のファイルとしてGoogle Driveにバックアップされているため、統合できません。</string>
+    <string name="settings_duplicates_why_downloading">ダウンロードがまだ実行中です。完了してからもう一度お試しください。</string>
+    <string name="settings_duplicates_why_changed">一覧を読み込んだ後に曲が変更されました。</string>
+    <string name="settings_duplicates_why_error">統合中に問題が発生しました。</string>
+    <string name="settings_library_health_section_lyrics">歌詞</string>
+    <string name="settings_library_health_fetch_lyrics_title">歌詞を取得</string>
+    <string name="settings_library_health_fetch_lyrics_queued_desc">キューに入っており、適した接続を待っています。タップすると、どのネットワークでも今すぐ開始します。</string>
+    <string name="settings_library_health_fetch_lyrics_idle_desc">歌詞が欠けているダウンロード済みの曲の歌詞を探します。バックグラウンドで実行が続くので、アプリを離れても構いません。進捗は通知に表示されます。</string>
+    <string name="settings_library_health_fetch_lyrics_button">歌詞を取得</string>
+    <string name="settings_library_health_fetching_lyrics_progress">歌詞を取得中… %1$d / %2$d</string>
+    <string name="settings_library_health_fetching_lyrics">歌詞を取得中…</string>
+    <plurals name="settings_library_health_lyrics_done_updated">
+        <item quantity="other">完了: %d曲を更新しました。</item>
+    </plurals>
+    <string name="settings_library_health_lyrics_done_nothing">完了: 更新が必要なものはありませんでした。</string>
+    <plurals name="settings_library_health_lyrics_not_found">
+        <item quantity="other">%d曲の歌詞が見つかりませんでした。</item>
+    </plurals>
+    <string name="settings_library_health_lyrics_bailed">途中で停止しました。歌詞サービスが応答していません。少し待ってからもう一度お試しください。</string>
+    <string name="settings_library_health_fetch_again_button">もう一度取得</string>
+
+    <!-- Settings > Equalizer -->
+    <string name="settings_equalizer_loudness_first_run_message">音量の正規化がオンです。ライブラリをバックグラウンドで測定するにつれて、曲ごとの音量がそろっていきます。</string>
+    <string name="settings_equalizer_bit_perfect_bypassed">バイパス中: ビットパーフェクト出力がオンのため、DACには加工されていない音が送られます。イコライザーを使うには、「オーディオと音質」でハイレゾ出力を「USB DACに合わせる」に切り替えてください。</string>
+    <string name="settings_equalizer_section_5band_eq">5バンド イコライザー</string>
+    <string name="settings_equalizer_section_bass_boost">低音ブースト</string>
+    <string name="settings_equalizer_section_loudness">音量の正規化</string>
+    <string name="settings_equalizer_loudness_desc">すべての曲を一定の音量で再生します。</string>
+    <plurals name="settings_equalizer_loudness_backfill_progress">
+        <item quantity="other">%2$d曲中%1$d曲</item>
+    </plurals>
+    <string name="settings_equalizer_loudness_charging_hint">充電中は自動的に続きます。</string>
+    <string name="settings_equalizer_section_preamp">プリアンプ</string>
+    <string name="settings_equalizer_save_preset">プリセットを保存</string>
+    <string name="settings_equalizer_save">保存</string>
+    <string name="settings_equalizer_preset_flat">フラット</string>
+    <string name="settings_equalizer_preset_bass_boost">低音ブースト</string>
+    <string name="settings_equalizer_preset_treble_boost">高音ブースト</string>
+    <string name="settings_equalizer_preset_vocal">ボーカル</string>
+    <string name="settings_equalizer_preset_rock">ロック</string>
+    <string name="settings_equalizer_preset_pop">ポップ</string>
+    <string name="settings_equalizer_preset_jazz">ジャズ</string>
+    <string name="settings_equalizer_preset_classical">クラシック</string>
+    <string name="settings_equalizer_save_preset_dialog_title">プリセットを保存</string>
+    <string name="settings_equalizer_preset_name_label">プリセット名</string>
+
+    <!-- The Sound sheet -->
+    <string name="sound_title">サウンド</string>
+    <string name="sound_close">閉じる</string>
+    <string name="sound_looks">ルック</string>
+    <string name="sound_look_flat">フラット</string>
+    <string name="sound_look_bass">低音</string>
+    <string name="sound_look_warm">ウォーム</string>
+    <string name="sound_look_bright">ブライト</string>
+    <string name="sound_look_vocal">ボーカル</string>
+    <string name="sound_look_quiet">小音量で聴く</string>
+    <string name="sound_off">イコライザーはオフです。曲本来の音で聴けます。</string>
+    <string name="sound_off_bit_perfect">イコライザーはオフです。%1$sへビットパーフェクトで出力します。</string>
+    <string name="sound_comparing">同じ音量で、イコライザーなしの音</string>
+    <string name="sound_compare">長押しで比較</string>
+    <string name="sound_compare_pill">イコライザー オフ · 同じ音量</string>
+    <string name="sound_comparing_state">比較中</string>
+    <string name="sound_reset">リセット</string>
+    <string name="sound_save_look">ルックとして保存</string>
+    <string name="sound_saved_as">%1$sとして保存済み</string>
+    <string name="sound_bass">低音</string>
+    <string name="sound_treble">高音</string>
+    <string name="sound_db">%1$s dB</string>
+    <string name="sound_axis_db">dB</string>
+    <string name="sound_axis_hz">Hz</string>
+    <string name="sound_band_hz">%1$s Hz</string>
+    <string name="sound_band_khz">%1$s kHz</string>
+    <string name="sound_save_title">ルックとして保存</string>
+    <string name="sound_rename_title">ルックの名前を変更</string>
+    <string name="sound_look_name">名前</string>
+    <string name="sound_save">保存</string>
+    <string name="sound_rename">名前を変更</string>
+    <string name="sound_delete">削除</string>
+    <string name="sound_cancel">キャンセル</string>
+    <string name="sound_looks_full">保存済みのルックが%1$d件あります。別のルックを保存するには、1件を長押しして削除してください。</string>
+    <string name="sound_cast_title">%1$sにキャスト中</string>
+    <string name="sound_cast_body">このキャストではイコライザーを変更できません。デバイス自体が音楽を再生しています。キャストを停止すると戻ります。</string>
+    <string name="sound_dac_line">%1$s（USB DAC）</string>
+    <string name="sound_bit_perfect">ビットパーフェクト</string>
+    <string name="sound_not_bit_perfect">ビットパーフェクトではありません</string>
+    <string name="sound_dac_title">このDACでイコライザーを使いますか？</string>
+    <string name="sound_dac_body">%1$sは曲をビットパーフェクトで再生できます。イコライザーをオンにすると、Stashが先に音を加工するため、ビットパーフェクトにはなりません。</string>
+    <string name="sound_dac_note">StashはDACごとに1回だけ確認します。後で「サウンド」で変更できます。</string>
+    <string name="sound_dac_use">イコライザーを使う</string>
+    <string name="sound_dac_keep">ビットパーフェクトを維持</string>
+    <string name="settings_loudness_title">音量の正規化</string>
+
+    <!-- Settings > Link Stash on the Web -->
+    <string name="settings_web_link_remove_device_title">%sを削除しますか？</string>
+    <string name="settings_web_link_remove_device_desc">この端末がすぐに見えなくなります。そのライブラリはそのまま残ります。</string>
+    <string name="settings_web_link_action_remove">削除</string>
+    <string name="settings_web_link_unlink_everything_title">すべて連携解除しますか？</string>
+    <string name="settings_web_link_unlink_everything_desc">連携済みのすべてのブラウザとコンピュータが一度に連携解除されます。どのライブラリからも何も削除されません。</string>
+    <string name="settings_web_link_action_unlink_everything">すべて連携解除</string>
+    <string name="settings_web_link_section_link_browser">ブラウザまたはコンピュータを連携</string>
+    <string name="settings_web_link_not_linked_instructions">play.stashfm.app、またはコンピュータのStashを開き、› 設定 › あなたのスマートフォン</string>
+    <string name="settings_web_link_scan_code_button">コードをスキャン</string>
+    <string name="settings_web_link_section_linked_devices">連携済みデバイス</string>
+    <string name="settings_web_link_link_another_browser">別のブラウザまたはコンピュータを連携</string>
+    <string name="settings_web_link_up_to_four">最大4台</string>
+    <string name="settings_web_link_section_handoff">引き継ぎ</string>
+    <string name="settings_web_link_handoff_title">続きから再生</string>
+    <string name="settings_web_link_handoff_subtitle">再生中の曲を連携済みデバイスと共有します。</string>
+    <string name="settings_web_link_section_your_library">あなたのライブラリ</string>
+    <string name="settings_web_link_send_library_title">ライブラリをブラウザに送信</string>
+    <string name="settings_web_link_send_library_subtitle">送信するものを選びます: 高く評価した曲、再生回数、各プレイリスト。</string>
+    <string name="settings_web_link_section_waiting_for_you">あなた宛て</string>
+    <string name="settings_web_link_sent_you_summary">%1$sが%2$sを送信しました</string>
+    <string name="settings_web_link_sent_problem_discard">%s 破棄してください。</string>
+    <string name="settings_web_link_sent_actions_subtitle">追加するか、追加するものを選ぶか、破棄してください。</string>
+    <string name="settings_web_link_section_unlink">連携解除</string>
+    <string name="settings_web_link_unlink_note">連携解除しても、ライブラリから何も削除されません。</string>
+    <string name="settings_web_link_device_this_phone">このスマートフォン</string>
+    <string name="settings_web_link_device_linked">連携済み</string>
+    <string name="settings_web_link_device_last_used_today">最終使用: 今日</string>
+    <string name="settings_web_link_device_last_used_yesterday">最終使用: 昨日</string>
+    <plurals name="settings_web_link_device_last_used_days">
+        <item quantity="other">最終使用: %d日前</item>
+    </plurals>
+    <string name="settings_web_link_reading_code">コードを読み取り中…</string>
+    <string name="settings_web_link_confirm_title">%sを連携しますか？</string>
+    <string name="settings_web_link_confirm_body_before_code">"コンピュータで確認を求められます: "</string>
+    <string name="settings_web_link_confirm_body_after_code">。ここで再生中の曲が見えるようになり、ライブラリをミラーリングするか選べます。</string>
+    <string name="settings_web_link_confirm_from_link_warning">自分のコンピュータで「スマートフォンを連携」を開いたばかりで、そのコンピュータが目の前にある場合のみ続けてください。</string>
+    <string name="settings_web_link_action_link">連携</string>
+    <string name="settings_web_link_waiting_computer">"コンピュータを待っています… · "</string>
+    <string name="settings_web_link_waiting_desc">%sに同じ6桁の数字が表示されていることを確認し、そちらで「連携」をタップしてください。</string>
+    <string name="settings_web_link_linked_to">%sと連携済み</string>
+    <string name="settings_web_link_linked_desc">連携しました。まだ何もミラーリングされていません。</string>
+    <string name="settings_web_link_confirm_body_after_code_computer">。その後、このスマートフォンがリモコンになります。そちらでStashが再生中はここで確認でき、ここでタップしたものがそちらで再生されます。</string>
+    <string name="settings_web_link_linked_desc_computer">連携しました。そちらでStashを開いて何か再生してください。このスマートフォンがリモコンになります。「再生先 › コンピュータ」で音楽をそちらへ移せます。</string>
+    <string name="settings_web_link_code_label">"コード "</string>
+    <string name="settings_web_link_scan_again">もう一度スキャン</string>
+    <string name="settings_web_link_action_rename">名前を変更</string>
+    <string name="settings_web_link_rename_dialog_title">名前を変更</string>
+    <string name="settings_web_link_rename_me_hint">連携済みデバイスにはこの名前が表示されます。</string>
+    <string name="settings_web_link_rename_other_hint">この名前はこのスマートフォンにだけ残ります。</string>
+
+    <!-- Settings > Your Stash -->
+    <string name="settings_your_stash_title">あなたのStash</string>
+    <string name="settings_your_stash_nav_subtitle">Webプレーヤーの連携、デバイス、サポーターの状態、クラウド、バックアップを確認</string>
+    <string name="settings_hub_stash_sign_in_title">Stashにログイン</string>
+    <string name="settings_hub_stash_sign_in_subtitle">高く評価した曲、プレイリスト、履歴をすべてのデバイスで</string>
+    <string name="settings_hub_stash_signed_in_subtitle">あなたのStash · デバイス、再生、ログイン</string>
+    <string name="settings_hub_stash_member_subtitle">同期を続けるには、もう一度ログインしてください</string>
+    <string name="settings_hub_stash_unreadable_subtitle">現在、あなたのStashに接続できません</string>
+    <string name="settings_your_stash_posture">あなたのStashはあなたのデバイスです。アカウントは任意で、なくても何も変わりません。スマートフォンとブラウザが共有するものは、デバイスを離れる前に暗号化されます。</string>
+    <string name="settings_your_stash_section_devices">デバイス</string>
+    <string name="settings_your_stash_no_browser_yet">連携済みのブラウザはまだありません</string>
+    <string name="settings_your_stash_section_supporter">サポーター</string>
+    <string name="settings_your_stash_supporter_offer_subtitle">Ko-fiで5ドル以上支援しましたか？Ko-fiのメールアドレスで解除できます。</string>
+    <string name="settings_your_stash_supporter_code_here">サポーターコードはこのスマートフォンにあります</string>
+    <string name="settings_your_stash_section_cloud">クラウド</string>
+    <string name="settings_your_stash_cloud_connect_title">クラウドストレージを接続</string>
+    <string name="settings_your_stash_cloud_signed_out">このスマートフォンではログアウト済みです。再接続してください</string>
+    <string name="settings_your_stash_section_backups">バックアップ</string>
+    <string name="settings_your_stash_section_coming">今後の予定</string>
+    <string name="settings_your_stash_coming_passkey_title">パスキーで復旧</string>
+    <string name="settings_your_stash_coming_passkey_desc">スマートフォンをなくしても、パスキーであなたのStashを戻せます。メールアドレスは引き続き不要です。</string>
+    <string name="settings_your_stash_coming_backup_title">毎晩の暗号化バックアップ</string>
+    <string name="settings_your_stash_coming_backup_desc">ライブラリと設定を毎晩バックアップし、先にスマートフォンで暗号化するので、読めるのはあなただけです。</string>
+    <string name="settings_your_stash_coming_restore_title">新しいスマートフォンに復元</string>
+    <string name="settings_your_stash_coming_restore_desc">ライブラリ、高く評価した曲、設定を新しいスマートフォンへ。ログイン情報は引き継がれません。</string>
+    <string name="settings_your_stash_coming_note">予定ですが、まだ実装されていません。時期は未定です。</string>
+
+    <!-- Settings > Mirror -->
+    <string name="settings_mirror_dir_off">オフ</string>
+    <string name="settings_mirror_dir_both">双方向</string>
+    <string name="settings_mirror_dir_to_web">スマートフォン → Web</string>
+    <string name="settings_mirror_dir_to_phone">Web → スマートフォン</string>
+    <string name="settings_mirror_section_title">デバイス間でミラーリング</string>
+    <string name="settings_mirror_section_desc">オフの場合、各デバイスで別々のライブラリを保持します。ミラーリングされる内容はエンドツーエンドで暗号化されます。</string>
+    <string name="settings_mirror_likes_title">高く評価した曲</string>
+    <string name="settings_mirror_likes_waiting_share">" · %sが高く評価した曲を共有するのを待っています。"</string>
+    <string name="settings_mirror_likes_choose_combine">" · 統合方法を選んでください"</string>
+    <string name="settings_mirror_playlists_title">プレイリスト</string>
+    <plurals name="settings_mirror_playlists_chosen">
+        <item quantity="other">" · %d件を選択済み"</item>
+    </plurals>
+    <string name="settings_mirror_choose_playlists_title">プレイリストを選択</string>
+    <string name="settings_mirror_choose_playlists_subtitle">SpotifyとYouTube MusicのプレイリストはWebへ一方向のみ送信され、Webでは読み取り専用です。</string>
+    <string name="settings_mirror_plays_title">再生回数</string>
+    <string name="settings_mirror_plays_subtitle_note">" · Webでの再生は履歴に表示されますが、Stashミックスには表示されません"</string>
+    <plurals name="settings_mirror_held_unlikes">
+        <item quantity="other">ミラーリングで、このスマートフォンからの「高く評価」の取り消し%1$d件を保留しています。%2$sへ送信しますか、それとも高く評価したままにしますか？</item>
+    </plurals>
+    <string name="settings_account_likes_external_title">SpotifyとYouTubeで高く評価した曲を含める</string>
+    <string name="settings_account_likes_external_summary">そちらで高く評価した曲が、アカウント上のStashの高く評価した曲として扱われます。オフの場合、Stashで高く評価した曲のみです。</string>
+    <plurals name="settings_account_likes_external_held">
+        <item quantity="other">SpotifyとYouTubeで高く評価した曲%1$d曲がStashアカウントから外れます。SpotifyとYouTubeでは高く評価したままです。</item>
+    </plurals>
+    <string name="settings_mirror_keep_likes">高く評価したままにする</string>
+    <string name="settings_mirror_send_unlikes">取り消しを送信</string>
+    <string name="settings_mirror_playlists_spotify_ytm_note">SpotifyまたはYouTube Musicから同期されるプレイリストは、この設定にかかわらずスマートフォン → Webの一方向のみです。</string>
+    <string name="settings_mirror_new_playlists_too">新しいプレイリストもミラーリング</string>
+    <plurals name="settings_mirror_playlist_songs">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <string name="settings_mirror_playlist_readonly_web">" · スマートフォンから、Webでは読み取り専用"</string>
+    <string name="settings_mirror_playlist_shared_mix">" · 共有ミックス"</string>
+    <string name="settings_mirror_switch_off_note">1つをオフにすると、そのミラーリングが停止し、すべてのコピーはそのまま残ります。</string>
+    <string name="settings_mirror_first_merge_title">高く評価した曲: %2$sに%1$d曲、ここに%3$d曲</string>
+    <string name="settings_mirror_first_merge_changed">回答後に高く評価した曲が変わりました。数値をもう一度確認してください。</string>
+    <string name="settings_mirror_merge_add_theirs">%sのものをこのスマートフォンのものに追加</string>
+    <string name="settings_mirror_merge_likes_here">ここに%d曲</string>
+    <string name="settings_mirror_merge_replace_with_theirs">このスマートフォンのものを%sのもので置き換える</string>
+    <plurals name="settings_mirror_merge_removes_here">
+        <item quantity="other">ここの高く評価した曲%d曲を削除します</item>
+    </plurals>
+    <string name="settings_mirror_merge_combine_title">統合する</string>
+    <string name="settings_mirror_merge_combine_detail">両方を残し、どこでも%d曲</string>
+    <string name="settings_mirror_merge_use_theirs">%sのものを使う</string>
+    <string name="settings_mirror_merge_use_mine">このスマートフォンのものを使う</string>
+    <plurals name="settings_mirror_merge_removes_there">
+        <item quantity="other">%2$sの高く評価した曲%1$d曲を削除します</item>
+    </plurals>
+    <string name="settings_mirror_merge_external_likes_stay">SpotifyまたはYouTube Musicで高く評価した曲は、このスマートフォンでも高く評価したままです。</string>
+    <string name="settings_mirror_merge_yes_remove">はい、削除します</string>
+    <string name="settings_mirror_merge_turn_on">オンにする</string>
+
+    <!-- Settings > LibraryPickerSheet -->
+    <string name="settings_picker_likes">高く評価した曲</string>
+    <string name="settings_picker_plays">再生回数</string>
+    <string name="settings_picker_playlists">プレイリスト</string>
+    <string name="settings_picker_playlists_none">なし</string>
+    <string name="settings_picker_playlists_ticked_of_total">%2$d件中%1$d件</string>
+    <string name="settings_picker_choose_playlists_desc">プレイリストを選択</string>
+    <string name="settings_picker_all">すべて</string>
+    <string name="settings_picker_none">なし</string>
+    <plurals name="settings_picker_songs_count">
+        <item quantity="other">%,d曲</item>
+    </plurals>
+    <string name="settings_picker_shared_mix">" · 共有ミックス"</string>
+
+    <!-- Settings > InboxPrompt -->
+    <string name="settings_inbox_sent_you">%sを送信しました。</string>
+    <string name="settings_inbox_adding_note">追加しても、ライブラリから何も削除されません。</string>
+    <string name="settings_inbox_add_to_library">ライブラリに追加</string>
+    <string name="settings_inbox_choose_what_to_add">追加するものを選択</string>
+    <string name="settings_inbox_not_now">今はしない</string>
+    <string name="settings_inbox_discard">破棄</string>
+    <string name="settings_inbox_what_to_add">追加するもの</string>
+    <string name="settings_inbox_who_sent">%sが送信</string>
+    <string name="settings_inbox_opening_what_sent">%sが送信したものを開いています…</string>
+    <string name="settings_inbox_adding_to_library">ライブラリに追加中…</string>
+
+    <!-- Settings > QrScanner -->
+    <string name="settings_qr_point_at_code">コンピュータのコードに向けてください。</string>
+    <string name="settings_qr_permission_desc">Stashがコードをスキャンするにはカメラが必要です。カメラアプリでスキャンすることもできます。</string>
+    <string name="settings_qr_allow_camera">カメラを許可</string>
+    <string name="settings_qr_close_scanner">スキャナーを閉じる</string>
+    <!-- Settings > Diagnostics Preview -->
+    <string name="diagnostics_title">診断</string>
+    <string name="diagnostics_failed_to_build">診断情報を作成できませんでした</string>
+    <string name="diagnostics_review_description">共有される内容を確認してください。パスワードやトークンは含まれません。「共有」では、このレポートと最近の完全なログを含むzipが送信されます。GitHubのIssueに添付してください。</string>
+    <string name="diagnostics_share_subject">Stashの診断情報</string>
+    <string name="diagnostics_share_no_app">共有できるアプリがありません。</string>
+    <string name="diagnostics_share_button">共有</string>
+    <string name="diagnostics_copied_toast">コピーしました</string>
+    <string name="diagnostics_copy_button">コピー</string>
+    <string name="diagnostics_open_issue_button">GitHubのIssueを開く</string>
+    <!-- Settings > Cloud Storage -->
+    <string name="settings_cloud_section_title">クラウドストレージ</string>
+    <string name="settings_cloud_gdrive_add_songs_title">Google Driveから曲を追加</string>
+    <string name="settings_cloud_gdrive_add_songs_subtitle">Stashが見られるのは、あなたが選んだ曲だけです。</string>
+    <string name="settings_cloud_gdrive_account_unidentified">Googleがどのアカウントか示さなかったため、Stashは他のGoogle Driveアカウントと区別できません。</string>
+    <string name="settings_cloud_gdrive_add_account_title">別のGoogleアカウントを追加</string>
+    <string name="settings_cloud_gdrive_add_account_subtitle">アカウントを選び、次にその曲を選びます。</string>
+    <string name="settings_cloud_gdrive_already_connected">%1$sとして接続済みです。</string>
+    <plurals name="settings_cloud_gdrive_already_connected_adding">
+        <item quantity="other">%1$sとして接続済みです。%2$d曲を追加しています。</item>
+    </plurals>
+    <string name="settings_cloud_gdrive_save_here_title">このアカウントに保存してバックアップ</string>
+    <string name="settings_cloud_gdrive_saving_to">今後は保存とバックアップが%1$sへ送られます。すでに保存済みの曲はそのまま残ります。</string>
+    <plurals name="settings_cloud_gdrive_waiting_on">
+        <item quantity="other">%1$d曲が%2$sを待っています。</item>
+    </plurals>
+    <plurals name="settings_cloud_gdrive_already_in">
+        <item quantity="other">%1$d曲はすでに%2$sにあります。</item>
+    </plurals>
+    <plurals name="settings_cloud_gdrive_waiting_for_reconnect">
+        <item quantity="other">%1$d曲が再接続を待っています</item>
+    </plurals>
+    <string name="settings_cloud_disconnected">%1$sの接続を解除しました。</string>
+    <string name="settings_cloud_disconnect_failed">%1$sの接続を解除できませんでした。もう一度お試しください。</string>
+    <string name="settings_cloud_folder_removed">フォルダを削除しました。</string>
+    <string name="settings_cloud_folder_remove_failed">このフォルダを削除できませんでした。もう一度お試しください。</string>
+    <string name="settings_cloud_folder_add_title">音楽フォルダを追加</string>
+    <string name="settings_cloud_folder_add_subtitle">読み取り専用です。ファイルはそのまま残ります。</string>
+    <string name="settings_cloud_disconnect_dialog_title">%1$sの接続を解除しますか？</string>
+    <string name="settings_cloud_disconnect_dialog_body_intro">Stashはこのスマートフォンでのこのログイン情報を忘れます。</string>
+    <plurals name="settings_cloud_disconnect_dialog_removed">
+        <item quantity="other">%2$sからのみストリーミングする%1$d曲が、再生履歴とともにライブラリから外れます。</item>
+    </plurals>
+    <plurals name="settings_cloud_disconnect_dialog_kept">
+        <item quantity="other">ダウンロード済みの%d曲はこのスマートフォンに残ります。</item>
+    </plurals>
+    <string name="settings_cloud_disconnect_dialog_gdrive_pending">保存待ちの曲は保存されません。</string>
+    <string name="settings_cloud_disconnect_dialog_backup_off">別のアカウントでオンにするまで、バックアップはオフになります。</string>
+    <string name="settings_cloud_disconnect_dialog_saves_move">Google Driveへの保存には%1$sを使います。</string>
+    <string name="settings_cloud_disconnect_dialog_untouched">%1$s内のファイルには影響しません。</string>
+
+    <string name="settings_cloud_folders_section_title">クラウドフォルダ</string>
+    <string name="settings_cloud_add_folder_from_provider">%1$sからフォルダを追加</string>
+    <string name="settings_cloud_add_folder">フォルダを追加</string>
+    <string name="settings_cloud_rescan_title">今すぐ再スキャン</string>
+    <string name="settings_cloud_rescan_subtitle">クラウドで追加・変更・削除された曲を取り込みます。Stashは1日2回も確認します。</string>
+    <string name="settings_cloud_remove_folder_dialog_title">%1$sを削除しますか？</string>
+    <string name="settings_cloud_remove_folder_dialog_body">その曲はライブラリから外れます。ただし、ダウンロードした曲はこのスマートフォンに残ります。クラウドからは何も削除されません。</string>
+    <string name="settings_cloud_folder_fallback_name">このフォルダ</string>
+    <string name="settings_cloud_remove_folder_content_desc">フォルダを削除</string>
+
+    <plurals name="settings_cloud_scan_running_songs_so_far">
+        <item quantity="other">スキャン中… 現在%d曲</item>
+    </plurals>
+    <string name="settings_cloud_scan_didnt_finish">前回のスキャンは完了しませんでした</string>
+    <plurals name="settings_cloud_folder_songs_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <string name="settings_cloud_last_checked">%sに確認</string>
+
+    <string name="settings_cloud_gdrive_backup_title">ダウンロードをGoogle Driveにバックアップ</string>
+    <string name="settings_cloud_gdrive_backup_default_subtitle">新しいダウンロードは、Drive内のStashフォルダに保存されます。同期と同様、同期がWi-Fiのみに設定されている場合はWi-Fiを待ちます。</string>
+    <string name="settings_cloud_backup_try_again_title">もう一度試す</string>
+    <string name="settings_cloud_backup_no_space_subtitle">Google Driveに空きができたら。</string>
+    <plurals name="settings_cloud_backup_existing_title">
+        <item quantity="other">既存のダウンロード%d件をバックアップ</item>
+    </plurals>
+    <string name="settings_cloud_backup_backfill_subtitle">バックアップをオンにする前にダウンロードしたもの。</string>
+
+    <string name="settings_cloud_folder_picker_up_desc">上へ</string>
+    <string name="settings_cloud_picker_default_title">音楽フォルダを選択</string>
+    <string name="settings_cloud_folder_picker_empty_root">ここにフォルダはありません。</string>
+    <string name="settings_cloud_folder_picker_empty_subfolder">中にフォルダはありません。このフォルダを使いますか？</string>
+    <string name="settings_cloud_use_this_folder">このフォルダを使う</string>
+
+    <string name="settings_cloud_time_just_now">たった今</string>
+    <plurals name="settings_cloud_time_minutes_ago">
+        <item quantity="other">%d分前</item>
+    </plurals>
+    <plurals name="settings_cloud_time_hours_ago">
+        <item quantity="other">%d時間前</item>
+    </plurals>
+    <plurals name="settings_cloud_time_days_ago">
+        <item quantity="other">%d日前</item>
+    </plurals>
+    <!-- Settings > Your record -->
+    <string name="settings_your_record_section">あなたの記録</string>
+    <string name="settings_your_record_open">あなたの記録</string>
+    <plurals name="settings_your_record_summary">
+        <item quantity="other">Spotifyから: %1$s回再生。</item>
+    </plurals>
+    <string name="settings_your_record_import">Spotifyからインポート</string>
+    <string name="settings_your_record_newer">新しいコピーを取り込む</string>
+    <string name="settings_your_record_import_subtitle">Spotifyのデータダウンロードにある再生履歴です。Stashはこのスマートフォンでファイルを読み取ります。何もアップロードされません。</string>
+    <string name="settings_your_record_remove">インポートした履歴を削除</string>
+    <string name="settings_your_record_remove_subtitle">あなたの記録はStashでの再生に戻ります。</string>
+    <string name="settings_your_record_remove_title">インポートした履歴を削除しますか？</string>
+    <string name="settings_your_record_remove_body">SpotifyとLast.fmからあなたの記録のために取り込んだものはすべて、このスマートフォンから削除されます。Stashでの再生は残ります。取り込んだプレイリストと高く評価した曲はライブラリに残ります。</string>
+    <string name="settings_your_record_remove_confirm">削除</string>
+    <string name="settings_your_record_cancel">キャンセル</string>
+    <string name="settings_your_record_removed">インポートした履歴を削除しました。</string>
+    <string name="settings_your_record_remove_busy">インポートが実行中です。完了してから削除してください。</string>
+    <string name="settings_your_record_remove_failed">今は削除できませんでした。もう一度お試しください。</string>
+    <string name="settings_your_record_show">ホームに表示</string>
+    <string name="settings_your_record_show_subtitle">「あなたの記録を再生」はホームで非表示です。</string>
+    <string name="settings_your_record_shown">「あなたの記録を再生」がホームに戻りました</string>
+    <string name="soundcloud_connect">SoundCloudを接続</string>
+    <string name="soundcloud_public_profile">または公開プロフィールを使う</string>
+    <string name="soundcloud_profile_url">プロフィールURL</string>
+    <string name="soundcloud_use_public_likes">公開された高く評価した曲を使う</string>
+    <string name="soundcloud_connect_failed">接続できませんでした。もう一度試すか、公開プロフィールを使ってください。</string>
+    <string name="soundcloud_disconnect">SoundCloudの接続を解除</string>
+    <string name="soundcloud_disconnect_body">このアカウントの同期を停止します。ライブラリとダウンロード済みファイルはここに残ります。</string>
+    <string name="soundcloud_cancel">キャンセル</string>
+
+    <!-- Settings > Accounts: Connection Status -->
+    <string name="settings_account_session_expired">セッションの有効期限が切れました。同期を続けるには再接続してください。</string>
+    <string name="settings_account_session_expired_for">%1$sのセッションの有効期限が切れました。同期を続けるには再接続してください。</string>
+    <string name="settings_account_connecting">接続中...</string>
+
+    <!-- Settings Hub Subtitles -->
+    <string name="settings_summary_cellular_on">モバイルデータ オン</string>
+    <string name="settings_summary_cellular_off">モバイルデータ オフ</string>
+    <string name="settings_summary_lossless">ロスレス · %1$s</string>
+    <string name="settings_summary_opus">Opus · %1$s</string>
+    <string name="settings_summary_connected_count">%1$d件接続済み</string>
+    <string name="settings_theme_follow_system">システムに従う</string>
+    <string name="settings_summary_pure_black">ピュアブラック</string>
+    <plurals name="settings_summary_tracks_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+
+    <!-- Settings > Supporter Claim Messages -->
+    <string name="settings_supporter_msg_code_sent">新しいコードを送信しています。</string>
+    <string name="settings_supporter_msg_bad_email">メールアドレスの形式ではないようです。確認してもう一度お試しください。</string>
+    <string name="settings_supporter_msg_bad_code">そのコードは使えませんでした。確認するか、新しいコードを送信してください。</string>
+    <string name="settings_supporter_msg_rate_limited_min">試行回数が多すぎます。1分お待ちください。</string>
+    <string name="settings_supporter_msg_rate_limited_mins">試行回数が多すぎます。%1$d分お待ちください。</string>
+    <string name="settings_supporter_msg_not_configured">現在、解除を利用できません。後でもう一度お試しください。</string>
+    <string name="settings_supporter_msg_unreachable">Stashに接続できませんでした。接続を確認してもう一度お試しください。</string>
+    <string name="settings_supporter_msg_unlocked_pending">コードを受け付けました。Stashが確認すると、無制限のTidalがここに表示されます。</string>
+
+    <!-- Settings > Web Library Import -->
+    <string name="web_library_import_intro_this_file_has">このファイルには</string>
+    <string name="web_library_import_intro_body">%1$s、%2$s、%3$s、%4$sがあります。</string>
+    <string name="web_library_import_result_added">%1$sを追加しました。</string>
+    <string name="web_library_import_result_nothing_new">新しいものはありません。すべてすでに持っていました。</string>
+    <plurals name="web_library_import_playlists_updated">
+        <item quantity="other">すでに持っていた%,d件のプレイリストに新しい曲</item>
+    </plurals>
+    <plurals name="web_library_import_likes">
+        <item quantity="other">高く評価した曲%,d曲</item>
+    </plurals>
+    <plurals name="web_library_import_plays">
+        <item quantity="other">再生%,d回</item>
+    </plurals>
+    <plurals name="web_library_import_playlists">
+        <item quantity="other">プレイリスト%,d件</item>
+    </plurals>
+    <string name="web_library_inbox_add_failed">追加できませんでした。もう一度お試しください。</string>
+
+    <!-- Settings > FLAC Upgrades -->
+    <string name="settings_flac_upgrade_checking">アップグレードを確認中…</string>
+    <string name="settings_flac_upgrade_waiting">実行待ちです。実行できるようになると自動的に開始します。同期がWi-Fiのみに設定されている場合はWi-Fiで実行します。</string>
+    <string name="settings_flac_upgrade_stopped">完了前に停止しました。</string>
+    <string name="settings_flac_upgrade_streaming_mode">Stashはオンラインに設定されているため、アップグレードするダウンロードはありません。</string>
+    <string name="settings_flac_upgrade_lossless_disabled">先に「オーディオと音質」でダウンロード音質をロスレスに設定してください。</string>
+    <string name="settings_flac_upgrade_nothing">アップグレードするものはありません。ダウンロード済みの曲はすべてすでにFLACか、過去2週間以内に確認済みです。</string>
+    <string name="settings_flac_upgrade_done_none">完了: 新しいFLAC版は見つかりませんでした。</string>
+    <string name="settings_flac_upgrade_done_upgraded">完了: %1$sをFLACにアップグレードしました。</string>
+    <string name="settings_flac_upgrade_detail_no_match">%1$sのロスレス版はまだありません。2週間後に再確認します。</string>
+    <string name="settings_flac_upgrade_detail_failed">今回は%1$sを確認できませんでした。次回の実行で再試行します。</string>
+    <plurals name="settings_flac_upgrade_tracks">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <!-- Add-ons phase 2: Add from a link (Settings › Lossless sources › Advanced). -->
+    <!-- Settings › Add-ons (add-ons phase 4): the list, the play order, an add-on's page, Add from a link, the "Not made by Stash" sheet. -->
+    <string name="settings_addons_title">アドオン</string>
+    <string name="settings_addons_hub_empty">ほかの場所から曲を追加</string>
+    <string name="settings_addons_order_section">再生する順序</string>
+    <string name="settings_addons_order_hint">Stashは上から順に曲を探します。ドラッグして順序を変更できます。</string>
+    <string name="settings_addons_order_footer">どれにも曲がない場合は、JioSaavn、次にYouTubeの順に探します。</string>
+    <string name="settings_addons_row_qobuz">あなたのQobuzアカウント</string>
+    <string name="settings_addons_row_tidal">Tidal</string>
+    <string name="settings_addons_row_tidal_own">Tidal · 自分のサーバー</string>
+    <string name="settings_addons_official">公式</string>
+    <string name="settings_addons_official_summary">公式 · %1$s</string>
+    <string name="settings_addons_official_claimed">あなたのアドオン「%1$s」がこれを名乗っています。これを追加するには、そのアドオンを削除してください。</string>
+    <string name="settings_addons_official_claimed_unnamed">あなたのアドオンの1つがこれを名乗っています。これを追加するには、そのアドオンを削除してください。</string>
+    <string name="settings_addons_not_made">Stash製ではありません</string>
+    <string name="settings_addons_not_made_host">Stash製ではありません · %1$s</string>
+    <string name="settings_addons_get_section">アドオンを追加</string>
+    <string name="settings_addons_link_title">リンクから追加</string>
+    <string name="settings_addons_link_subtitle">貼り付け · スキャン</string>
+    <string name="settings_addons_other_section">その他のアドオン</string>
+    <!-- Stash's Tidal's quick check (a Cloudflare Turnstile page), offered when the phone couldn't vouch for itself. -->
+    <string name="settings_addons_tidal_check_title">簡単な確認</string>
+    <string name="settings_addons_tidal_check_body">StashのTidalでは、まもなく端末ごとに簡単な確認が必要になります。Tidalを使い続けられるよう、今のうちに済ませてください。数秒で終わり、確認は1回だけです。</string>
+    <string name="settings_addons_tidal_check_failed_not_available">StashのTidalは現在利用できません。</string>
+    <string name="settings_addons_tidal_check_failed_unreadable">Stashのサーバーから読み取れない応答が返りました。</string>
+    <string name="settings_addons_tidal_check_failed_refused">確認が完了しませんでした。もう一度お試しください。</string>
+    <string name="settings_addons_tidal_check_failed_too_many">このネットワークからは本日すでに多くの端末が追加されています。明日もう一度お試しください。</string>
+    <string name="settings_addons_tidal_check_failed_busy">StashのTidalが混み合っています。1分ほど待ってからもう一度お試しください。</string>
+    <string name="settings_addons_tidal_check_failed_cant_add">StashのTidalでは現在端末を追加できません。しばらくしてからもう一度お試しください。</string>
+    <string name="settings_addons_tidal_check_failed_unreachable">Stashのサーバーに接続できませんでした。もう一度お試しください。</string>
+    <string name="settings_addons_tidal_check_failed_generic">問題が発生しました。もう一度お試しください。</string>
+    <string name="settings_addons_tidal_check_action">確認する</string>
+    <string name="settings_addons_tidal_check_sending">確認中…</string>
+    <string name="settings_addons_tidal_check_screen_title">簡単な確認</string>
+    <string name="settings_addons_tidal_check_screen_unreachable">確認画面を読み込めませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="settings_addons_move_up">%1$sを上へ移動</string>
+    <string name="settings_addons_move_down">%1$sを下へ移動</string>
+    <string name="settings_addons_switch_desc">%1$sを使う</string>
+    <string name="settings_addons_remove_desc">%1$sを削除</string>
+    <!-- How an add-on is doing, in plain words. -->
+    <string name="settings_addons_status_working">動作中</string>
+    <string name="settings_addons_status_off">オフになっています</string>
+    <string name="settings_addons_not_loaded">現在接続できません</string>
+    <string name="settings_addons_status_verify">確認が必要です</string>
+    <string name="settings_addons_status_sign_in">ログインが必要です</string>
+    <string name="settings_addons_status_verify_detail">そのページを1回開くと動作を始めます。Stashはページやそのアドレスを記録しません。</string>
+    <string name="settings_addons_verify_opening">ページを開いています</string>
+    <string name="settings_addons_settings_action">設定</string>
+    <string name="settings_addons_mornye_title">Mornye拡張機能</string>
+    <string name="settings_addons_mornye_subtitle">この端末で動作する拡張機能をインストールし、ログインして設定します</string>
+    <string name="settings_addons_page_extension_settings">拡張機能の設定</string>
+    <string name="settings_addons_page_extension_ran">この端末で動作し、表示されているサイトと通信します。Stashは送信内容を記録も保存もしません。</string>
+    <string name="settings_mornye_title">Mornye拡張機能</string>
+    <string name="settings_mornye_unavailable">このバージョンのStashでは拡張機能を利用できません。</string>
+    <string name="settings_mornye_installed">インストール済み</string>
+    <string name="settings_mornye_available">利用可能</string>
+    <string name="settings_mornye_advanced">詳細設定</string>
+    <string name="settings_mornye_loading">読み込み中…</string>
+    <string name="settings_mornye_none">拡張機能はまだありません。下から、またはファイルからインストールしてください。</string>
+    <string name="settings_mornye_all_installed">すべてインストール済み</string>
+    <string name="settings_mornye_install">インストール</string>
+    <string name="settings_mornye_installing">インストール中…</string>
+    <string name="settings_mornye_from_file">ファイルから…</string>
+    <string name="settings_mornye_refresh">更新</string>
+    <string name="settings_mornye_refreshing">更新中…</string>
+    <string name="settings_mornye_update_to">%1$sにアップデート</string>
+    <string name="settings_mornye_updating">アップデート中…</string>
+    <string name="settings_mornye_settings">設定</string>
+    <string name="settings_mornye_close">閉じる</string>
+    <string name="settings_mornye_from">%1$sから</string>
+    <string name="settings_mornye_no_search">検索なし</string>
+    <string name="settings_mornye_state_off">オフ</string>
+    <string name="settings_mornye_state_ready">準備完了</string>
+    <string name="settings_mornye_state_needs">%1$sが必要です</string>
+    <string name="settings_mornye_remove_desc">%1$sを削除</string>
+    <string name="settings_mornye_remove_title">%1$sを削除しますか？</string>
+    <string name="settings_mornye_remove_body">取得元として使われなくなり、この端末にある設定とログイン情報が削除されます。</string>
+    <string name="settings_mornye_verified">確認済み</string>
+    <string name="settings_mornye_not_verified">未確認</string>
+    <string name="settings_mornye_signed_in">ログイン済み</string>
+    <string name="settings_mornye_not_signed_in">未ログイン</string>
+    <string name="settings_mornye_verify_again">もう一度確認</string>
+    <string name="settings_mornye_forget">削除</string>
+    <string name="settings_mornye_sign_out">ログアウト</string>
+    <string name="settings_mornye_quality_note">音質は「オーディオと音質」の設定とロスレスのスイッチからStashが決めるため、拡張機能自体の音質設定は使われません。</string>
+    <string name="settings_mornye_keeps_yes">曲を再生し、ダウンロード時には保存します。</string>
+    <string name="settings_mornye_save">保存</string>
+    <string name="settings_mornye_saved">保存しました。</string>
+    <string name="settings_mornye_saved_type">保存済み。入力して変更</string>
+    <string name="settings_mornye_continue">続ける</string>
+    <string name="settings_mornye_done">完了しました。</string>
+    <string name="settings_mornye_not_worked">うまくいきませんでした。</string>
+    <string name="settings_mornye_signed_out">ログアウトしました。</string>
+    <string name="settings_mornye_file_unreadable">そのファイルを読み取れませんでした。</string>
+    <string name="settings_mornye_file_too_big">そのファイルは大きすぎます（32 MB超）。</string>
+    <string name="settings_mornye_page_busy">別のページが開いています。完了するか閉じてから、もう一度お試しください。</string>
+    <string name="settings_mornye_signed_in_done">ログインしました。</string>
+    <string name="settings_mornye_verify_desc">%1$sを確認</string>
+    <string name="settings_mornye_settings_desc">%1$sの設定</string>
+    <string name="settings_mornye_update_desc">%1$sを%2$sにアップデート</string>
+    <string name="settings_mornye_reset_title">拡張機能のログイン情報がリセットされました</string>
+    <string name="settings_mornye_reset_body">この端末でログイン情報を守る鍵が作り直されたため、拡張機能の保存済みログイン情報と設定を開けませんでした。もう一度ログインしてください。</string>
+    <string name="settings_mornye_reset_ok">OK</string>
+    <string name="settings_mornye_repositories">リポジトリ</string>
+    <string name="settings_mornye_show">表示</string>
+    <string name="settings_mornye_hide">非表示</string>
+    <string name="settings_mornye_repo_count">拡張機能 %1$d件</string>
+    <string name="settings_mornye_repo_count_builtin">拡張機能 %1$d件 · 内蔵</string>
+    <string name="settings_mornye_repo_link">リポジトリのリンク</string>
+    <string name="settings_mornye_repo_add">追加</string>
+    <string name="settings_addons_status_settings">設定が必要です</string>
+    <string name="settings_addons_status_settings_detail">設定で求められている項目を入力すると、動作を始めます。</string>
+    <string name="settings_addons_verify_action">確認する</string>
+    <string name="settings_addons_sign_in_action">ログイン</string>
+    <string name="settings_addons_verify_screen_title">確認</string>
+    <string name="settings_addons_verify_unreachable">ページを読み込めませんでした。</string>
+    <string name="settings_addons_verify_refused">この拡張機能が指定したページは、Stashでは開きません。</string>
+    <string name="settings_addons_verify_failed">うまくいきませんでした。もう一度お試しください。</string>
+    <string name="settings_addons_verify_done">確認しました。</string>
+    <string name="settings_addons_status_new_link">新しいリンクが必要です</string>
+    <string name="settings_addons_status_new_link_detail">追加したリンクが使えなくなりました。このアドオンの運営者に新しいリンクを聞いて、ここで置き換えてください。</string>
+    <string name="settings_addons_status_newer">新しいStashが必要です</string>
+    <string name="settings_addons_status_newer_detail">最新バージョンには、このバージョンより新しいStashが必要です。使い続けるにはStashをアップデートしてください。</string>
+    <!-- An add-on handed over a file that wasn't what it said (a lossy file it called lossless, a video, a stub far shorter than the song). %1$s: the time it is used again, e.g. 14:30. -->
+    <string name="settings_addons_status_wrong_file">説明と違うファイルが送られてきました。%1$sまで使いません。</string>
+    <string name="settings_addons_status_wrong_file_short">説明と違うファイルが送られてきました。</string>
+    <string name="settings_addons_status_wrong_file_detail">代わりに次の取得元で再生し、あとでこのアドオンをもう一度試します。</string>
+    <string name="settings_addons_status_wants_more">見られる範囲が広がります: 確認してください</string>
+    <string name="settings_addons_status_wants_more_detail">同意した範囲を超える情報を求めるようになりました。確認するまでStashは使いません。</string>
+    <string name="settings_addons_status_changed">追加したアドオンではなくなっています</string>
+    <string name="settings_addons_status_changed_detail">リンク先が別のアドオンになっているため、Stashは使うのを止めました。削除し、提供元を信頼できる場合のみ追加し直してください。</string>
+    <string name="settings_addons_status_replaced">Stashに内蔵されています</string>
+    <string name="settings_addons_status_replaced_detail">Stashに同名のアドオンが内蔵され、そちらが使われています。このコピーは使われていないので、削除できます。</string>
+    <string name="settings_addons_status_only_bitchord_detail">Stashは使うのを止めました。削除できます。</string>
+    <string name="settings_addons_could_not_save">保存できませんでした。もう一度お試しください。</string>
+    <string name="settings_addons_unreadable">追加したばかりのアドオンを読み取れなかったため、ここには表示されていません。保存はされています。Stashを閉じて、開き直してください。</string>
+    <string name="settings_addons_status_paused">一時停止中</string>
+    <string name="settings_addons_status_paused_detail">待つよう求められたか、続けて何度か失敗しました。Stashはまもなくもう一度試します。</string>
+    <string name="settings_addons_status_unreachable_detail">接続できませんでした。自動でもう一度試します。</string>
+    <string name="settings_addons_blocked">Stashがこのアドオンをオフにしました。</string>
+    <string name="settings_addons_blocked_harmful">Stashがこのアドオンをオフにしました。有害だと報告されています。</string>
+    <string name="settings_addons_blocked_broken">Stashがこのアドオンをオフにしました。動作しないと報告されています。</string>
+    <string name="settings_addons_blocked_impersonation">Stashがこのアドオンをオフにしました。偽物だと報告されています。</string>
+    <!-- What Stash uses from an add-on. -->
+    <string name="settings_addons_use_plays">曲の再生</string>
+    <string name="settings_addons_use_lossless">ロスレス</string>
+    <string name="settings_addons_use_downloads">ダウンロード</string>
+    <string name="settings_addons_use_lyrics">歌詞</string>
+    <!-- An add-on's page. -->
+    <string name="settings_addons_version">バージョン %1$s</string>
+    <string name="settings_addons_page_does">できること</string>
+    <string name="settings_addons_page_sees">見られる情報</string>
+    <string name="settings_addons_page_sees_nothing_now">現在このアドオンには何も求めていないため、そのサーバーには何も見えていません。</string>
+    <string name="settings_addons_page_sees_address_only">現在このアドオンに曲は求めていません。ただし時々状態を確認するため、そのサーバーにはあなたのIPアドレスだけが見えています。</string>
+    <string name="settings_addons_page_sees_when_on_label">オンのとき、そのサーバーに見える情報</string>
+    <string name="settings_addons_page_order">再生する順序</string>
+    <!-- ICU message: {0} is the row's place (1, 2, 3…), {1} how many rows there are. -->
+    <string name="settings_addons_page_asked">{1}件中{0,selectordinal,other{#}}番目に確認</string>
+    <string name="settings_addons_page_move_up">上へ移動</string>
+    <string name="settings_addons_page_move_down">下へ移動</string>
+    <string name="settings_addons_page_allowance">利用枠</string>
+    <string name="settings_addons_page_used_of">本日 %2$d件中 %1$d件使用</string>
+    <string name="settings_addons_page_used">本日 %1$d件使用</string>
+    <string name="settings_addons_page_review">確認する</string>
+    <string name="settings_addons_replace_link">リンクを置き換える</string>
+    <string name="settings_addons_remove">削除</string>
+    <string name="settings_addons_remove_title">%1$sを削除しますか？</string>
+    <string name="settings_addons_remove_body">Stashはそこへ曲を求めるのを止め、そこで見つけた情報を忘れます。ダウンロード済みの曲は残ります。</string>
+    <string name="settings_addons_tidal_stash_desc">Stash独自のTidal取得元です。1日の利用枠の範囲で、誰でもロスレスとハイレゾを利用できます。</string>
+    <string name="settings_addons_tidal_own_desc">Stashのサーバーではなく、自分のサーバー経由でTidalを再生します。</string>
+    <string name="settings_addons_tidal_own_server">サーバー</string>
+    <string name="settings_addons_tidal_own_token">トークン保存済み</string>
+    <string name="settings_addons_tidal_use_stash">代わりにStashのTidalを使う</string>
+    <string name="settings_addons_tidal_use_stash_title">代わりにStashのTidalを使いますか？</string>
+    <string name="settings_addons_tidal_use_stash_body">Stashはあなたのサーバーとそのトークンを忘れ、TidalはStash独自のものに戻ります。自分のサーバーをもう一度使うには、アドオンのリンクから追加し直してください。アドオンのリンクがないサーバーは、このバージョンでは追加し直せません。</string>
+    <string name="settings_addons_qobuz_desc">自分のアカウントは、ほかの取得元と同じように使われます。ログインとログアウトは「ロスレス取得元」で行えます。</string>
+    <!-- Add from a link. -->
+    <string name="settings_addons_add_desc">アドオンのリンクを貼り付けるか、共有するか、スキャンしてください。追加される前に、Stashが内容を表示します。</string>
+    <string name="settings_addons_replace_desc">このアドオンの新しいリンクを貼り付けるか、スキャンしてください。再生する順序での位置はそのままです。</string>
+    <string name="settings_addons_link_label">アドオンのリンク</string>
+    <string name="settings_addons_paste">貼り付け</string>
+    <string name="settings_addons_scan">スキャン</string>
+    <string name="settings_addons_link_check">リンクを読み取る</string>
+    <string name="settings_addons_link_checking">アドオンを読み取り中…</string>
+    <string name="settings_addons_preview_uses">Stashが使うもの</string>
+    <string name="settings_addons_preview_after_tidal">Tidalにない曲をここへ求めます。最初に確認するには上へドラッグしてください。</string>
+    <string name="settings_addons_preview_after_others">ほかの取得元のあとにここへ求めます。最初に確認するには上へドラッグしてください。</string>
+    <string name="settings_addons_preview_alone">ほかの取得元がオンになっていないため、ストリーミングやダウンロードするすべての曲をここへ求めます。</string>
+    <string name="settings_addons_password_label">パスワード</string>
+    <string name="settings_addons_password_desc">このアドオンにはパスワードが必要です。運営者から渡されたものを入力してください。</string>
+    <string name="settings_addons_add">追加</string>
+    <string name="settings_addons_cancel">キャンセル</string>
+    <string name="settings_addons_replace">置き換える</string>
+    <!-- Why a link can't be added. -->
+    <string name="settings_addons_refused_not_addon">そのリンクはアドオンではありません。</string>
+    <string name="settings_addons_refused_only_bitchord">このアドオンはBitChordでのみ動作します。</string>
+    <string name="settings_addons_refused_newer">このアドオンには新しいStashが必要です。</string>
+    <string name="settings_addons_refused_unreachable">そのアドオンに接続できませんでした。リンクと接続を確認してください。</string>
+    <string name="settings_addons_refused_nothing">このアドオンには、Stashが再生できるものがまだありません。</string>
+    <string name="settings_addons_refused_https">アドオンのリンクはhttps://で始まる必要があります。</string>
+    <string name="settings_addons_refused_local">アドオンでは、自分のネットワーク内のアドレスを使えません。</string>
+    <string name="settings_addons_refused_phone">このアドオンは端末上で動作します。Stashではまだ追加できません。</string>
+    <string name="settings_addons_refused_already">このアドオンはすでに追加されています。</string>
+    <string name="settings_addons_refused_different">そのリンクは別のアドオンのものです。「アドオン」から追加してください。</string>
+    <string name="settings_addons_refused_needs_password">このアドオンにはパスワードが必要です。</string>
+    <string name="settings_addons_refused_bad_password">そのパスワードには、Stashが送信できない文字が含まれています。</string>
+    <string name="settings_addons_clipboard_empty">貼り付けるものがありません。先にアドオンのリンクをコピーしてください。</string>
+    <!-- The "Not made by Stash" sheet. %1$s is the add-on's name, %2$s the address its server runs on. -->
+    <string name="settings_addons_sheet_runs_on">%1$sは%2$sで動作しています。Stashが運営や確認をしているものではありません。</string>
+    <string name="settings_addons_sheet_sees_label">そのサーバーに見える情報</string>
+    <string name="settings_addons_sees_play_next_save">再生する各曲、キューにある次の曲、保存する各曲の名前、アーティスト、アルバム、長さ、録音コードと、あなたのIPアドレス。</string>
+    <string name="settings_addons_sees_play_next">再生する各曲と、キューにある次の曲の名前、アーティスト、アルバム、長さ、録音コードと、あなたのIPアドレス。</string>
+    <string name="settings_addons_sees_play_save">再生する各曲と、保存する各曲の名前、アーティスト、アルバム、長さ、録音コードと、あなたのIPアドレス。</string>
+    <string name="settings_addons_sees_play">再生する各曲の名前、アーティスト、アルバム、長さ、録音コードと、あなたのIPアドレス。</string>
+    <string name="settings_addons_sees_save">保存する各曲の名前、アーティスト、アルバム、長さ、録音コードと、あなたのIPアドレス。</string>
+    <string name="settings_addons_sees_address">あなたのIPアドレス。</string>
+    <string name="settings_addons_sheet_never_label">決して渡されない情報</string>
+    <string name="settings_addons_sheet_never">あなたのアカウント、パスワード、ほかのアドオンからの情報。</string>
+    <string name="settings_addons_sheet_trust">信頼できる人のアドオンだけを追加してください。</string>
+    <string name="settings_addons_sheet_add">それでも追加</string>
+    <string name="settings_addons_sheet_replace">それでも置き換える</string>
+    <string name="settings_addons_sheet_more_title">見られる範囲が広がります</string>
+    <string name="settings_addons_sheet_more_intro">%2$sで動作する%1$sが、同意した範囲を超える情報を求めるようになりました。Stashが運営や確認をしているものではありません。</string>
+    <string name="settings_addons_sheet_allow">許可する</string>
+
+    <!-- Qobuz token -->
+    <string name="settings_qobuz_use_token">代わりにトークンを使う</string>
+    <string name="settings_qobuz_token_label">ユーザー認証トークン</string>
+    <string name="settings_qobuz_token_hint">play.qobuz.comまたはopen.qobuz.comから（user_auth_token）</string>
+
+    <!-- Stash accounts (optional): the welcome screen. Shown over the listener's own covers. -->
+    <string name="account_cd_wordmark">Stash</string>
+    <string name="account_welcome_title">あなたの音楽を。\nどのデバイスでも。</string>
+    <string name="account_welcome_lead">1回ログインすれば、高く評価した曲、プレイリスト、履歴がスマホ、ブラウザ、パソコンについてきます。</string>
+    <string name="account_create_action">Stashを作成</string>
+    <string name="account_have_account_action">アカウントを持っています</string>
+    <string name="account_optional_note">任意です。アカウントがなくてもStashは同じように使えます。</string>
+    <string name="account_not_now">今はしない</string>
+    <!-- Screen reader: which of the four sign-up steps this is, e.g. "Step 2 of 4" -->
+    <string name="account_cd_step">ステップ %1$d / %2$d</string>
+    <string name="account_cd_chosen">選択済み</string>
+    <string name="account_cd_not_chosen">未選択</string>
+    <string name="account_continue">続ける</string>
+
+    <!-- Sign up, step 1: the Stash name (3 to 24 of a-z 0-9 _; used only to sign in) -->
+    <string name="account_name_title">Stash名を決めてください</string>
+    <string name="account_name_lead">ログインに使う名前です。ほかの人には見えません。</string>
+    <string name="account_name_label">Stash名</string>
+    <string name="account_name_placeholder">your_name</string>
+    <string name="account_name_rule">英字、数字、_ を3〜24文字</string>
+    <string name="account_name_taken">その名前は使われています。別の名前をお試しください。</string>
+    <string name="account_name_good">使えます</string>
+    <string name="account_name_taken_sign_in">作成したばかりですか？ ログイン</string>
+
+    <!-- Sign up, step 2: the password (10 characters or more) -->
+    <string name="account_password_title">パスワードを作成</string>
+    <string name="account_password_lead">覚えやすい短い文がおすすめです。</string>
+    <string name="account_password_label">パスワード</string>
+    <string name="account_password_rule">10文字以上</string>
+    <plurals name="account_password_more">
+        <item quantity="other">あと%1$d文字</item>
+    </plurals>
+    <string name="account_password_good">使えます</string>
+    <string name="account_password_is_name">Stash名とは別のものを選んでください。</string>
+    <string name="account_password_common">多くの人が使っているパスワードです。別のものを選んでください。</string>
+    <string name="account_password_note">Stashはあなたのパスワードを見ることがないため、リセットできません。ログイン済みのデバイスからは新しいパスワードを設定できます。</string>
+    <string name="account_password_show">パスワードを表示</string>
+    <string name="account_password_hide">パスワードを非表示</string>
+    <string name="account_making">Stashを作成中</string>
+
+    <!-- Sign up, step 3: the listening choice. Two equal tiles, nothing chosen until the listener picks. -->
+    <string name="account_share_title">再生履歴を\n共有しますか？</string>
+    <string name="account_share_lead">あなた次第です。どちらでもすべて同期されます。</string>
+    <string name="account_share_on_title">再生履歴を共有する</string>
+    <string name="account_share_on_body">再生、スキップ、高く評価した曲が、履歴やよりよいおすすめに使われます。</string>
+    <string name="account_private_title">非公開にする</string>
+    <string name="account_private_body">Stashは再生した曲を読み取れません。ライブラリはそのまま同期されます。</string>
+    <string name="account_share_note">いつでも変更できます。共有した内容は削除できます。</string>
+
+    <!-- Sign up, step 4: the recovery code (24 characters, shown in 6 groups of 4) -->
+    <string name="account_recovery_title">安全な場所に\n保管してください</string>
+    <string name="account_recovery_lead">ログイン済みのデバイスがなく、パスワードを忘れた場合、このコードだけが戻る方法です。</string>
+    <string name="account_recovery_code_label">復旧コード</string>
+    <!-- Screen reader: the recovery card. %1$s is the Stash name, %2$s the code spelled out -->
+    <string name="account_cd_recovery_code">%1$sの復旧コード: %2$s</string>
+    <string name="account_recovery_save">保存</string>
+    <string name="account_recovery_copy">コピー</string>
+    <string name="account_recovery_copied">コピーしました</string>
+    <string name="account_recovery_saved_action">保存しました</string>
+    <string name="account_recovery_skip">今はスキップ</string>
+    <string name="account_recovery_skip_anyway">それでもスキップ</string>
+    <string name="account_recovery_skip_warning">コードがなく、パスワードを忘れ、ログイン済みのデバイスもない場合、オンラインのコピーは誰も開けません。この端末には独自のライブラリが残ります。</string>
+    <!-- The saved file. %1$s is the Stash name, %2$s the code in six groups -->
+    <string name="account_recovery_file_name">Stash復旧コード（%1$s）.txt</string>
+    <string name="account_recovery_file_text">Stash復旧コード\n\nStash名: %1$s\n復旧コード: %2$s\n\nパスワードを忘れた場合は、Stash名とこのコードでログインしてください。安全な場所に保管してください。Stashでは再表示できません。</string>
+
+    <!-- Sign up: done -->
+    <string name="account_done_title">ようこそ、%1$sさん</string>
+    <string name="account_done_lead">この端末は今同期中です。ほかの場所でログインすれば、すべてそこにあります。</string>
+    <string name="account_expiry_note">4か月間誰も開かなかったアカウントは削除されます。どのデバイスでもStashを開けば保持されます。</string>
+    <string name="account_see_your_stash">Your Stashを見る</string>
+
+    <!-- Sign in -->
+    <string name="account_sign_in_title">おかえりなさい</string>
+    <string name="account_sign_in_action">ログイン</string>
+    <string name="account_sign_in_use_code">忘れましたか？ 復旧コードを使う</string>
+    <string name="account_sign_in_use_password">代わりにパスワードを使う</string>
+    <string name="account_sign_in_code_placeholder">K7QF-3M9X-…</string>
+    <string name="account_sign_in_code_note">次に新しいパスワードを設定します。</string>
+    <string name="account_sign_in_create_instead">代わりにStashを作成</string>
+    <!-- This phone is linked to a browser or computer the old way and is about to sign in to an account -->
+    <string name="account_sign_in_leaves_link_title">この端末は連携済みです</string>
+    <string name="account_sign_in_leaves_link_body">ログインすると、この端末はアカウントのデバイスへ移ります。現在連携しているブラウザやパソコンとの連携は終了します。この端末から何も削除されません。</string>
+    <string name="account_opening_title">Stashを開いています</string>
+    <string name="account_opening_lead">この端末でロックを解除しています。パスワードが端末の外に出ることはありません。</string>
+
+    <!-- Sign in: this phone has likes the account doesn't. %1$d = liked songs in the account, %2$d = liked songs only on this phone -->
+    <string name="account_likes_title">この端末にも\n高く評価した曲があります</string>
+    <string name="account_likes_lead">アカウントには高く評価した曲が%1$s曲あります。この端末には、アカウントにまだない曲が%2$s曲あります。</string>
+    <string name="account_likes_combine_title">両方を合わせる</string>
+    <string name="account_likes_combine_body">両方の高く評価した曲をすべて残します。</string>
+    <string name="account_likes_account_title">アカウントのものを使う</string>
+    <string name="account_likes_account_body">この端末だけにある%1$s曲の高評価は、ここで外れます。</string>
+    <string name="account_likes_phone_title">この端末のものを使う</string>
+    <string name="account_likes_phone_body">アカウントの高く評価した曲が、この端末のものになります。</string>
+    <string name="account_likes_note">プレイリストと履歴は常に合わせられます。</string>
+    <string name="account_welcome_back_title">おかえりなさい、%1$sさん</string>
+    <string name="account_welcome_back_lead">高く評価した曲、プレイリスト、履歴がこの端末に入りました。曲は再生に合わせてストリーミングまたはダウンロードされます。</string>
+
+    <!-- A new password: after signing in with the recovery code, from Change password, and for Sign out everywhere -->
+    <string name="account_new_password_title">新しいパスワードを作成</string>
+    <string name="account_new_password_after_code_lead">復旧コードでログインしました。完了するには新しいパスワードを設定してください。</string>
+    <string name="account_new_password_change_lead">ほかのデバイスはログインしたままです。</string>
+    <string name="account_new_password_everywhere_lead">ほかのすべてのデバイスがログアウトされます。この端末はそのままです。</string>
+    <string name="account_new_password_action">パスワードを設定</string>
+    <string name="account_password_changed">パスワードを変更しました。</string>
+    <string name="account_new_code_title">新しい\n復旧コード</string>
+    <string name="account_new_code_lead">古いコードは使えなくなります。このコードを安全な場所に保管してください。</string>
+    <string name="account_everywhere_action">すべてのデバイスからログアウト</string>
+    <string name="account_new_code_everywhere_lead">ほかのすべてのデバイスがログアウトされ、古い復旧コードは使えなくなります。この新しいコードを安全な場所に保管してください。</string>
+    <string name="account_everywhere_done">ほかのすべてのデバイスがログアウトされました。</string>
+
+    <!-- Your Stash, signed in -->
+    <plurals name="account_devices_count">
+        <item quantity="other">デバイス %1$d台</item>
+    </plurals>
+    <string name="account_status_in_sync">%1$s · すべて同期済み</string>
+    <string name="account_status_syncing">%1$s · 同期中</string>
+    <string name="account_device_sign_out">ログアウト</string>
+    <string name="account_device_sign_out_title">%1$sをログアウトしますか？</string>
+    <string name="account_device_sign_out_body">同期が止まり、もう一度ログインが必要になります。そこから何も削除されません。</string>
+    <string name="account_add_device_title">デバイスを追加</string>
+    <string name="account_add_device_subtitle">そこでログインするか、ここからコードをスキャンしてください</string>
+    <string name="account_section_listening">あなたの再生履歴</string>
+    <string name="account_sharing_on">オン: 履歴とおすすめに使われます</string>
+    <string name="account_sharing_off">オフ: Stashは再生した曲を読み取れません</string>
+    <string name="account_sharing_choose">まだ選択されていません</string>
+    <string name="account_section_signing_in">ログイン</string>
+    <string name="account_change_password_title">パスワードを変更</string>
+    <string name="account_change_password_subtitle">ほかのデバイスはログインしたままです</string>
+    <string name="account_recovery_row_saved">保存済み。いつでも新しいものを作成できます。</string>
+    <string name="account_recovery_row_none">まだありません。今すぐ作成してください。</string>
+    <string name="account_new_code_confirm_title">新しい復旧コードを作成しますか？</string>
+    <string name="account_new_code_confirm_body">現在持っているコードは使えなくなります。</string>
+    <string name="account_new_code_confirm_action">新しいものを作成</string>
+    <string name="account_everywhere_subtitle">ほかの人がパスワードを知っている場合</string>
+    <string name="account_sign_out_phone">この端末からログアウト</string>
+    <string name="account_sign_out_phone_title">この端末からログアウトしますか？</string>
+    <string name="account_sign_out_phone_body">ほかのデバイスとの同期が止まります。この端末から何も削除されません。</string>
+    <string name="account_delete_action">アカウントを削除</string>
+    <string name="account_delete_title">アカウントを削除しますか？</string>
+    <string name="account_delete_body">Stash名と、ライブラリのオンラインコピーが完全に削除されます。すべてのデバイスには独自のライブラリが残ります。確認のためパスワードを入力してください。</string>
+    <!-- After this phone deletes its own account (a toast, as the flow's other confirmations are). -->
+    <string name="account_deleted">アカウントを削除しました。この端末にはライブラリが残ります。</string>
+    <string name="account_page_note">ログアウトしても、この端末から何も削除されません。4か月間誰も開かなかったアカウントは削除されます。</string>
+    <string name="account_password_changed_elsewhere">別のデバイスでパスワードが変更されました</string>
+    <string name="account_finish_setup_title">設定を完了</string>
+    <string name="account_finish_setup_choice">再生履歴を共有するか選んでください</string>
+    <string name="account_finish_setup_code">復旧コードを保存</string>
+    <string name="account_set_password_first_title">新しいパスワードを設定</string>
+    <string name="account_set_password_first_subtitle">復旧コードでログインしました</string>
+    <string name="account_likes_waiting_title">この端末にも高く評価した曲があります</string>
+    <string name="account_likes_waiting_subtitle">合わせ方を選んでください</string>
+    <!-- This phone is one of an account's devices (added by a code) but never signed in. %1$s is the Stash name -->
+    <string name="account_member_title">この端末は%1$sさんのStashに入っています</string>
+    <string name="account_member_body">同期はしていますが、まだログインしていません。パスワードを変更するため、またはデバイスが削除されたあとも同期を続けるために、ここでログインしてください。</string>
+    <!-- The same card when this phone's key for the account is from before a "sign out everywhere" (an answer it never got) -->
+    <string name="account_member_old_key_body">その鍵は、すべてのデバイスからログアウトする前のものです。同期を続け、パスワードを変更するために、ここでログインしてください。</string>
+    <!-- The account's sealed file couldn't be read just now (a passing phone error): neither signed in nor out -->
+    <string name="account_unreadable_title">現在この端末でアカウントを読み取れません</string>
+    <string name="account_unreadable_body">何も失われていません。少し待ってからもう一度お試しください。</string>
+    <string name="account_try_again">もう一度試す</string>
+    <!-- A notice row: this phone sent "sign out everywhere" and never got the answer; tapping it runs it again -->
+    <string name="account_everywhere_unfinished_title">すべてのデバイスからのログアウトが完了していません</string>
+    <string name="account_everywhere_unfinished_subtitle">完了するにはもう一度実行してください</string>
+    <string name="account_without_account">アカウントなし</string>
+    <string name="account_lock_title">本人確認</string>
+    <string name="account_lock_subtitle_password">新しいパスワードを設定するにはロックを解除してください</string>
+    <string name="account_lock_subtitle_everywhere">すべてのデバイスからログアウトするにはロックを解除してください</string>
+
+    <!-- Why an account action stopped -->
+    <string name="account_problem_offline">現在Stashに接続できません。1分ほど待ってからもう一度お試しください。</string>
+    <string name="account_problem_denied">その名前とパスワードは一致しません。</string>
+    <string name="account_problem_denied_code">その名前と復旧コードは一致しません。</string>
+    <string name="account_problem_denied_password">そのパスワードは一致しません。</string>
+    <plurals name="account_problem_wait_minutes">
+        <item quantity="other">試行回数が多すぎます。%1$d分待ってから、もう一度お試しください。</item>
+    </plurals>
+    <string name="account_problem_busy">試行回数が多すぎます。1分待ってから、もう一度お試しください。</string>
+    <string name="account_problem_full">アカウントにはスマホが3台あります。先に1台をログアウトしてください。</string>
+    <string name="account_problem_half_signed_out">別のデバイスで、すべてのデバイスからのログアウトが進行中です。1分ほど待ってからもう一度お試しください。</string>
+    <string name="account_problem_cant_open">この端末でアカウントを開けませんでした。何も変更されていません。もう一度お試しください。</string>
+    <string name="account_problem_update">このアカウントにログインするには、Stashをアップデートしてください。</string>
+    <string name="account_problem_too_slow">この端末でアカウントを開くのに時間がかかりすぎました。ほかのアプリを閉じて、もう一度お試しください。</string>
+    <string name="account_problem_memory">この端末には、このアカウントを開くための空きメモリが不足しています。ほかのアプリを閉じて、もう一度お試しください。</string>
+    <string name="account_problem_not_a_code">それは復旧コードではありません。英字と数字24文字です。</string>
+    <string name="account_problem_has_account">この端末のデバイスはすでにStashアカウントに属しています。そのアカウントにログインしてください。</string>
+    <string name="account_problem_not_signed_in">この端末はもうログインしていません。</string>
+    <string name="account_problem_unfinished">完了しませんでした。もう一度お試しください。</string>
+    <string name="account_problem_old_key">この端末には、すべてのデバイスからログアウトする前の鍵があります。先にもう一度ログインしてください。</string>
+    <string name="account_problem_everywhere_unfinished">すべてのデバイスからのログアウトが完了していません。先にこの端末からもう一度実行してください。</string>
+    <string name="account_problem_still_working">前回の試行をまだ完了しています。少し待ってから、もう一度お試しください。</string>
+    <!-- Audio & Quality: playing streams in the phone's own Tidal app -->
+    <string name="tidal_app_row">自分のTidalアプリで再生</string>
+    <string name="tidal_app_row_on">オン</string>
+    <string name="tidal_app_row_off">ストリーミングは自分のTidalプランで再生されます</string>
+    <string name="tidal_app_title">あなたのTidalを、\nStashから再生</string>
+    <string name="tidal_app_title_on">準備完了</string>
+    <string name="tidal_app_lead">曲はこの端末のTidalアプリで、自分のプランを使って再生されます。キューはStashが管理します。</string>
+    <string name="tidal_app_lead_on">ストリーミングする曲は、Tidalアプリで再生されるようになりました。ダウンロードした曲と、Tidalにない曲は、これまでどおりStashで再生されます。</string>
+    <string name="tidal_app_step_app">Tidalアプリ</string>
+    <string name="tidal_app_step_app_found">この端末に見つかりました。そこでログインしていることを確認してください。</string>
+    <string name="tidal_app_step_app_missing">この端末にはまだありません。有料のTidalプランが必要です。</string>
+    <string name="tidal_app_step_control">StashにTidalの操作を許可</string>
+    <string name="tidal_app_step_control_line">Androidではこれは通知へのアクセスと呼ばれ、通知を読み取れるという警告が表示されます。StashはTidalでの再生、一時停止、スキップにのみ使います。</string>
+    <string name="tidal_app_step_control_done">許可済み</string>
+    <string name="tidal_app_get">Tidalを入手</string>
+    <string name="tidal_app_allow">操作を許可</string>
+    <string name="tidal_app_start">聴き始める</string>
+    <string name="tidal_app_done">完了</string>
+    <string name="tidal_app_stop">自分のTidalの使用をやめる</string>
+    <string name="tidal_app_blocked">スイッチがグレー表示になっていますか？ 1回タップしてください。次に「アプリ情報」を開き、⋮メニューをタップして「制限付き設定を許可」を選びます。戻って「操作を許可」をもう一度タップしてください。</string>
+    <string name="tidal_app_open_info">アプリ情報を開く</string>
+    <string name="tidal_app_cd_done">完了</string>
+    <string name="tidal_app_cd_todo">まだ完了していません</string>
+</resources>
