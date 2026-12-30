@@ -1,0 +1,57 @@
+name: Sync upstream
+
+# Personal fork: keep up with rawnaldclark/Stash while preserving the
+# Japanese resources that only exist in this fork.
+on:
+  schedule:
+    - cron: "17 18 * * *" # daily 03:17 JST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Merge upstream, preferring this fork on conflicts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PRE="$(git rev-parse HEAD)"
+          git ls-tree -r --name-only "$PRE" | grep 'values-ja/' > /tmp/ja-files.txt || true
+          git remote add upstream https://github.com/rawnaldclark/Stash.git
+          git fetch upstream master
+          if git merge-base --is-ancestor upstream/master HEAD; then
+            echo "Already up to date with upstream."
+            exit 0
+          fi
+          # -X ours: on conflicting hunks keep this fork's version
+          # (in particular the Japanese resources).
+          git merge -X ours --no-edit upstream/master || true
+          # Resolve any remaining conflicts in favour of this fork.
+          git diff --name-only --diff-filter=U | while read -r f; do
+            git checkout --ours -- "$f"
+            git add -- "$f"
+          done
+          if [ -f .git/MERGE_HEAD ]; then
+            git commit --no-edit
+          fi
+          # Restore Japanese resources exactly as this fork had them,
+          # in case upstream added/changed its own ja files.
+          while read -r f; do
+            git checkout "$PRE" -- "$f"
+          done < /tmp/ja-files.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Restore Japanese resources after upstream sync"
+          fi
+          git push origin HEAD
