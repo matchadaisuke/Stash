@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_notification_title">Stash %1$sの準備ができました</string>
+    <string name="update_notification_tap_to_see">タップして新機能を確認してください。</string>
+    <string name="update_notification_tap_to_download">タップしてGitHubから入手してください。</string>
+    <string name="update_ready_notification_title">Stash %1$sをインストールできます</string>
+    <string name="update_ready_notification_text">タップしてインストールしてください。</string>
+    <string name="notif_downloads_title">曲をダウンロード中</string>
+    <string name="notif_downloads_preparing">準備中…</string>
+    <string name="notif_downloads_progress">%2$d曲中%1$d曲</string>
+    <string name="notif_downloads_progress_waiting">%2$d曲中%1$d曲 · %3$d曲がロスレス待ち</string>
+    <string name="notif_action_pause">一時停止</string>
+    <string name="notif_action_resume">再開</string>
+    <string name="notif_storage_full_title">ダウンロードを一時停止しました</string>
+    <string name="notif_storage_full_text">スマホの空き容量がありません。容量を空けてから「再開」をタップしてください。</string>
+    <string name="notif_rate_limited_title">ダウンロードを減速しています</string>
+    <string name="notif_rate_limited_text">YouTubeから待機を求められました。%1$sごろに再試行します。</string>
+    <plurals name="notif_summary_downloaded">
+        <item quantity="other">%d曲をダウンロードしました</item>
+    </plurals>
+    <string name="notif_summary_try_later">%1$d曲は後でもう一度試します</string>
+    <string name="notif_summary_failed">%1$d曲が失敗</string>
+    <string name="notif_summary_paused">%1$d曲が一時停止中</string>
+    <string name="notif_summary_no_space">%1$d曲が空き容量待ち</string>
+</resources>
