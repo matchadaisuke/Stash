@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_import_playlist_file">プレイリストファイルをインポート</string>
+    <string name="library_new_playlist">新しいプレイリスト</string>
+    <string name="playlist_rename">プレイリスト名を変更</string>
+    <string name="playlist_rename_confirm">名前を変更</string>
+    <string name="playlist_empty_title">まだ曲がありません</string>
+    <string name="playlist_empty_hint">曲の横の⋮をタップして「プレイリストに保存」を選ぶと、ここに表示されます。</string>
+    <string name="playlist_file_kind">プレイリスト</string>
+    <string name="playlist_file_from">ファイルから</string>
+    <string name="playlist_file_nothing">このファイルから読み取れるものがありませんでした</string>
+    <string name="playlist_file_links">このファイルはリンクの一覧です。+ › リンクから追加で、1つずつ追加してください。</string>
+    <string name="playlist_file_cant_open">このファイルを開けませんでした。</string>
+    <string name="link_import_retry">再試行</string>
+
+    <string name="library_playlist_deleted_on_all_devices">すべてのデバイスから削除されます。</string>
+    <string name="library_playlist_removed_on_all_devices">すべてのデバイスから削除されます。</string>
+
+    <string name="library_tab_songs">曲</string>
+    <string name="library_tab_liked">高く評価</string>
+    <string name="library_tab_playlists">プレイリスト</string>
+    <string name="library_tab_artists">アーティスト</string>
+    <string name="library_tab_albums">アルバム</string>
+
+    <string name="library_empty_title">まだ曲がありません</string>
+    <string name="library_empty_body_connected">同期したプレイリストの曲がここに表示されます。検索で曲を探したり、このスマホから音声ファイルをインポートしたりもできます。</string>
+    <string name="library_empty_body_not_connected">SpotifyまたはYouTube Musicを接続すると、プレイリストの曲がここに表示されます。検索で曲を探したり、このスマホから音声ファイルをインポートしたりもできます。</string>
+    <string name="library_empty_sync">プレイリストを同期</string>
+    <string name="library_empty_connect">音楽サービスを接続</string>
+    <string name="library_empty_search">検索で曲を探す</string>
+    <string name="library_empty_import">このスマホからインポート</string>
+
+    <string name="library_sort_sheet_title">並べ替えと絞り込み</string>
+    <string name="library_sort_by">並べ替え</string>
+    <string name="library_sort_sheet_title_sort_only">並べ替え</string>
+    <string name="library_sort_artist_page_button">曲を並べ替え</string>
+    <string name="library_sort_recently_added">最近追加</string>
+    <string name="library_sort_recently_liked">最近高く評価</string>
+    <string name="library_sort_a_to_z">名前順</string>
+    <string name="library_sort_title">タイトル</string>
+    <string name="library_sort_artist">アーティスト</string>
+    <string name="library_sort_album">アルバム</string>
+    <string name="library_sort_most_played">再生回数が多い順</string>
+    <string name="library_sort_recently_played">最近再生</string>
+    <string name="library_sort_duration">長さ</string>
+    <string name="library_sort_total_length">合計の長さ</string>
+    <string name="library_sort_file_size">ファイルサイズ</string>
+    <string name="library_sort_most_songs">曲数が多い順</string>
+    <string name="library_sort_playlist_order">プレイリストの順序</string>
+    <string name="library_sort_genre">ジャンル</string>
+    <string name="library_sort_genre_hint">ジャンルはアーティストに基づきます（Last.fm）。曲はアーティストの主なジャンルの下に表示されます。</string>
+    <string name="library_flac_rate">FLACサンプルレート</string>
+    <string name="library_flac_rate_any">すべて</string>
+    <string name="library_flac_rate_unknown">不明</string>
+    <string name="library_genre_none">ジャンル未設定</string>
+    <string name="library_genre_none_note">Last.fmにこれらのアーティストのジャンルがありません。大半はアーティストではなく、他の人の曲をアップロードするチャンネルです。</string>
+    <plurals name="library_genre_looking_up">
+        <item quantity="other">%1$d組のアーティストのジャンルをまだ調べています。判明したら所定の位置に移動します。</item>
+    </plurals>
+    <plurals name="library_genre_header_description">
+        <item quantity="other">%1$s、%2$d曲</item>
+    </plurals>
+    <string name="library_album_view_artist">アーティストを表示</string>
+
+    <string name="mix_seeds_search_hint">自分の曲を検索</string>
+    <string name="mix_seeds_search_clear">検索をクリア</string>
+    <string name="mix_seeds_search_none">一致する曲がありません</string>
+    <string name="mix_seeds_picked">選択済み</string>
+    <string name="mix_seeds_picked_count">%2$d曲中%1$d曲</string>
+    <string name="mix_seeds_remove">%2$sの%1$sを削除</string>
+</resources>
