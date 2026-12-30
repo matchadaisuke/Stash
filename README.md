@@ -1,3 +1,6 @@
+> [!NOTE]
+> 日本語最適化版の自分用フォークです。上流: [rawnaldclark/Stash](https://github.com/rawnaldclark/Stash)
+
 <div align="center">
 
 <img src="docs/readme/logo.png" alt="Stash app icon" width="120" />
