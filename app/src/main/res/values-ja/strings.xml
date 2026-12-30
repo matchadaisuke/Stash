@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stash</string>
+    <string name="resume_playback_short">再開</string>
+    <string name="resume_playback_long">再生を再開</string>
+    <string name="cast_connect_failed">%1$sに接続できませんでした</string>
+    <string name="cast_speaker_failing">スピーカーでこれらの曲を再生できませんでした。スピーカーとこのスマホが同じWi-Fiに接続されているか確認して、もう一度お試しください。</string>
+    <string name="like_mirror_signed_out">「高く評価」が%1$sに届いていません。設定でもう一度サインインしてください。</string>
+
+    <!-- ホーム画面ウィジェット -->
+    <string name="widget_now_playing_label">再生中</string>
+    <string name="widget_now_playing_square_label">再生中（ジャケット）</string>
+    <string name="widget_now_playing_description">再生中の曲。再生／一時停止と次の曲の操作付き</string>
+    <string name="widget_now_playing_square_description">再生中の曲のジャケット。再生／一時停止と次の曲の操作付き</string>
+    <string name="widget_nothing_playing">再生中の曲はありません</string>
+    <string name="widget_open_stash">Stashを開く</string>
+    <string name="widget_play">再生</string>
+    <string name="widget_pause">一時停止</string>
+    <string name="widget_next">次の曲</string>
+    <string name="widget_preview_title">曲名</string>
+    <string name="widget_preview_artist">アーティスト</string>
+    <plurals name="tidied_duplicates">
+        <item quantity="other">重複した曲%d曲を整理しました</item>
+    </plurals>
+    <plurals name="clips_downloading_again">
+        <item quantity="other">短いクリップとして保存されていた%d曲を再ダウンロードしています</item>
+    </plurals>
+
+    <string name="nav_home">ホーム</string>
+    <string name="nav_library">ライブラリ</string>
+    <string name="nav_search">検索</string>
+    <string name="nav_sync">同期</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="music_page_artist_not_found">このアーティストが見つかりませんでした</string>
+    <string name="music_page_album_not_found">このアルバムが見つかりませんでした</string>
+    <string name="music_page_looking_artist">アーティストを検索中…</string>
+    <string name="music_page_looking_album">アルバムを検索中…</string>
+</resources>
