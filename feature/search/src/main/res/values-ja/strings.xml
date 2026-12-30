@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="artist_monthly_listeners">
+        <item quantity="other">月間リスナー%1$s人</item>
+    </plurals>
+    <string name="artist_latest_releases">最新のリリース</string>
+    <string name="artist_latest_release">最新のリリース</string>
+    <string name="artist_release_album">アルバム</string>
+    <string name="artist_release_single">シングル</string>
+    <string name="artist_release_ep">EP</string>
+    <string name="artist_release_mixtape">ミックステープ</string>
+    <string name="artist_release_compilation">コンピレーション</string>
+    <string name="search_moods">ムードとシーン</string>
+    <string name="search_genres">ジャンル</string>
+    <string name="mood_back">戻る</string>
+    <string name="mood_load_failed">このページを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="mood_retry">もう一度試す</string>
+    <string name="mood_empty">現在ここで再生できるものはありません。</string>
+    <string name="mood_offline">オフラインではダウンロード済みの曲だけが再生されます。ムードやジャンルを見るにはオンラインに切り替えてください。</string>
+    <string name="mood_song_card">%1$s（%2$s）</string>
+
+    <string name="search_hint">曲、アーティスト、アルバム…</string>
+    <string name="search_section_songs">曲</string>
+    <string name="search_section_artists">アーティスト</string>
+    <string name="search_section_albums">アルバム</string>
+    <string name="search_track_view_album">アルバムを表示</string>
+    <string name="search_track_view_artist">アーティストを表示</string>
+</resources>
