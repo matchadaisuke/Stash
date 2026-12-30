@@ -1,7 +1,20 @@
-name: Sync upstream
+name: Sync upstream and release
 
-# Personal fork: keep up with rawnaldclark/Stash while preserving the
-# Japanese resources that only exist in this fork.
+# Personal fork automation:
+#   1. Daily, check rawnaldclark/Stash for a new release tag (v*).
+#   2. Only when a new upstream tag appears: merge that tag, preferring
+#      this fork on conflicts (in particular the Japanese resources only
+#      this fork has), build a signed release APK and publish it as a
+#      GitHub Release named after the upstream tag.
+#   3. No new upstream tag on a scheduled run = no merge, no release.
+#      A manual run always builds a release from the latest upstream tag.
+#
+# Signing: the release keystore lives in this repo only in encrypted form
+# (.github/signing/keystore.jks.enc, AES-256). The decryption password is
+# the FORK_SIGNING_PASSWORD Actions secret; it is also the keystore/key
+# password. On the first run the workflow generates the keystore, encrypts
+# it and commits the encrypted blob, so every release shares one signing
+# identity. No plaintext key or password is ever committed or logged.
 on:
   schedule:
     - cron: "17 18 * * *" # daily 03:17 JST
@@ -9,20 +22,25 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: sync-upstream
   cancel-in-progress: false
 
 jobs:
-  sync:
+  sync-and-release:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
-      - name: Merge upstream, preferring this fork on conflicts
+      - name: Merge latest upstream tag, preferring this fork on conflicts
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -30,28 +48,226 @@ jobs:
           PRE="$(git rev-parse HEAD)"
           git ls-tree -r --name-only "$PRE" | grep 'values-ja/' > /tmp/ja-files.txt || true
           git remote add upstream https://github.com/rawnaldclark/Stash.git
-          git fetch upstream master
-          if git merge-base --is-ancestor upstream/master HEAD; then
-            echo "Already up to date with upstream."
+          git fetch upstream --tags
+          LATEST="$(git tag -l 'v*' --sort=-creatordate | head -n1)"
+          if [ -z "$LATEST" ]; then
+            echo "::error::No upstream v* tag found."
+            exit 1
+          fi
+          echo "Latest upstream tag: $LATEST"
+          echo "upstream_tag=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "upstream_sha=$(git rev-parse --short "$LATEST^{commit}")" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && gh release view "ja-$LATEST" >/dev/null 2>&1; then
+            echo "Release ja-$LATEST already exists; nothing to do."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          # -X ours: on conflicting hunks keep this fork's version
-          # (in particular the Japanese resources).
-          git merge -X ours --no-edit upstream/master || true
-          # Resolve any remaining conflicts in favour of this fork.
-          git diff --name-only --diff-filter=U | while read -r f; do
-            git checkout --ours -- "$f"
-            git add -- "$f"
-          done
-          if [ -f .git/MERGE_HEAD ]; then
-            git commit --no-edit
+          if git merge-base --is-ancestor "$LATEST^{commit}" HEAD; then
+            echo "Tag $LATEST is already merged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            # -X ours: on conflicting hunks keep this fork's version.
+            git merge -X ours --no-edit "$LATEST" || true
+            git diff --name-only --diff-filter=U | while read -r f; do
+              git checkout --ours -- "$f"
+              git add -- "$f"
+            done
+            if [ -f .git/MERGE_HEAD ]; then
+              git commit --no-edit
+            fi
+            # Restore Japanese resources exactly as this fork had them,
+            # in case upstream added/changed its own ja files.
+            while read -r f; do
+              git checkout "$PRE" -- "$f"
+            done < /tmp/ja-files.txt
+            if ! git diff --cached --quiet; then
+              git commit -m "Restore Japanese resources after upstream sync"
+            fi
+            git push origin HEAD
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-          # Restore Japanese resources exactly as this fork had them,
-          # in case upstream added/changed its own ja files.
-          while read -r f; do
-            git checkout "$PRE" -- "$f"
-          done < /tmp/ja-files.txt
-          if ! git diff --cached --quiet; then
-            git commit -m "Restore Japanese resources after upstream sync"
+
+      - name: Decide whether to release
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Release when run manually, or when the latest upstream tag has
+          # no corresponding release in this fork yet. This also retries a
+          # tag whose previous build failed after the merge succeeded.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          elif gh release view "ja-${{ steps.sync.outputs.upstream_tag }}" >/dev/null 2>&1; then
+            echo "release=false" >> "$GITHUB_OUTPUT"
+            echo "No new upstream tag; skipping release."
+          else
+            echo "release=true" >> "$GITHUB_OUTPUT"
           fi
-          git push origin HEAD
+
+      - name: Set up JDK 17
+        if: steps.decide.outputs.release == 'true'
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle cache
+        if: steps.decide.outputs.release == 'true'
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Fix gradlew permission
+        if: steps.decide.outputs.release == 'true'
+        run: chmod +x gradlew
+
+      - name: Install NDK and CMake
+        if: steps.decide.outputs.release == 'true'
+        uses: ./.github/actions/setup-ndk
+
+      - name: Set up Rust for Mornye
+        if: steps.decide.outputs.release == 'true'
+        uses: ./.github/actions/setup-mornye-rust
+
+      - name: Prepare signing keystore
+        if: steps.decide.outputs.release == 'true'
+        env:
+          FORK_SIGNING_PASSWORD: ${{ secrets.FORK_SIGNING_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FORK_SIGNING_PASSWORD" ]; then
+            echo "::error::FORK_SIGNING_PASSWORD secret is not set."
+            exit 1
+          fi
+          ENC=".github/signing/keystore.jks.enc"
+          KS="$RUNNER_TEMP/fork-release.jks"
+          if [ -f "$ENC" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -in "$ENC" -out "$KS" -pass env:FORK_SIGNING_PASSWORD
+            echo "Decrypted existing signing keystore."
+          else
+            keytool -genkeypair -v \
+              -keystore "$KS" \
+              -alias stash-ja \
+              -keyalg RSA -keysize 4096 -validity 10000 \
+              -storepass "$FORK_SIGNING_PASSWORD" \
+              -keypass "$FORK_SIGNING_PASSWORD" \
+              -dname "CN=matchadaisuke Stash Japanese fork, O=matchadaisuke, C=JP"
+            mkdir -p .github/signing
+            openssl enc -aes-256-cbc -pbkdf2 -salt -in "$KS" -out "$ENC" -pass env:FORK_SIGNING_PASSWORD
+            git add "$ENC"
+            git commit -m "Add encrypted fork signing keystore"
+            git push origin HEAD
+            echo "Generated and committed encrypted signing keystore."
+          fi
+          echo "KEYSTORE_PATH=$KS" >> "$GITHUB_ENV"
+
+      - name: Assemble signed release APK
+        if: steps.decide.outputs.release == 'true'
+        env:
+          STASH_KEYSTORE_FILE: ${{ env.KEYSTORE_PATH }}
+          STASH_KEYSTORE_PASSWORD: ${{ secrets.FORK_SIGNING_PASSWORD }}
+          STASH_KEY_ALIAS: stash-ja
+          STASH_KEY_PASSWORD: ${{ secrets.FORK_SIGNING_PASSWORD }}
+        run: ./gradlew :app:assembleRelease -Pstash.mornye.abis=arm64-v8a,armeabi-v7a --no-daemon "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -XX:ReservedCodeCacheSize=512m -Dfile.encoding=UTF-8"
+
+      - name: Count untranslated strings
+        if: steps.decide.outputs.release == 'true'
+        id: untranslated
+        run: |
+          python3 - <<'PYEOF'
+          import os, xml.etree.ElementTree as ET
+          from pathlib import Path
+          total = 0
+          details = []
+          for en in sorted(Path('.').glob('*/src/*/res/values/strings.xml')) + sorted(Path('.').glob('*/*/src/*/res/values/strings.xml')):
+              ja = en.parent.parent / 'values-ja' / 'strings.xml'
+              def names(path):
+                  if not path.exists():
+                      return set()
+                  return {el.get('name') for el in ET.parse(path).getroot()
+                          if el.tag in ('string', 'plurals') and el.get('translatable') != 'false'}
+              missing = names(en) - names(ja)
+              if missing:
+                  total += len(missing)
+                  details.append(f"- {en}: {len(missing)}")
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+              f.write(f"count={total}\n")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
+              f.write(f"## Untranslated strings: {total}\n\n")
+              f.write("\n".join(details) + "\n" if details else "All strings are translated.\n")
+          with open('/tmp/untranslated.txt', 'w') as f:
+              f.write(str(total))
+          with open('/tmp/untranslated-details.md', 'w') as f:
+              f.write("\n".join(details))
+          print(f"Untranslated strings: {total}")
+          PYEOF
+
+      - name: Record untranslated strings in an issue
+        if: steps.decide.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          COUNT="$(cat /tmp/untranslated.txt)"
+          TITLE="未翻訳の文字列 (Untranslated strings)"
+          NUM="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          if [ "$COUNT" -gt 0 ]; then
+            {
+              echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} の時点で、未翻訳の文字列が **${COUNT}件** あります（英語フォールバックで表示されます）。"
+              echo
+              cat /tmp/untranslated-details.md
+              echo
+              echo "翻訳の追加は別途判断します。このIssueは自動更新されます。"
+            } > /tmp/issue-body.md
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file /tmp/issue-body.md
+              echo "Updated issue #$NUM"
+            else
+              gh issue create --title "$TITLE" --body-file /tmp/issue-body.md
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "未翻訳が0件になったため閉じます（上流タグ ${{ steps.sync.outputs.upstream_tag }}）。"
+          else
+            echo "No untranslated strings; no issue needed."
+          fi
+
+      - name: Publish GitHub Release
+        if: steps.decide.outputs.release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n1)
+          if [ -z "$APK" ]; then
+            echo "::error::No release APK produced by assembleRelease"
+            exit 1
+          fi
+          VERSION="${{ steps.sync.outputs.upstream_tag }}"
+          STAMP="$(TZ=Asia/Tokyo date +%Y%m%d-%H%M)"
+          NAME="Stash-ja-${VERSION}-${STAMP}.apk"
+          cp "$APK" "$NAME"
+          TAG="ja-${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            TAG="ja-${VERSION}-${STAMP}"
+          fi
+          # Release notes: state this is the Japanese-localized fork build,
+          # link the upstream release, and include its notes verbatim.
+          UPSTREAM_URL="https://github.com/rawnaldclark/Stash/releases/tag/${VERSION}"
+          gh release view "$VERSION" --repo rawnaldclark/Stash --json body --jq .body > /tmp/upstream-notes.md || echo "(Upstream release notes could not be fetched.)" > /tmp/upstream-notes.md
+          {
+            echo "## 日本語最適化版（自分用フォーク）"
+            echo
+            echo "このリリースは、Stashに日本語リソースを追加した自分用フォーク版です。署名はこのフォーク専用のリリース鍵によるもので、上流版への上書きインストールはできません。"
+            echo
+            echo "- 上流リリース: [rawnaldclark/Stash ${VERSION}](${UPSTREAM_URL})"
+            echo "- 上流コミット: ${{ steps.sync.outputs.upstream_sha }}"
+            echo
+            echo "---"
+            echo
+            echo "## Upstream release notes (${VERSION})"
+            echo
+            cat /tmp/upstream-notes.md
+          } > /tmp/release-notes.md
+          gh release create "$TAG" "$NAME" \
+            --title "Stash Japanese build ${VERSION} (${STAMP})" \
+            --notes-file /tmp/release-notes.md \
+            --prerelease
+          echo "Published $TAG with $NAME"
