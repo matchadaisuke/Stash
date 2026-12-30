@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listen_suggest_to">%1$sに提案</string>
+    <string name="listen_suggest_to_host">ホストに提案</string>
+    <string name="listen_request">リクエスト</string>
+
+    <string name="vote_up">高く評価</string>
+    <string name="vote_down">低く評価</string>
+    <plurals name="votes">
+        <item quantity="other">%d票</item>
+    </plurals>
+    <string name="vote_listen_first">まず聴いてください</string>
+
+    <string name="mode_online_caption">ストリーミングとダウンロード済みの曲を再生</string>
+    <string name="mode_offline_caption">ダウンロード済みの曲のみ</string>
+
+    <string name="mode_online">オンライン</string>
+    <string name="mode_offline">オフライン</string>
+    <string name="mode_cd_online">オンライン。ダウンロードしていない曲はストリーミング再生されます</string>
+    <string name="mode_cd_offline">オフライン。ダウンロード済みの曲だけが再生されます</string>
+    <string name="mode_cd_change">モードを変更</string>
+
+    <string name="track_options_view_album">アルバムを表示</string>
+    <string name="track_options_view_artist">アーティストを表示</string>
+
+    <string name="made_playlist_delete">プレイリストを削除</string>
+    <string name="made_playlist_delete_title">「%1$s」を削除しますか？</string>
+    <string name="made_playlist_delete_text">ダウンロードした曲や高く評価した曲は残ります。プレイリストを共有していた場合、そのリンクは使えなくなります。この操作は元に戻せません。</string>
+    <string name="made_playlist_delete_everywhere">すべてのデバイスから削除されます。</string>
+    <string name="made_playlist_delete_confirm">削除</string>
+</resources>
