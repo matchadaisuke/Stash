@@ -57,7 +57,7 @@ jobs:
           echo "Latest upstream tag: $LATEST"
           echo "upstream_tag=$LATEST" >> "$GITHUB_OUTPUT"
           echo "upstream_sha=$(git rev-parse --short "$LATEST^{commit}")" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && gh release view "ja-$LATEST" >/dev/null 2>&1; then
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && gh release view "ja-$LATEST" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "Release ja-$LATEST already exists; nothing to do."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
@@ -97,7 +97,7 @@ jobs:
           # tag whose previous build failed after the merge succeeded.
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "release=true" >> "$GITHUB_OUTPUT"
-          elif gh release view "ja-${{ steps.sync.outputs.upstream_tag }}" >/dev/null 2>&1; then
+          elif gh release view "ja-${{ steps.sync.outputs.upstream_tag }}" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             echo "release=false" >> "$GITHUB_OUTPUT"
             echo "No new upstream tag; skipping release."
           else
@@ -216,7 +216,7 @@ jobs:
           NAME="Stash-ja-${VERSION}-${STAMP}.apk"
           cp "$APK" "$NAME"
           TAG="ja-${VERSION}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             TAG="ja-${VERSION}-${STAMP}"
           fi
           # Release notes: state this is the Japanese-localized fork build,
@@ -237,14 +237,14 @@ jobs:
             echo
             cat /tmp/upstream-notes.md
           } > /tmp/release-notes.md
-          gh release create "$TAG" "$NAME" \
+          gh release create "$TAG" "$NAME" --repo "$GITHUB_REPOSITORY" \
             --title "Stash Japanese build ${VERSION} (${STAMP})" \
             --notes-file /tmp/release-notes.md \
             --prerelease
           echo "Published $TAG with $NAME"
 
       - name: Record untranslated strings in an issue
-        if: steps.decide.outputs.release == 'true'
+        if: always() && steps.decide.outputs.release == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -252,7 +252,7 @@ jobs:
           set -euo pipefail
           COUNT="$(cat /tmp/untranslated.txt)"
           TITLE="未翻訳の文字列 (Untranslated strings)"
-          NUM="$(gh issue list --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          NUM="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
           if [ "$COUNT" -gt 0 ]; then
             {
               echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} の時点で、未翻訳の文字列が **${COUNT}件** あります（英語フォールバックで表示されます）。"
@@ -262,13 +262,13 @@ jobs:
               echo "翻訳の追加は別途判断します。このIssueは自動更新されます。"
             } > /tmp/issue-body.md
             if [ -n "$NUM" ]; then
-              gh issue edit "$NUM" --body-file /tmp/issue-body.md
+              gh issue edit "$NUM" --repo "$GITHUB_REPOSITORY" --body-file /tmp/issue-body.md
               echo "Updated issue #$NUM"
             else
-              gh issue create --title "$TITLE" --body-file /tmp/issue-body.md
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/issue-body.md
             fi
           elif [ -n "$NUM" ]; then
-            gh issue close "$NUM" --comment "未翻訳が0件になったため閉じます（上流タグ ${{ steps.sync.outputs.upstream_tag }}）。"
+            gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "未翻訳が0件になったため閉じます（上流タグ ${{ steps.sync.outputs.upstream_tag }}）。"
           else
             echo "No untranslated strings; no issue needed."
           fi
