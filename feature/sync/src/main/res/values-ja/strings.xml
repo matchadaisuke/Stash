@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sync Screen Header &amp; General -->
+    <string name="sync_title">同期</string>
+    <string name="sync_cancel">キャンセル</string>
+    <string name="sync_ok">OK</string>
+
+    <!-- Sync Sections -->
+    <string name="sync_section_sources">同期元</string>
+    <string name="sync_section_schedule">スケジュール</string>
+    <string name="sync_section_library">ライブラリ</string>
+    <string name="sync_section_recent_syncs">最近の同期</string>
+
+    <!-- Downloads Card -->
+    <string name="sync_downloads_title">ダウンロード</string>
+    <string name="sync_downloads_subtitle">現在のダウンロード、キュー、履歴を表示</string>
+    <string name="sync_downloads_cd">ダウンロードを開く</string>
+
+    <!-- Download Management Screen -->
+    <string name="sync_downloads_tab_queue">キュー (%d)</string>
+    <string name="sync_downloads_tab_history">履歴 (%d)</string>
+    <string name="sync_downloads_empty_queue_title">進行中のダウンロードはありません</string>
+    <string name="sync_downloads_empty_queue_subtitle">新しいダウンロードはここに表示されます。</string>
+    <string name="sync_downloads_clear_queue">キューをクリア</string>
+    <string name="sync_downloads_clear_queue_confirm">待機中のダウンロードはすべてキャンセルされ、実行中のものも停止します。プレイリストの曲は、次回の同期時、またはプレイリストで「ダウンロード」をタップしたときに再びダウンロードされます。</string>
+    <string name="sync_downloads_section_downloading">ダウンロード中</string>
+    <string name="sync_downloads_section_up_next">次のダウンロード</string>
+    <string name="sync_downloads_section_recent">最近</string>
+    <string name="sync_downloads_empty_history_title">ダウンロード履歴はまだありません</string>
+    <string name="sync_downloads_empty_history_subtitle">完了したダウンロードと失敗したダウンロードはここに表示されます。</string>
+    <string name="sync_downloads_clear_history">履歴をクリア</string>
+    <string name="sync_downloads_clear_confirm_title">%sしますか？</string>
+    <string name="sync_downloads_keep">保持</string>
+    <string name="sync_downloads_queue_position">#%1$d · %2$s</string>
+    <string name="sync_downloads_cd_cancel">%sをキャンセル</string>
+    <string name="sync_downloads_cd_retry">%sを再試行</string>
+
+    <!-- Download Management waiting reasons &amp; section headers -->
+    <string name="sync_downloads_waiting_generic">待機中</string>
+    <string name="sync_downloads_waiting_aac">まだAACでは利用できません</string>
+    <string name="sync_downloads_waiting_reset">1日のリセットを待機中</string>
+    <string name="sync_downloads_waiting_tidal">Tidalを待機中</string>
+    <string name="sync_downloads_waiting_fallback">非可逆形式へのフォールバックを待機中</string>
+    <string name="sync_downloads_waiting_lossless">ロスレスを待機中</string>
+
+    <string name="sync_downloads_waiting_aac_item">まだAACでは利用できません</string>
+    <string name="sync_downloads_waiting_reset_item">1日のリセットを待機中</string>
+    <string name="sync_downloads_waiting_tidal_item">Tidalが混み合っています。まもなく再試行します。</string>
+    <string name="sync_downloads_waiting_fallback_item">非可逆形式へのフォールバックがオンになるのを待機中</string>
+    <string name="sync_downloads_waiting_lossless_item">ロスレスの取得元を待機中</string>
+
+    <!-- Download Management phase labels -->
+    <string name="sync_downloads_phase_cancelled">キャンセル済み</string>
+    <string name="sync_downloads_phase_matching">一致する曲を検索中</string>
+    <string name="sync_downloads_phase_downloading">ダウンロード中</string>
+    <string name="sync_downloads_phase_processing">処理中</string>
+    <string name="sync_downloads_phase_tagging">メタデータを追加中</string>
+    <string name="sync_downloads_phase_in_progress">進行中</string>
+    <string name="sync_downloads_phase_queued">キューに追加済み</string>
+    <string name="sync_downloads_phase_downloaded">ダウンロード済み</string>
+    <string name="sync_downloads_phase_needs_review">確認が必要</string>
+    <string name="sync_downloads_phase_failed">失敗</string>
+
+    <!-- Download Management feedback messages -->
+    <string name="sync_downloads_msg_cancelled">ダウンロードをキャンセルしました</string>
+    <string name="sync_downloads_msg_cancel_failed">ダウンロードをキャンセルできませんでした</string>
+    <string name="sync_downloads_msg_nothing_to_cancel">キャンセルするものはありません</string>
+    <plurals name="sync_downloads_msg_cancelled_count">
+        <item quantity="other">%d件のダウンロードをキャンセルしました</item>
+    </plurals>
+    <string name="sync_downloads_msg_history_cleared">履歴をクリアしました</string>
+    <string name="sync_downloads_msg_queued">ダウンロードをキューに追加しました</string>
+
+    <!-- Source Dashboard Stats &amp; Empty Hints -->
+    <string name="sync_source_stat_mixes">ミックス</string>
+    <string name="sync_source_stat_playlists">プレイリスト</string>
+    <string name="sync_source_stat_liked">高く評価した曲</string>
+    <string name="sync_source_stat_recommended">おすすめ</string>
+    <string name="sync_source_empty_spotify">SpotifyのプレイリストとDaily Mixは、最初の同期後にここに表示されます。「今すぐ同期」をタップして読み込んでください。オンにするまで何もダウンロードされません。</string>
+    <string name="sync_source_empty_youtube">YouTube Musicライブラリのホームミックス、高く評価した曲、プレイリストは、最初の同期後にここに表示されます。必要なものを選ぶまで何もダウンロードされません。勝手にダウンロードされることはありません。</string>
+    <string name="sync_source_empty_lastfm">Last.fmがおすすめする曲のプレイリスト（普段聴いている曲をもとに作成）が、次回の同期で作成されます。「今すぐ同期」をタップして開始してください。</string>
+
+    <!-- Library Maintenance Card -->
+    <string name="sync_blocked_songs_title">ブロックした曲</string>
+    <string name="sync_blocked_songs_none">ブロックした曲はありません</string>
+    <plurals name="sync_blocked_songs_count">
+        <item quantity="other">%d曲は今後ダウンロードされません</item>
+    </plurals>
+
+    <!-- Unmatched / Review Warning Card -->
+    <plurals name="sync_review_need_review">
+        <item quantity="other">%d曲の確認が必要です</item>
+    </plurals>
+    <plurals name="sync_review_flagged_wrong">
+        <item quantity="other">%d曲が誤った一致として報告されています</item>
+    </plurals>
+    <plurals name="sync_review_unmatched">
+        <item quantity="other">%d曲が一致しませんでした</item>
+    </plurals>
+    <string name="sync_review_sub_both">一致なし %1$d曲 · 報告済み %2$d曲 — タップして修正</string>
+    <string name="sync_review_sub_flagged">タップして代わりの曲を選択</string>
+    <string name="sync_review_sub_unmatched">タップして確認</string>
+
+    <!-- Failed Downloads Warning Card -->
+    <string name="sync_failed_downloads_title">失敗したダウンロード</string>
+    <plurals name="sync_failed_downloads_count">
+        <item quantity="other">%d曲への対応が必要です</item>
+    </plurals>
+    <string name="sync_failed_downloads_empty_title">すべて完了しています！</string>
+    <string name="sync_failed_downloads_empty_subtitle">失敗したダウンロードはありません。</string>
+    <plurals name="sync_failed_downloads_count_subtitle">
+        <item quantity="other">%d曲をダウンロードできませんでした。</item>
+    </plurals>
+    <plurals name="sync_failed_downloads_retry_tracks">
+        <item quantity="other">%d曲を再試行</item>
+    </plurals>
+    <plurals name="sync_failed_downloads_more_count">
+        <item quantity="other">他 %1$d曲（最初の%2$d曲を表示中）</item>
+    </plurals>
+    <string name="sync_failed_downloads_title_artist">%1$s — %2$s</string>
+    <string name="sync_failed_downloads_playlist_reason">%1$s · %2$s</string>
+    <string name="sync_failed_downloads_cd_retry">再試行</string>
+    <string name="sync_failed_downloads_cd_block">ブロック</string>
+    <string name="sync_cd_expand">展開</string>
+    <string name="sync_cd_collapse">折りたたむ</string>
+
+    <!-- Sync Terminal -->
+    <string name="sync_log_title">同期ログ</string>
+    <string name="sync_log_copy">コピー</string>
+
+    <!-- Undo Last Sync -->
+    <string name="sync_undo_last_sync_title">前回の同期を元に戻す</string>
+    <string name="sync_undo_last_sync_subtitle">変更された%1$sを、%2$sの状態に戻します</string>
+    <string name="sync_undo">元に戻す</string>
+    <string name="sync_undoing">元に戻しています…</string>
+    <string name="sync_auto_sync_paused_note">元に戻したため、自動同期は一時停止しています。再開するには「同期」をタップしてください。</string>
+    <string name="sync_undo_dialog_title">前回の同期を元に戻しますか？</string>
+    <string name="sync_undo_dialog_body">ライブラリは前回の同期前の状態に戻ります。非表示にされたプレイリストは再表示され、追加されたプレイリストは非表示になり、空にされたプレイリストは元の順序で復元されます%1$s。\n\nご自身で追加または削除した曲と、変更したダウンロードのスイッチはそのまま保持されます。すでに削除されたダウンロード済みファイルは復元できません。\n\nその後、再び同期されないよう、「同期」をタップするまで自動同期は一時停止します。</string>
+    <string name="sync_undo_sync_confirm">同期を元に戻す</string>
+    <string name="sync_undone_title">同期を元に戻しました</string>
+    <plurals name="sync_playlists_count">
+        <item quantity="other">%d件のプレイリスト</item>
+    </plurals>
+
+    <!-- Relative Time Strings -->
+    <string name="sync_time_just_now">たった今</string>
+    <string name="sync_time_mins_ago">%d分前</string>
+    <string name="sync_time_hours_ago">%d時間前</string>
+    <plurals name="sync_time_days_ago">
+        <item quantity="other">%d日前</item>
+    </plurals>
+
+    <!-- Refresh Mode Dialog &amp; Chips -->
+    <string name="sync_switch_to_refresh_title">更新モードに切り替えますか？</string>
+    <string name="sync_switch_to_refresh_body">更新モードでは、プレイリストと高く評価した曲がサービス側と一致するよう同期されます。サービス側で削除された曲は、こちらでも削除されます。そのダウンロードは、すべてのアカウントが更新モードになった時点で削除されます。いずれかのアカウントで曲を保持している間は、何も削除されません。Stashで追加した曲は保持されます。ミックスはそれぞれの「積み上げ」設定に従います。</string>
+    <string name="sync_switch_to_refresh_confirm">更新モードに切り替える</string>
+    <string name="sync_mix_mode_title">曲がプレイリストから外れたとき</string>
+    <string name="sync_mode_refresh">更新</string>
+    <string name="sync_mode_accumulate">積み上げ</string>
+    <string name="sync_mode_refresh_desc">こちらでも削除され、プレイリストがアカウントと一致します</string>
+    <string name="sync_mode_accumulate_desc">こちらに保持され、同期したものが消えることはありません</string>
+
+    <!-- Last.fm Recommendations Toggle -->
+    <string name="sync_recommended_tracks_title">おすすめの曲</string>
+    <string name="sync_lastfm_recommended_enabled_desc">Last.fmのおすすめによる入れ替え式プレイリストが最新の状態に保たれます</string>
+    <string name="sync_lastfm_recommended_disabled_desc">オフ — おすすめは生成されません</string>
+
+    <!-- Playlist / Tracks Counts &amp; Studio Only -->
+    <plurals name="sync_tracks_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <string name="sync_saved_albums_title">保存済みアルバムを同期</string>
+    <string name="sync_saved_albums_on">Spotifyで保存したアルバムが、その順序のまま「ライブラリ › アルバム」に届きます。「保存」をタップするまで何もダウンロードされません。</string>
+    <string name="sync_saved_albums_off">オフ: 保存済みアルバムは読み込まれません。すでにここにあるアルバムは、削除するまで残ります。</string>
+    <string name="sync_studio_only_title">スタジオ録音のみ</string>
+    <string name="sync_studio_only_desc">高く評価した曲から、カバー、ライブ録音、UGCアップロードを除外します。その他のYouTubeプレイリストには影響しません。</string>
+    <!-- Sync tab overhaul: first-sync sheet -->
+    <string name="sync_arrival_title">音楽をどのように取り込みますか？</string>
+    <string name="sync_arrival_stream_title">すべてストリーミング</string>
+    <string name="sync_arrival_recommended">おすすめ</string>
+    <string name="sync_arrival_stream_body">ライブラリをストリーミングで再生できるようにします。</string>
+    <string name="sync_arrival_save_title">この端末に保存</string>
+    <string name="sync_arrival_save_body">ダウンロードしたいプレイリストを選択してください。</string>
+    <string name="sync_arrival_sync_now">今すぐ同期</string>
+    <string name="sync_button">同期</string>
+    <string name="sync_play_new">新しい曲を再生</string>
+    <string name="sync_stack">積み上げ</string>
+    <string name="sync_stacking">積み上げ中</string>
+    <string name="sync_stack_on">すべての曲を保持します</string>
+    <string name="sync_stack_off">今週の曲のみを表示します</string>
+    <string name="sync_stack_explainer">ミックスを積み上げると、届いた曲がすべて保持されます。同期のたびに新しい曲が追加され、削除されることはありません。</string>
+    <string name="sync_arrival_change_later">同期画面の上部からいつでも変更できます。</string>
+
+    <!-- Sync tab overhaul: nothing connected / ready -->
+    <string name="sync_firstrun_title">音楽を取り込みましょう</string>
+    <string name="sync_firstrun_body">アカウントを接続して同期してください。すべてのプレイリスト、ミックス、高く評価した曲がホームとライブラリに表示されます。</string>
+    <string name="sync_connect_spotify">Spotifyを接続</string>
+    <string name="sync_connect_soundcloud">SoundCloudを接続</string>
+    <string name="sync_connect_youtube">YouTube Musicを接続</string>
+    <string name="sync_connect_lastfm">スクロブルにはLast.fmも使用</string>
+    <string name="sync_ready_body">「同期」をタップすると、すべてのプレイリスト、ミックス、高く評価した曲がホームとライブラリに表示されます。</string>
+
+    <!-- Sync tab overhaul: synced -->
+    <string name="sync_home_title">音楽の取り込みが完了しました</string>
+    <string name="sync_home_summary">%1$s · %2$s · %3$s</string>
+    <string name="sync_home_synced_ago">%1$sに同期</string>
+    <string name="sync_open_library">ライブラリを開く</string>
+    <string name="sync_account_summary">%1$s · %2$s</string>
+    <string name="sync_account_spotify_named">Spotify · %1$s</string>
+    <string name="sync_other_account_mixes_title">このアカウントのミックスを同期</string>
+    <string name="sync_other_account_mixes_on">Daily Mixなどが同期のたびに届きます。</string>
+    <string name="sync_other_account_mixes_off">オフ: このアカウントのミックスは読み込まれないため、ホームに同じものが2つ表示されることはありません。</string>
+    <plurals name="sync_songs_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <plurals name="sync_mixes_count">
+        <item quantity="other">%d件のミックス</item>
+    </plurals>
+    <string name="sync_auto_sync">自動同期</string>
+    <string name="sync_auto_sync_off">オフ</string>
+    <string name="sync_auto_sync_at">%1$sに実行</string>
+    <string name="sync_auto_sync_at_wifi">%1$s · Wi-Fi</string>
+    <string name="sync_history_row">履歴、ブロックした曲、元に戻す</string>
+    <string name="sync_count_in_library">ライブラリ内の曲</string>
+    <string name="sync_count_downloaded">ダウンロード済みの曲</string>
+    <string name="sync_count_on_phone">この端末上</string>
+    <string name="sync_count_flac">%1$s FLAC</string>
+    <string name="sync_count_other">その他</string>
+    <string name="sync_downloads_row">ダウンロード</string>
+    <string name="sync_downloads_none">実行中のものはありません</string>
+    <plurals name="sync_downloads_downloading">
+        <item quantity="other">%d件ダウンロード中</item>
+    </plurals>
+    <plurals name="sync_downloads_waiting">
+        <item quantity="other">%d件待機中</item>
+    </plurals>
+    <plurals name="sync_downloads_failed">
+        <item quantity="other">%d件失敗</item>
+    </plurals>
+    <string name="sync_accounts_row">アカウント</string>
+
+    <!-- Sync tab overhaul: syncing -->
+    <string name="sync_syncing_title">音楽を取り込んでいます</string>
+    <string name="sync_syncing_body">取り込み済みの曲は再生できます。この画面を離れてもかまいません。</string>
+    <string name="sync_stop">停止</string>
+
+    <!-- Sync tab overhaul: Offline -->
+    <string name="sync_download_title">この端末上</string>
+    <string name="sync_download_choose">保存するものを選択</string>
+    <string name="sync_download_note">オフラインではダウンロード済みの曲のみが再生され、その他は非表示になります。同期とダウンロードでは引き続きネットワークを使用します。</string>
+    <string name="sync_download_none">まだ何も保存されていません。</string>
+    <string name="sync_saved_cd">保存済み</string>
+
+    <!-- Sync tab overhaul: History screen -->
+    <string name="sync_history_title">履歴</string>
+    <string name="sync_history_mixes_section">あなたのプレイリスト</string>
+    <plurals name="sync_history_not_read">
+        <item quantity="other">%d件のプレイリストを読み込めませんでした</item>
+    </plurals>
+    <plurals name="sync_history_not_read_detail">
+        <item quantity="other">%1$d件のプレイリストを読み込めませんでした: %2$s（そのまま保持されています）</item>
+    </plurals>
+    <plurals name="sync_history_and_more">
+        <item quantity="other">%1$s 他%2$d件</item>
+    </plurals>
+    <string name="sync_history_mode_online">オンライン</string>
+    <string name="sync_history_mode_offline">オフライン</string>
+    <string name="sync_history_surfaced">表示</string>
+    <string name="sync_history_downloaded">ダウンロード済み</string>
+    <string name="sync_history_cancelled">キャンセル済み</string>
+    <string name="sync_history_failed">同期に失敗しました</string>
+    <plurals name="sync_history_failed_tracks">
+        <item quantity="other">%d件失敗</item>
+    </plurals>
+    <string name="sync_history_error">エラー: %s</string>
+    <string name="sync_history_diagnostics">診断情報</string>
+    <string name="sync_history_no_details">これ以上の詳細は記録されていません</string>
+
+    <!-- Sync tab overhaul: an account\'s playlists -->
+    <string name="sync_manage_all_in_library">すべてライブラリ内</string>
+    <string name="sync_manage_pick_to_save">この端末に保持するものを選択</string>
+    <string name="sync_manage_save_all">すべて保存</string>
+    <plurals name="sync_manage_save_all_albums_title">
+        <item quantity="other">%d枚のアルバムを保存しますか？</item>
+    </plurals>
+    <string name="sync_manage_save_all_albums_body">その曲が順番にこの端末へダウンロードされます。</string>
+    <string name="sync_manage_search">プレイリストとミックスを検索</string>
+    <string name="sync_manage_tab_playlists">プレイリスト %1$d</string>
+    <string name="sync_manage_tab_albums">アルバム %1$d</string>
+    <string name="sync_manage_tab_mixes">ミックス %1$d</string>
+    <string name="sync_manage_tab_liked">高く評価した曲</string>
+    <string name="sync_manage_on_phone">%1$s · この端末上</string>
+    <string name="sync_manage_no_match">「%1$s」に一致するプレイリストはありません</string>
+    <string name="sync_manage_empty">まだ何もありません。同期でアカウントを読み込むと、ここに表示されます。</string>
+    <string name="sync_save">保存</string>
+    <string name="sync_saved_state">保存済み</string>
+    <string name="sync_not_saved_state">未保存</string>
+    <string name="sync_back">戻る</string>
+    <string name="sync_manage_in_library_count">%2$d件中%1$d件がライブラリ内</string>
+    <string name="sync_manage_add_all">すべて追加</string>
+    <string name="sync_manage_remove_all">すべて削除</string>
+    <string name="sync_manage_not_in_library">ライブラリ内にありません</string>
+    <string name="sync_manage_out_section">ライブラリ内にありません · %1$d</string>
+    <string name="sync_in_library">ライブラリ内</string>
+    <string name="sync_in_library_on">ライブラリ内</string>
+    <string name="sync_in_library_off">ライブラリ内にありません</string>
+    <string name="sync_state_expanded">展開済み</string>
+    <string name="sync_state_collapsed">折りたたみ済み</string>
+    <string name="sync_discover_mixes_title">ミックスを自動で見つける</string>
+    <string name="sync_discover_mixes_on">Daily Mixなどが表示され次第追加されます</string>
+    <string name="sync_discover_mixes_off">オフ — 新しいミックスは追加されず、同期も短時間で終わります</string>
+    <string name="sync_home_visibility_hidden">ホームに非表示</string>
+    <string name="sync_home_visibility_pinned">ホームに固定</string>
+    <string name="sync_home_visibility_default">更新時にホームに表示</string>
+    <string name="sync_lastfm_recommendations_header">おすすめ</string>
+    <string name="sync_lastfm_recommended_title">Last.fmのおすすめ</string>
+    <string name="sync_lastfm_connect_to_enable">有効にするには、設定 → アカウントでLast.fmを接続してください</string>
+    <plurals name="sync_lastfm_synced_tracks">
+        <item quantity="other">オン · %d曲を同期済み</item>
+    </plurals>
+    <string name="sync_lastfm_explainer">最もよく再生・スクロブルする曲をもとに、Last.fmがおすすめする曲の入れ替え式プレイリストを作成します。更新のたびに新しい選曲に入れ替わります。曲はYouTube Music / Spotifyと照合され、ネットワーク設定に従って他の同期と同様にダウンロードされます。</string>
+    <string name="sync_lastfm_find_it_hint">「ライブラリ → ミックス」の「Last.fmのおすすめ」で見つけられます。</string>
+
+    <!-- Failed Matches: find it yourself -->
+    <string name="failed_matches_find_hint">曲をタップして、自分で探してください。</string>
+    <string name="failed_matches_find_label">自分で探す</string>
+    <string name="failed_matches_find_label_or">または自分で探す</string>
+    <string name="failed_matches_find_placeholder">アーティストと曲名</string>
+    <string name="failed_matches_find_clear">検索をクリア</string>
+    <string name="failed_matches_find_searching">検索中…</string>
+    <string name="failed_matches_find_searching_youtube">YouTube全体を検索中…</string>
+    <string name="failed_matches_find_nothing">見つかりませんでした。別の言葉でお試しください。</string>
+    <string name="failed_matches_find_failed">現在検索できません。接続を確認して、もう一度お試しください。</string>
+    <string name="failed_matches_find_song">曲</string>
+    <string name="failed_matches_find_video">動画</string>
+    <string name="failed_matches_find_detail">%1$s · %2$s</string>
+    <string name="failed_matches_find_preview">このバージョンをプレビュー</string>
+    <string name="failed_matches_find_stop_preview">プレビューを停止</string>
+    <string name="failed_matches_find_use">このバージョンを使用</string>
+    <string name="failed_matches_dismiss_body">「%1$s — %2$s」は今後の同期でダウンロードされません。代わりに正しいバージョンを選ぶには、曲をタップして自分で探してください。</string>
+
+    <!-- Failed Matches Screen -->
+    <string name="sync_failed_matches_empty_subtitle">一致しなかった曲はありません。</string>
+    <string name="sync_failed_matches_title_review">確認が必要な曲</string>
+    <string name="sync_failed_matches_title_flagged">報告済みの曲</string>
+    <string name="sync_failed_matches_title_unmatched">一致しなかった曲</string>
+    <string name="sync_failed_matches_sub_review">これらの曲は同期中に一致しなかったか、誤りとして報告されたものです。</string>
+    <string name="sync_failed_matches_sub_flagged">再生中画面から報告した曲です。以下から代わりの曲を選んでください。</string>
+    <string name="sync_failed_matches_sub_unmatched">これらの曲は同期中にYouTubeで見つかりませんでした。</string>
+    <string name="sync_failed_matches_count_both">一致なし %1$d曲 · 報告済み %2$d曲 · 合計 %3$d曲</string>
+    <plurals name="sync_failed_matches_count_flagged">
+        <item quantity="other">報告済み %d曲</item>
+    </plurals>
+    <string name="sync_failed_matches_searching">%sを検索中...</string>
+    <string name="sync_failed_matches_resync">再同期</string>
+    <string name="sync_failed_matches_approve_all">すべて承認 (%d)</string>
+    <string name="sync_failed_matches_dismiss_all">すべて除外</string>
+    <string name="sync_failed_matches_no_match_found">一致するものが見つかりませんでした</string>
+    <string name="sync_failed_matches_cd_preview_match">一致候補をプレビュー</string>
+    <string name="sync_failed_matches_cd_approve_match">一致候補を承認</string>
+    <string name="sync_failed_matches_cd_dismiss">除外</string>
+    <string name="sync_dismiss_dialog_title">この曲の再試行を停止しますか？</string>
+    <string name="sync_confirm">確認</string>
+
+    <!-- Flagged Songs Section -->
+    <string name="sync_flagged_section_title">誤りとして報告した曲</string>
+    <string name="sync_flagged_section_subtitle">上の再同期をタップして代わりの曲を探し、承認して入れ替えてください。</string>
+    <string name="sync_flagged_swapping">入れ替え中…</string>
+    <string name="sync_flagged_replacement_format">→ %1$s — %2$s</string>
+    <string name="sync_flagged_no_replacement">代わりの曲が見つかりませんでした</string>
+    <string name="sync_flagged_tap_resync_hint">再同期をタップして代わりの曲を探す</string>
+    <string name="sync_flagged_cd_preview_replacement">代わりの曲をプレビュー</string>
+    <string name="sync_flagged_cd_swap">この一致候補に入れ替える</string>
+    <string name="sync_flagged_cd_unflag">報告を取り消す（現在の一致を保持）</string>
+
+    <!-- Approved Downloads Banner -->
+    <plurals name="sync_approved_downloads_title">
+        <item quantity="other">承認済みの%d曲をダウンロード中</item>
+    </plurals>
+    <string name="sync_approved_downloads_detail_base">%2$d曲中%1$d曲完了</string>
+    <plurals name="sync_approved_downloads_detail_failed">
+        <item quantity="other">%2$d曲中%1$d曲完了 · %3$d曲はダウンロードできませんでした</item>
+    </plurals>
+    <plurals name="sync_approved_downloads_finished">
+        <item quantity="other">承認済みの%d曲をダウンロードしました。</item>
+    </plurals>
+    <string name="sync_approved_downloads_keep_downloading_note">%1$s。画面を離れてもダウンロードは続きます。</string>
+
+    <!-- Failed Matches Messages -->
+    <string name="sync_failed_matches_msg_no_new_matches">新しい一致候補は見つかりませんでした。</string>
+    <plurals name="sync_failed_matches_msg_found_replacements">
+        <item quantity="other">代わりの曲が%d曲見つかりました。</item>
+    </plurals>
+    <string name="sync_failed_matches_msg_invalid_video">承認できません — この一致候補は有効なYouTube動画ではありません。</string>
+    <string name="sync_failed_matches_msg_blocked">承認できません — この曲はブロックリストにあります。</string>
+    <string name="sync_failed_matches_msg_already_linked">承認できません — 「%1$s」はすでに%2$s — %3$sにリンクされています。代わりに除外をお試しください。</string>
+    <string name="sync_failed_matches_msg_approve_error">この一致候補を承認できませんでした。もう一度お試しください。</string>
+    <string name="sync_failed_matches_msg_download_error">「%s」をダウンロードできませんでした。再試行できるよう一覧に戻しました。</string>
+    <string name="sync_flagged_msg_choose_different">この曲には別の代わりの曲を選んでください。</string>
+    <string name="sync_flagged_msg_already_linked">入れ替えできません — 「%1$s」はすでに%2$sにリンクされています。</string>
+    <string name="sync_flagged_msg_blocked">入れ替えできません — この曲はブロックリストにあります。</string>
+    <string name="sync_failed_matches_msg_focus_not_found">一致しなかった曲の中にその曲が見つかりませんでした</string>
+    <string name="sync_failed_matches_msg_preview_failed">プレビューを読み込めませんでした。もう一度お試しいただくか、承認して曲全体をお聴きください。</string>
+
+    <!-- Auth Expired Banner -->
+    <string name="sync_auth_expired_both_headline">ログインの有効期限が切れています</string>
+    <string name="sync_auth_expired_both_body">同期を再開するには、SpotifyとYouTubeの両方で再ログインが必要です。</string>
+    <string name="sync_auth_expired_both_btn">再認証</string>
+    <string name="sync_auth_expired_spotify_headline">Spotifyのセッションの有効期限が切れています</string>
+    <string name="sync_auth_expired_spotify_body">Spotifyライブラリを同期に含めるには、再認証してください。</string>
+    <string name="sync_auth_expired_spotify_btn">Spotifyを再認証</string>
+    <string name="sync_auth_expired_youtube_headline">YouTubeのセッションの有効期限が切れています</string>
+    <string name="sync_auth_expired_youtube_body">YouTubeライブラリを同期に含めるには、再認証してください。</string>
+    <string name="sync_auth_expired_youtube_btn">YouTubeを再認証</string>
+
+    <!-- Schedule &amp; Day of Week -->
+    <string name="sync_schedule_not_scheduled">未設定 — 少なくとも1日を選択してください</string>
+    <string name="sync_schedule_prefix">"同期 "</string>
+    <string name="sync_schedule_at_time">" "</string>
+    <string name="sync_schedule_on_network">" "</string>
+    <string name="sync_schedule_wifi_only">Wi-Fiのみ</string>
+    <string name="sync_schedule_any_network">すべてのネットワーク</string>
+    <string name="sync_schedule_tap_hint">チップをタップして変更</string>
+    <string name="sync_schedule_repeat_on">繰り返す曜日</string>
+    <string name="sync_schedule_preset_daily">毎日</string>
+    <string name="sync_schedule_preset_weekdays">平日</string>
+    <string name="sync_schedule_preset_weekends">週末</string>
+    <string name="sync_schedule_daily">毎日</string>
+    <string name="sync_schedule_weekdays">平日</string>
+    <string name="sync_schedule_weekends">週末</string>
+    <string name="sync_schedule_none">なし</string>
+
+    <!-- Sync Time Bottom Sheet -->
+    <string name="sync_time_title">同期時刻</string>
+    <string name="sync_time_set">設定</string>
+
+    <!-- Source Preferences Card -->
+    <string name="sync_source_connected">接続済み</string>
+    <string name="sync_source_disconnected">未接続</string>
+    <string name="sync_source_manage_playlists">プレイリストを管理</string>
+    <string name="sync_source_cd_manage_playlists">%sのプレイリストを管理</string>
+
+    <!-- Sync Hero Card -->
+    <string name="sync_hero_last_sync">前回の同期</string>
+    <string name="sync_hero_never_synced">同期したことがありません</string>
+    <string name="sync_hero_no_new_songs">%s · 新しい曲はありません</string>
+    <plurals name="sync_hero_new_songs">
+        <item quantity="other">%1$s · 新しい曲が%2$d曲</item>
+    </plurals>
+    <string name="sync_hero_download">ダウンロード</string>
+    <string name="sync_hero_download_off">オフ — オンにしたプレイリストはストリーミング再生されます</string>
+    <string name="sync_hero_download_on">オン — オンにしたプレイリストとミックスがこの端末に保存されます</string>
+    <string name="sync_hero_btn_stream">ストリーミングのインデックスを更新</string>
+    <string name="sync_hero_btn_download">曲を端末にダウンロード</string>
+
+    <!-- Sync Action Progress &amp; Phases -->
+    <string name="sync_phase_waiting_network">ネットワークを待機中…</string>
+    <string name="sync_phase_authenticating">認証中…</string>
+    <plurals name="sync_phase_fetching_playlists">
+        <item quantity="other">%d件のプレイリストを取得しました…</item>
+    </plurals>
+    <string name="sync_phase_fetching_playlists_init">プレイリストを取得中…</string>
+    <string name="sync_phase_comparing_changes_count">変更を比較中 (%1$d/%2$d)…</string>
+    <string name="sync_phase_comparing_changes">変更を比較中…</string>
+    <string name="sync_phase_verifying_library">ライブラリを確認中 (%1$d/%2$d)…</string>
+    <string name="sync_phase_downloading_deferred">ダウンロード中 %1$d/%2$d · %3$d件待機中…</string>
+    <string name="sync_phase_downloading_progress">ダウンロード中 %1$d/%2$d…</string>
+    <string name="sync_phase_finalizing">仕上げ中…</string>
+    <string name="sync_phase_complete">完了</string>
+    <string name="sync_phase_error">エラー</string>
+    <string name="sync_phase_syncing">同期中…</string>
+
+    <!-- Sync Undo Messages -->
+    <string name="sync_undo_nothing">元に戻すものはありません。</string>
+    <string name="sync_undo_error">その同期を元に戻せませんでした。何も変更されていません。</string>
+    <string name="sync_undo_result">元に戻しました — %1$sはその同期前の状態に戻っています。%2$s</string>
+    <plurals name="sync_undo_playlists_count">
+        <item quantity="other">%d件のプレイリスト</item>
+    </plurals>
+    <string name="sync_undo_paused_suffix">"「同期」をタップするまで自動同期は一時停止します。"</string>
+    <!-- Failed downloads reasons -->
+    <string name="failure_auth_group">ログインの有効期限切れ</string>
+    <string name="failure_auth_short">ログインの有効期限切れ</string>
+    <string name="failure_storage_full_group">端末の空き容量不足</string>
+    <string name="failure_storage_full_short">空き容量不足</string>
+    <string name="failure_storage_group">ストレージにアクセスできません</string>
+    <string name="failure_storage_short">ストレージエラー</string>
+    <string name="failure_network_group">ネットワークエラー</string>
+    <string name="failure_network_short">ネットワークエラー</string>
+    <string name="failure_rate_limited_group">YouTubeから待機を求められています</string>
+    <string name="failure_rate_limited_short">YouTubeにより制限されています</string>
+    <string name="failure_provider_group">取得元を利用できません</string>
+    <string name="failure_provider_short">取得元を利用できません</string>
+    <string name="failure_ffmpeg_group">エンコードエラー</string>
+    <string name="failure_ffmpeg_short">エンコードエラー</string>
+    <string name="failure_unknown_group">その他のエラー</string>
+    <string name="failure_unknown_short">不明なエラー</string>
+    <string name="downloads_retry_all_failed">失敗したものをすべて再試行 (%1$d)</string>
+
+    <!-- Downloads screen state -->
+    <plurals name="downloads_count_downloading">
+        <item quantity="other">%d件ダウンロード中</item>
+    </plurals>
+    <plurals name="downloads_count_queued">
+        <item quantity="other">%d件キュー内</item>
+    </plurals>
+    <string name="downloads_state_wifi">Wi-Fiを待機中</string>
+    <string name="downloads_state_connection">接続を待機中</string>
+    <string name="downloads_state_paused">一時停止中</string>
+    <string name="downloads_state_retry_at">%1$sに再試行します</string>
+    <string name="downloads_state_storage_full">一時停止中: 端末の空き容量が不足しています</string>
+    <string name="downloads_subtitle_idle">キューと最近のダウンロード履歴</string>
+    <string name="downloads_pause">一時停止</string>
+    <string name="downloads_download_now">今すぐダウンロード</string>
+    <string name="downloads_resume">ダウンロードを再開</string>
+    <string name="downloads_offline_section">オフラインに切り替えるとダウンロードされます</string>
+    <string name="sync_downloads_state_storage_full">空き容量不足</string>
+    <string name="sync_continuing_shortly">まもなく続行します...</string>
+</resources>
