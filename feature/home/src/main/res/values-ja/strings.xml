@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_new_from_artists">お気に入りアーティストの新着</string>
+    <string name="home_because_you_like">高く評価した曲に関連</string>
+    <string name="home_because_you_like_song">%1$sを高く評価しているため</string>
+    <string name="home_song_card">%1$s（%2$s）</string>
+
+    <string name="home_cd_discord">StashのDiscordに参加</string>
+    <string name="home_cd_help_menu">問題を報告、または翻訳に協力</string>
+    <string name="home_report_issue">問題を報告</string>
+    <string name="home_report_issue_desc">診断情報を取得してGitHubを開く</string>
+    <string name="home_edit_home">ホームを編集</string>
+    <string name="home_help_translate">翻訳に協力</string>
+    <string name="home_help_translate_desc">アクセス権を取得後、Weblateで翻訳に協力できます</string>
+    <string name="home_request_translator_access">翻訳者アクセスをリクエスト</string>
+
+    <string name="home_lossless_banner_title">ロスレス音声を試す</string>
+    <string name="home_lossless_banner_subtitle">Tidalまたは自分のQobuzアカウントから、スタジオ品質のFLACを再生できます。タップして設定してください。</string>
+    <string name="home_lossless_banner_action">設定 →</string>
+    <string name="home_cd_dismiss_lossless_banner">ロスレスのバナーを閉じる</string>
+    <string name="home_lossless_offline_title">現在ロスレスを利用できません</string>
+    <string name="home_lossless_offline_subtitle">ロスレスの提供元が応答しないため、Stashは非ロスレス音声に切り替えています。FLACを利用するには自分のQobuzアカウントを接続してください。</string>
+    <string name="home_lossless_offline_action">接続 →</string>
+    <string name="home_cd_dismiss_lossless_offline_banner">ロスレス利用不可のバナーを閉じる</string>
+
+    <string name="home_updated_daily">毎日更新</string>
+    <string name="home_discover_title">発見</string>
+    <string name="home_your_mix">あなたのミックス</string>
+    <string name="home_mix_building">作成中…</string>
+    <string name="home_mix_empty">空です — 編集して追加してください</string>
+    <string name="home_section_your_playlists">あなたのプレイリスト</string>
+    <string name="home_section_new_releases">新着リリース</string>
+    <string name="home_section_qobuz_playlists">Qobuzプレイリスト</string>
+    <string name="home_qobuz_playlists_genre">Qobuzプレイリスト · %s</string>
+    <string name="home_section_top_albums">トップアルバム</string>
+    <string name="home_section_made_for_you">あなた向け</string>
+    <string name="home_section_radios">ラジオ</string>
+    <string name="home_section_mood_decades">ムードと年代</string>
+    <string name="home_section_your_mixes">あなたのミックス</string>
+    <string name="home_see_all">すべて表示</string>
+    <string name="home_action_search">検索</string>
+
+    <string name="home_action_favorite">お気に入り</string>
+    <string name="home_action_remove_favorite">お気に入りから削除</string>
+    <string name="home_action_refresh_mix">このミックスを更新</string>
+    <string name="home_action_edit_mix">ミックスを編集</string>
+    <string name="home_action_delete_mix">ミックスを削除</string>
+    <string name="home_delete_mix_text">削除されるのはミックスだけです。曲、ダウンロード、再生履歴は残ります。ミックスを共有していた場合、そのリンクは使えなくなります。この操作は元に戻せません。</string>
+    <string name="home_action_hide_from_home">ホームに表示しない</string>
+    <string name="home_action_open">開く</string>
+    <string name="home_action_share_mix">ミックスを共有</string>
+    <string name="home_action_play_all">すべて再生</string>
+    <string name="home_action_share_playlist">プレイリストを共有</string>
+    <string name="home_action_remove_from_home">ホームから削除</string>
+    <string name="home_action_refresh">更新</string>
+    <string name="home_reorder_cards">カードを並べ替え</string>
+    <string name="home_reorder_move_up">%1$sを上に移動</string>
+    <string name="home_reorder_move_down">%1$sを下に移動</string>
+    <string name="home_action_minimize">今は最小化</string>
+
+    <string name="home_ticker_announcement_1">Stashは、音楽への愛とその発展のために作られた、コミュニティ主導のオープンソースプロジェクトです。支援者の皆さまに感謝します。</string>
+    <string name="home_ticker_announcement_2">お気に入りのアーティストへの支援は、わずか50セントからできます。Bandcampでは曲の購入が簡単で、お金はアーティストに直接届きます。</string>
+
+    <string name="home_hero_building_title">デイリーディスカバーを作成中…</string>
+    <string name="home_hero_building_body">いつも聴いている曲から、新しい発見をお届けします。</string>
+    <string name="home_liked_songs">高く評価した曲</string>
+    <string name="home_personalize_title">ホームをカスタマイズ</string>
+    <string name="home_personalize_body">サービスを接続して同期すると、Stashがあなたの好みに合わせて毎日の発見をお届けします。</string>
+    <string name="home_personalize_btn">始める</string>
+    <string name="home_cd_favorite">お気に入り</string>
+    <string name="home_mix_no_tracks_yet">まだ曲がありません</string>
+    <string name="home_mix_card_building">作成中…</string>
+    <string name="home_backfill_running_title">ライブラリにタグを付け直しています</string>
+    <string name="home_backfill_running_subtitle">既存のファイルにジャケット画像とメタデータを追加しています</string>
+    <string name="home_backfill_finished_title">ライブラリのタグ付けが完了しました</string>
+    <plurals name="home_backfill_saf_skipped">
+        <item quantity="other">外部ストレージの%d曲には、次回のダウンロード時にタグが付けられます</item>
+    </plurals>
+    <string name="home_streaming_dialog_title">オンライン</string>
+    <string name="home_streaming_dialog_body">同期では、音楽をこのスマホに保存せずにプレイリストを最新の状態に保ち、すべてストリーミング再生します。いつでもオフラインに切り替えられます。オフラインではダウンロード済みの曲だけが再生され、同期ではオンにしたプレイリストとミックスが保存されます。</string>
+    <string name="home_streaming_dialog_confirm">わかりました</string>
+    <string name="home_back">戻る</string>
+    <string name="home_search_qobuz_playlists_placeholder">すべてのQobuzプレイリストを検索…</string>
+    <string name="home_cd_clear_search">検索をクリア</string>
+    <string name="home_no_playlists_match">「%s」に一致するプレイリストはありません</string>
+
+    <plurals name="home_tracks_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+    <plurals name="home_songs_count">
+        <item quantity="other">%d曲</item>
+    </plurals>
+
+    <string name="home_msg_cant_refresh_no_recipe">更新できませんでした。このミックスはレシピに紐付けられていません</string>
+    <string name="home_msg_refreshing">%sを更新中…</string>
+    <string name="home_msg_refreshed">%sを更新しました</string>
+    <string name="home_msg_refresh_failed">更新に失敗しました。後でもう一度お試しください</string>
+    <string name="home_msg_deleted">「%s」を削除しました</string>
+    <string name="home_daily_discover_offline">今日の発見を見るにはオンラインにしてください</string>
+    <string name="home_card_more">%1$sのその他の操作</string>
+    <string name="home_album_play">再生</string>
+    <string name="home_album_shuffle">シャッフル</string>
+    <string name="home_album_play_next">次に再生</string>
+    <string name="home_album_add_to_queue">キューに追加</string>
+    <string name="home_album_view_album">アルバムを表示</string>
+    <string name="home_album_view_artist">アーティストを表示</string>
+    <string name="home_album_playing_next">次に再生します</string>
+    <string name="home_album_added_to_queue">アルバムをキューに追加しました</string>
+    <string name="home_album_add_failed">アルバムをキューに追加できませんでした</string>
+    <string name="home_album_load_failed">このアルバムを読み込めませんでした</string>
+    <string name="home_album_no_artist">このアルバムのアーティストが見つかりませんでした</string>
+</resources>
