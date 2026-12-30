@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="listening_title">あなたのリスニング</string>
+    <string name="listening_open">あなたのリスニングを開く</string>
+
+    <string name="listening_recent_album">アルバム · %1$s</string>
+    <plurals name="listening_recent_playlist">
+        <item quantity="other">プレイリスト · %d曲</item>
+    </plurals>
+    <string name="listening_recent_stream_playlist">プレイリスト · %1$s</string>
+    <string name="listening_recent_stream_playlist_plain">プレイリスト</string>
+    <string name="listening_recent_song">曲 · %1$s</string>
+    <string name="listening_recent_liked">高く評価した曲</string>
+    <string name="listening_recent_playing">再生中</string>
+
+    <string name="listening_week_eyebrow">過去7日間</string>
+    <string name="listening_about">約</string>
+    <string name="listening_week_nothing">過去7日間の再生はありません</string>
+    <string name="listening_week_spoken">過去7日間で%1$s聴きました。%2$s。あなたのリスニングを開きます。</string>
+
+    <plurals name="listening_stat_plays">
+        <item quantity="other">回再生</item>
+    </plurals>
+    <plurals name="listening_stat_songs">
+        <item quantity="other">曲</item>
+    </plurals>
+    <plurals name="listening_stat_artists">
+        <item quantity="other">アーティスト</item>
+    </plurals>
+    <plurals name="listening_stat_streak">
+        <item quantity="other">日連続</item>
+    </plurals>
+    <plurals name="listening_week_streak">
+        <item quantity="other">%1$s日連続</item>
+    </plurals>
+
+    <string name="listening_door_top">よく聴く曲</string>
+    <string name="listening_door_top_range">30日間</string>
+    <string name="listening_door_top_none">30日間の再生はありません</string>
+    <string name="listening_door_top_spoken">よく聴く曲、過去30日間。1位は%1$sです。</string>
+    <string name="listening_door_top_none_spoken">よく聴く曲、過去30日間。まだ何もありません。</string>
+    <string name="listening_door_history">履歴</string>
+    <string name="listening_history_paused">一時停止中</string>
+    <plurals name="listening_history_today">
+        <item quantity="other">今日%d回再生</item>
+    </plurals>
+    <string name="listening_history_last_played">最後の再生は%1$s</string>
+    <string name="listening_door_history_spoken">履歴、%1$s。</string>
+
+    <string name="recap_door_title">あなたの%1$s</string>
+    <string name="recap_door_title_so_far">ここまでのあなたの%1$s</string>
+    <string name="recap_door_eyebrow">まとめ</string>
+    <string name="recap_door_eyebrow_watch">まとめを見る</string>
+    <string name="recap_door_cd">%1$s、%2$s。まとめを開きます。</string>
+</resources>
