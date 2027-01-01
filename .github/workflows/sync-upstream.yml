@@ -84,7 +84,8 @@ jobs:
             while read -r f; do
               git checkout "$PRE" -- "$f"
             done < /tmp/ja-files.txt
-            git checkout "$PRE" -- .github/workflows/sync-upstream.yml .github/i18n/ || true
+            git checkout "$PRE" -- .github/workflows/ .github/i18n/ || true
+            git diff --name-only --diff-filter=A "$PRE" -- .github/workflows/ | while read -r wf; do git rm -q --cached "$wf" 2>/dev/null; rm -f "$wf"; done
             # Re-add fork-only hc_* English entries (hardcoded-string
             # migration) if the merge dropped them.
             python3 .github/i18n/check.py readd-hc "$PRE" || true
