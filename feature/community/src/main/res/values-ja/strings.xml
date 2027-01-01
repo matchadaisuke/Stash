@@ -83,7 +83,7 @@
     <string name="sessions_posts_label_all">トップ投稿</string>
     <string name="sessions_live">LIVE</string>
     <string name="sessions_live_listeners">LIVE · %d</string>
-    <string name="sessions_off_air">オフエア</string>
+    <string name="sessions_off_air">配信終了</string>
     <plurals name="sessions_listening">
         <item quantity="other">%d人が聴いています</item>
     </plurals>
@@ -134,7 +134,7 @@
     <string name="station_unavailable">このステーションは利用できません</string>
     <string name="station_unavailable_body">削除されたか、セッションが現在利用できない可能性があります。</string>
     <string name="station_hosted_by">ホスト：%1$s</string>
-    <string name="station_off_air">オフエア</string>
+    <string name="station_off_air">配信終了</string>
     <string name="station_off_air_body">フォローすると、ライブ配信時にホームに表示されます。</string>
     <string name="station_next_on">次回配信：%1$s</string>
     <string name="station_follow">フォロー</string>

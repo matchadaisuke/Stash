@@ -283,7 +283,7 @@
     <string name="record_mixes_open">%1$sを開く</string>
     <string name="record_mix_play_label">%1$sを再生</string>
     <string name="record_mix_shuffle_label">%1$sをシャッフル再生</string>
-    <string name="record_tab_record">レコード</string>
+    <string name="record_tab_record">記録</string>
     <string name="record_tab_mixes">ミックス</string>
     <string name="record_mixes_from_years">あなたの年月からのミックス</string>
     <string name="record_mixes_your_years">あなたの年月</string>
