@@ -165,6 +165,7 @@ fun GlowingProgressBar(
     // to TalkBack, and one a frame buried it: while a song played, a finger on the player's buttons went unheard.
     val saidProgress = progressFraction(displayMs / 1_000L * 1_000L, totalMs)
 
+    val playbackPositionDesc = stringResource(R.string.hc_playback_position_2412c0)
     Column(modifier = modifier.fillMaxWidth()) {
         Canvas(
             modifier = Modifier
@@ -173,7 +174,7 @@ fun GlowingProgressBar(
                 // A bare Canvas was invisible to TalkBack: name it, read the position, and let
                 // accessibility services seek (setProgress, plus ±10 s actions) when seekable.
                 .semantics {
-                    contentDescription = stringResource(R.string.hc_playback_position_2412c0)
+                    contentDescription = playbackPositionDesc
                     stateDescription = "${formatTime(displayMs)} of ${formatTime(totalMs)}"
                     progressBarRangeInfo = ProgressBarRangeInfo(saidProgress, 0f..1f)
                     if (seekable && totalMs > 0L) {

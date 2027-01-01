@@ -1054,6 +1054,7 @@ private fun PictureTile(
 /** The white circle with a tick that marks a pick. */
 @Composable
 private fun TickBadge(modifier: Modifier = Modifier, size: Int = 26) {
+    val askBotDesc = stringResource(R.string.hc_ask_stash_bot_e92930)
     Box(
         contentAlignment = Alignment.Center,
         modifier = modifier
@@ -1245,7 +1246,7 @@ private fun AskStashBot(wide: Boolean, onClick: () -> Unit) {
             .heightIn(min = 48.dp)
             .then(if (wide) Modifier else Modifier.width(48.dp))
             .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = stringResource(R.string.hc_ask_stash_bot_e92930) },
+            .semantics { contentDescription = askBotDesc },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

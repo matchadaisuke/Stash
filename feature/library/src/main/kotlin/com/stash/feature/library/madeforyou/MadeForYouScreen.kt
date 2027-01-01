@@ -461,11 +461,12 @@ private fun Ask(state: MadeForYouUiState, vm: MadeForYouViewModel) {
             BotKick(if (state.free) "Stash Bot" else "Stash Bot · Claude Opus 5.5")
             Text(stringResource(R.string.hc_what_do_you_want_to_hear_7b9d6f), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             val style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium)
+            val askDesc = stringResource(R.string.hc_say_what_you_want_to_hear_0cb90d)
             BasicTextField(
                 value = state.ask, onValueChange = vm::setAsk, textStyle = style.copy(color = Paper), cursorBrush = SolidColor(Paper),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { vm.make() }),
-                modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 64.dp).semantics { contentDescription = stringResource(R.string.hc_say_what_you_want_to_hear_0cb90d) },
+                modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 64.dp).semantics { contentDescription = askDesc },
                 decorationBox = { inner ->
                     Box {
                         if (state.ask.isEmpty()) Text(stringResource(R.string.hc_say_it_in_your_own_words_359522), style = style, color = paper(0.5f))
@@ -1001,11 +1002,13 @@ private fun Playlist(state: MadeForYouUiState, vm: MadeForYouViewModel, onOpenHo
             }
             Row(Modifier.fillMaxWidth().height(58.dp).clip(RoundedCornerShape(29.dp)).background(Color(0xFF26262E)).padding(start = 20.dp, end = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                 val style = MaterialTheme.typography.bodyLarge
+                val draftDesc = stringResource(R.string.hc_ask_stash_bot_for_a_change_1fcbb5)
+                val sendDesc = stringResource(R.string.hc_send_94966d)
                 BasicTextField(
                     value = state.draft, onValueChange = vm::setDraft, singleLine = true, enabled = !state.changing, textStyle = style.copy(color = Paper), cursorBrush = SolidColor(Paper),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { vm.change(state.draft) }),
-                    modifier = Modifier.weight(1f).semantics { contentDescription = stringResource(R.string.hc_ask_stash_bot_for_a_change_1fcbb5) },
+                    modifier = Modifier.weight(1f).semantics { contentDescription = draftDesc },
                     decorationBox = { inner ->
                         Box {
                             if (state.draft.isEmpty()) Text(if (state.changing) "Changing it…" else "Ask Stash Bot for a change", style = style, color = paper(0.62f))
@@ -1015,7 +1018,7 @@ private fun Playlist(state: MadeForYouUiState, vm: MadeForYouViewModel, onOpenHo
                 )
                 Box(
                     Modifier.size(44.dp).clip(CircleShape).background(Paper).clickable(enabled = !state.changing && state.draft.isNotBlank(), role = Role.Button) { vm.change(state.draft) }
-                        .semantics { contentDescription = stringResource(R.string.hc_send_94966d) },
+                        .semantics { contentDescription = sendDesc },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (state.changing) CircularProgressIndicator(Modifier.size(18.dp), color = Ink, strokeWidth = 2.dp)
@@ -1051,8 +1054,9 @@ private fun Head(state: MadeForYouUiState, version: Version, vm: MadeForYouViewM
         }
         Row(Modifier.padding(top = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             Ghost(if (state.saved) Icons.Filled.Check else Icons.Filled.Add, if (state.saved) "Saved" else "Save", filled = state.saved, busy = state.saving, onClick = vm::keep)
+            val playDesc = stringResource(R.string.hc_play_de3c73)
             Box(
-                Modifier.shadow(18.dp, CircleShape).size(72.dp).clip(CircleShape).background(Paper).clickable(role = Role.Button) { vm.play() }.semantics { contentDescription = stringResource(R.string.hc_play_de3c73) },
+                Modifier.shadow(18.dp, CircleShape).size(72.dp).clip(CircleShape).background(Paper).clickable(role = Role.Button) { vm.play() }.semantics { contentDescription = playDesc },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = Ink, modifier = Modifier.size(36.dp)) }
             Ghost(Icons.Filled.Shuffle, "Shuffle", filled = false, busy = false) { vm.play(shuffled = true) }

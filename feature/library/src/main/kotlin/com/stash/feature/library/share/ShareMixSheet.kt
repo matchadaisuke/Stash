@@ -207,7 +207,7 @@ private fun openUrl(context: Context, url: String) {
 
 private fun copyList(context: Context, lines: List<String>) {
     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-        .setPrimaryClip(ClipData.newPlainText(stringResource(R.string.hc_songs_not_added_7f0070), lines.joinToString("\n")))
+        .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.hc_songs_not_added_7f0070), lines.joinToString("\n")))
 }
 
 private fun sendLink(context: Context, name: String, count: Int, url: String) {
@@ -216,5 +216,5 @@ private fun sendLink(context: Context, name: String, count: Int, url: String) {
 }
 
 private fun copy(context: Context, url: String) {
-    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(stringResource(R.string.hc_stash_mix_53f875), url))
+    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(context.getString(R.string.hc_stash_mix_53f875), url))
 }
