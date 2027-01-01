@@ -215,6 +215,12 @@ interface PlayerRepository {
     suspend fun learnArtwork(arts: Map<Long, String>) = Unit
 
     /**
+     * The listener edited song [trackId] (Edit details), or put it back: the queue and what is playing show its row as it is
+     * now. [words], [cover]: the row's names, or its cover, are shown in place of a catalog's.
+     */
+    suspend fun showEdited(trackId: Long, words: Boolean, cover: Boolean) = Unit
+
+    /**
      * Restore the last-played queue — full queue, saved current track,
      * saved position, and shuffle state — and start playing. Reuses the
      * normal [setQueue] resolution path, so it works in both offline and
@@ -326,6 +332,21 @@ interface PlayerRepository {
 
     /** Stop the active station (queued tracks remain; no more auto-grow). */
     fun stopRadio()
+
+    /** Tune the phone's player to a live broadcast. A refusal leaves the music queue untouched. */
+    suspend fun tuneIn(station: com.stash.core.media.radio.InternetStation): StreamRoutingResult =
+        StreamRoutingResult.NotAvailable
+
+    /** The live station, independent of the song title currently sent by the broadcaster. */
+    val currentStation: Flow<com.stash.core.media.radio.InternetStation?> get() = kotlinx.coroutines.flow.flowOf(null)
+
+    fun stopBroadcast() {}
+
+    /**
+     * True while a live station plays. [addNext] and [addToQueue] then refuse every song and say why themselves
+     * ([userMessages]), so a caller adds no "Couldn't add" of its own over it.
+     */
+    val stationPlays: Boolean get() = false
 
     /** Live label of the active station's seed (null when no station). */
     val radioSeedLabel: StateFlow<String?>

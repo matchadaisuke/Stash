@@ -10,7 +10,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,11 +17,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.stash.core.data.link.MusicLinks
+import com.stash.core.ui.components.buttons.TextButton
+import com.stash.feature.library.R
 
 /**
- * "Add from a link": a field for a Spotify or YouTube link, filled in already when the clipboard holds one. [onOpen] gets the
+ * "Add from a link": a field for a music link ([MusicLinks]), filled in already when the clipboard holds one. [onOpen] gets the
  * link found in what was typed or pasted.
  */
 @Composable
@@ -32,11 +34,11 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
     val link = MusicLinks.findUrl(text)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.hc_add_from_a_link_ef7d77)) },
+        title = { Text(stringResource(R.string.paste_link_title)) },
         text = {
             Column {
                 Text(
-                    "A Spotify, YouTube, SoundCloud or ListenBrainz link.",
+                    stringResource(R.string.paste_link_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -44,11 +46,11 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    placeholder = { Text(stringResource(R.string.hc_paste_a_link_f71178)) },
+                    placeholder = { Text(stringResource(R.string.paste_link_placeholder)) },
                     singleLine = true,
                     isError = text.isNotBlank() && link == null,
                     supportingText = if (text.isNotBlank() && link == null) {
-                        { Text(stringResource(R.string.hc_that_isn_t_a_supported_music_link_c6fd3c)) }
+                        { Text(stringResource(R.string.paste_link_invalid)) }
                     } else {
                         null
                     },
@@ -57,8 +59,8 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { link?.let(onOpen) }, enabled = link != null) { Text(stringResource(R.string.hc_open_c3bf44)) }
+            TextButton(onClick = { link?.let(onOpen) }, enabled = link != null) { Text(stringResource(R.string.library_open)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.library_cancel)) } },
     )
 }

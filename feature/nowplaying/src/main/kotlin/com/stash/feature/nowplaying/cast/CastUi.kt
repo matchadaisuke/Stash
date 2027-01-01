@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import com.stash.core.ui.components.StashModalBottomSheet
 import androidx.compose.material3.Slider
@@ -55,6 +54,9 @@ import com.stash.core.media.cast.CastDevice
 import com.stash.core.media.cast.BrowserOutput
 import com.stash.core.media.cast.BrowserSession
 import com.stash.core.media.cast.WebCastRemote
+import com.stash.core.ui.components.buttons.IconButton
+import com.stash.core.ui.components.tvFocusRingAround
+import com.stash.core.ui.components.tvSliderNavigation
 import com.stash.feature.nowplaying.R
 import com.stash.core.ui.components.SheetOptionRow
 
@@ -248,9 +250,9 @@ internal fun CastSheet(
                         ) {
                             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
                             Spacer(Modifier.width(16.dp))
-                            Text("Connecting to ${state.deviceName}…", style = MaterialTheme.typography.bodyLarge)
+                            Text(stringResource(R.string.play_on_connecting_to, state.deviceName), style = MaterialTheme.typography.bodyLarge)
                         }
-                        SheetOptionRow(icon = Icons.Default.Close, label = "Cancel", onClick = viewModel::disconnect)
+                        SheetOptionRow(icon = Icons.Default.Close, label = stringResource(R.string.cast_cancel), onClick = viewModel::disconnect)
                     }
                     else -> SpeakerList(
                         speakers = speakers,
@@ -260,8 +262,7 @@ internal fun CastSheet(
 
                 Spacer(Modifier.height(20.dp))
                 Text(
-                    text = "While casting, the speaker plays the music itself, so the equalizer, crossfade, " +
-                        "loudness levelling and playback speed don't apply.",
+                    text = stringResource(R.string.cast_audio_effects_note),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -367,6 +368,7 @@ private fun VolumeSlider(volume: Float, description: String, onVolume: (Float) -
             modifier = Modifier
                 .weight(1f)
                 .padding(horizontal = 8.dp)
+                .tvSliderNavigation()
                 .semantics { contentDescription = description },
         )
         Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, modifier = Modifier.size(20.dp))
@@ -379,10 +381,10 @@ private fun SpeakerList(speakers: List<CastDevice>, onPick: (CastDevice) -> Unit
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 12.dp)) {
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             Spacer(Modifier.width(16.dp))
-            Text(stringResource(R.string.hc_looking_for_speakers_b6fa17), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.cast_looking_for_speakers), style = MaterialTheme.typography.bodyLarge)
         }
         Text(
-            text = "Your phone and the speaker need to be on the same Wi-Fi.",
+            text = stringResource(R.string.cast_same_wifi_note),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -411,15 +413,15 @@ private fun ConnectedControls(
         )
         Spacer(Modifier.width(16.dp))
         Text(
-            "Playing on $deviceName",
+            stringResource(R.string.play_on_playing_on, deviceName),
             style = MaterialTheme.typography.bodyLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
     }
-    if (volume != null) VolumeSlider(volume = volume, description = "Speaker volume", onVolume = onVolume)
+    if (volume != null) VolumeSlider(volume = volume, description = stringResource(R.string.cast_speaker_volume), onVolume = onVolume)
     Spacer(Modifier.height(8.dp))
-    SheetOptionRow(icon = Icons.Default.Close, label = "Stop casting", onClick = onStop)
+    SheetOptionRow(icon = Icons.Default.Close, label = stringResource(R.string.cast_stop), onClick = onStop)
 }
 
 /**
@@ -441,6 +443,7 @@ internal fun PlayingOnLine(state: PlayOnState, accent: Color, onClick: () -> Uni
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .padding(horizontal = 52.dp)
+            .tvFocusRingAround()
             .clickable(onClick = onClick),
     ) {
         Icon(Icons.Default.CastConnected, contentDescription = null, tint = accent, modifier = Modifier.size(12.dp))

@@ -57,6 +57,7 @@ import com.stash.core.ui.components.DragAutoScrollMaxStep
 import com.stash.core.ui.components.DragPickUpHaptic
 import com.stash.core.ui.components.autoScrollStep
 import com.stash.core.ui.components.personColor
+import com.stash.core.ui.components.tvReorderHandle
 import com.stash.core.ui.theme.StashTheme
 import com.stash.feature.nowplaying.R
 import java.util.Collections
@@ -309,6 +310,8 @@ private fun adderColor(by: String?) = by?.let(::personColor) ?: MaterialTheme.co
 @Composable
 private fun LazyItemScope.EditableRow(entry: UpNextEntry, upNext: UpNextState, by: String?, adder: String?, removeOnly: Boolean = false) {
     val removeLabel = stringResource(R.string.listen_remove_from_up_next)
+    val moveUpLabel = stringResource(R.string.listen_a11y_move_up)
+    val moveDownLabel = stringResource(R.string.listen_a11y_move_down)
     val remove = { if (removeOnly) upNext.removeOwn(entry.uid) else upNext.remove(entry.uid) }
     val isDragging = upNext.rows.getOrNull(upNext.draggedIdx)?.uid == entry.uid
     var swipeX by remember { mutableFloatStateOf(0f) }
@@ -351,8 +354,8 @@ private fun LazyItemScope.EditableRow(entry: UpNextEntry, upNext: UpNextState, b
                     val removeAction = CustomAccessibilityAction(removeLabel) { remove(); true }
                     customActions = if (removeOnly) listOf(removeAction) else listOf(
                         removeAction,
-                        CustomAccessibilityAction("Move up") { upNext.move(entry.uid, -1) },
-                        CustomAccessibilityAction("Move down") { upNext.move(entry.uid, 1) },
+                        CustomAccessibilityAction(moveUpLabel) { upNext.move(entry.uid, -1) },
+                        CustomAccessibilityAction(moveDownLabel) { upNext.move(entry.uid, 1) },
                     )
                 },
             detail = adder,
@@ -373,7 +376,8 @@ private fun LazyItemScope.EditableRow(entry: UpNextEntry, upNext: UpNextState, b
                             // A stolen pointer drops the row where it sits instead of snapping the drag back.
                             onDragCancel = upNext::endDrag,
                         )
-                    },
+                    }
+                    .tvReorderHandle { upNext.move(entry.uid, it) },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

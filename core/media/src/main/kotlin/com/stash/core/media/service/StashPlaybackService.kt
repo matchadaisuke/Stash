@@ -39,6 +39,8 @@ import com.stash.core.media.equalizer.LoudnessController
 import com.stash.core.media.equalizer.StashRenderersFactory
 import com.stash.core.media.equalizer.computeGain
 import com.stash.core.media.PlaybackResumer
+import com.stash.core.media.radio.BroadcastSessionPlayer
+import com.stash.core.media.radio.isBroadcast
 import com.stash.core.media.ResumePlayGate
 import com.stash.core.media.SleepTimerController
 import com.stash.core.media.output.toSourceFormat
@@ -46,7 +48,7 @@ import com.stash.core.media.streaming.PrefetchOrchestrator
 import com.stash.core.media.streaming.StashMediaSourceFactory
 import com.stash.core.media.streaming.StreamingMediaSourceFactory
 import com.stash.core.media.streaming.forThisPlayOnly
-import com.stash.core.media.streaming.usableDownload
+import com.stash.core.media.streaming.usableFile
 import com.stash.core.media.widget.skippedOne
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -92,9 +94,13 @@ class StashPlaybackService : MediaLibraryService() {
 
     @Inject lateinit var eqController: EqController
     @Inject lateinit var loudnessController: LoudnessController
+    @Inject lateinit var songVolumes: com.stash.core.media.equalizer.SongVolumes
     @Inject lateinit var hiResOutputController: com.stash.core.media.output.HiResOutputController
     @Inject lateinit var tuningController: com.stash.core.media.tuning.TuningController
+    @Inject lateinit var codecPreference: com.stash.core.data.prefs.BluetoothCodecPreference
+    @Inject lateinit var codecController: dagger.Lazy<com.stash.core.media.bluetooth.BluetoothCodecController>
     @Inject lateinit var trackDao: TrackDao
+    @Inject lateinit var songEdits: com.stash.core.data.library.SongEdits
     @Inject lateinit var songTunings: com.stash.core.data.audio.SongTunings
     @Inject lateinit var streamingPreference: com.stash.core.data.prefs.StreamingPreference
     @Inject lateinit var connectivity: com.stash.core.media.streaming.ConnectivityMonitor
@@ -174,6 +180,7 @@ class StashPlaybackService : MediaLibraryService() {
     @Inject lateinit var addonStreamCheck: com.stash.core.media.streaming.AddonStreamCheck
     @Inject lateinit var cloudLinkResolver: com.stash.data.cloud.playback.CloudLinkResolver
     @Inject lateinit var cloudCopyFinder: com.stash.core.media.streaming.CloudCopyFinder
+    @Inject lateinit var ownFiles: com.stash.core.data.library.OwnFiles
     @Inject @field:com.stash.core.media.streaming.StreamCache
     lateinit var streamCache: androidx.media3.datasource.cache.SimpleCache
     @Inject lateinit var discordRpcCoordinator: com.stash.core.data.discord.DiscordRpcCoordinator
@@ -247,9 +254,18 @@ class StashPlaybackService : MediaLibraryService() {
         /**
          * Handoff (link-sync spec §8.3): sets the master player's shuffle order to [EXTRA_SHUFFLE_ORDER] (timeline indexes in
          * play order), so a queue continued from a browser plays in that browser's order and shuffle-off restores its own.
+         * It gets here before a queue edit sent ahead of it (custom commands don't wait for the service's async
+         * onAddMediaItems), so an order for more songs than the player holds waits for them ([ShuffleFromPlayingSong.order]).
          */
         const val COMMAND_SET_SHUFFLE_ORDER = "com.stash.SET_SHUFFLE_ORDER"
         const val EXTRA_SHUFFLE_ORDER = "com.stash.extra.SHUFFLE_ORDER"
+
+        /**
+         * With [COMMAND_SET_SHUFFLE_ORDER]: true when the order is for the queue the same controller sets next. Sent before
+         * it, since setMediaItems waits for this service's async onSetMediaItems and a custom command doesn't
+         * ([ShuffleFromPlayingSong.orderNextQueue]).
+         */
+        const val EXTRA_ORDERS_NEXT_QUEUE = "com.stash.extra.ORDERS_NEXT_QUEUE"
 
         /**
          * A big queue (the repository's QueueWindow): its timeline is already in play order, shuffle
@@ -347,6 +363,10 @@ class StashPlaybackService : MediaLibraryService() {
          * (review-882 N4).
          */
         const val EXTRA_STREAM_DASH = "stash_stream_dash"
+        /** How loud the stream's service says it is, in LUFS ([com.stash.core.model.StatedLevel]); absent when it doesn't. */
+        const val EXTRA_STREAM_LUFS = "stash_stream_lufs"
+        /** With [EXTRA_STREAM_LUFS]: the stream's highest peak in dBFS; absent when its service doesn't say. */
+        const val EXTRA_STREAM_PEAK = "stash_stream_peak"
 
         /**
          * The song's length as the stream's source knew it ([com.stash.core.media.streaming.StreamUrl.songMs]),
@@ -390,12 +410,6 @@ class StashPlaybackService : MediaLibraryService() {
          * buffer before the seam.
          */
         private const val PREPARE_AT_MS = 90_000L
-
-        /** Slack left on the outgoing when the fade ends, so it doesn't hit its natural end. */
-        private const val HANDOFF_MARGIN_MS = 500L
-
-        /** Below this much usable fade, skip the crossfade (hard cut). */
-        private const val MIN_FADE_MS = 800L
 
         /** Separate, low-priority channel for the sleep-timer status notification. */
         private const val SLEEP_TIMER_CHANNEL_ID = "stash_sleep_timer"
@@ -485,7 +499,7 @@ class StashPlaybackService : MediaLibraryService() {
     private suspend fun guessHeard(trackId: Long): com.stash.core.media.streaming.Heard? =
         kotlinx.coroutines.withContext(Dispatchers.IO) {
             val row = trackDao.getById(trackId) ?: return@withContext null
-            if (row.usableDownload(this@StashPlaybackService) != null) return@withContext null
+            if (row.usableFile(this@StashPlaybackService, ownFiles) != null) return@withContext null
             // A fallback kept for one play (Tidal was busy) is not what a new play of the song takes.
             streamUrlCache.get(trackId)?.takeIf { !it.forThisPlayOnly }
                 ?.let { return@withContext com.stash.core.media.streaming.Heard.of(it) }
@@ -683,6 +697,7 @@ class StashPlaybackService : MediaLibraryService() {
             prefetchOrchestrator.resetSession()
             // While casting the master is stopped; castListener drives presence and the poll.
             if (isCasting) return
+            followStation()
             maybePlayInTidal()
             val master = crossfadeEngine?.masterPlayer
             updateDiscordPresence(mediaItem, master?.isPlaying == true)
@@ -761,6 +776,48 @@ class StashPlaybackService : MediaLibraryService() {
         }
     }
 
+    /** What the session shows while a live station plays ([shownPlayer]); made with the first station. */
+    private var stationPlayer: BroadcastSessionPlayer? = null
+
+    /**
+     * What the session, and so the notification, the lock screen and the widget, shows of [master]: the master itself, as
+     * for every song, or a live station's name and song through [BroadcastSessionPlayer]. Only then: music never plays
+     * through that extra layer.
+     */
+    private fun shownPlayer(master: ExoPlayer): Player {
+        if (master.currentMediaItem?.isBroadcast != true) return master
+        val shown = stationPlayer ?: BroadcastSessionPlayer(master).also { stationPlayer = it }
+        shown.follow(master)
+        return shown
+    }
+
+    /** Whether the session shows the master's own queue: directly, or as a live station ([shownPlayer]). */
+    private fun showsMaster(session: MediaSession, master: ExoPlayer): Boolean =
+        session.player.let { it === master || (stationPlayer != null && it === stationPlayer) }
+
+    /**
+     * A live station came on the master, or left it: the session is pointed at what shows it. Posted, since it runs inside
+     * the master's own events, and not while a speaker or a room has the session.
+     */
+    @OptIn(UnstableApi::class)
+    private fun followStation() {
+        val live = crossfadeEngine?.masterPlayer?.currentMediaItem?.isBroadcast == true
+        if (!live && (stationPlayer == null || mediaSession?.player !== stationPlayer)) return
+        mainHandler.post {
+            val session = mediaSession ?: return@post
+            val master = crossfadeEngine?.masterPlayer ?: return@post
+            if (destroying || !showsMaster(session, master)) return@post
+            val shown = shownPlayer(master)
+            // A station trickles in for as long as it plays, so Wi-Fi mustn't doze with the screen off. A song is read ahead.
+            master.setWakeMode(if (shown === master) C.WAKE_MODE_LOCAL else C.WAKE_MODE_NETWORK)
+            session.player = shown
+            widgetFeed?.follow(shown)
+            // Only once nothing shows it any more: letting go empties it, and that isn't the queue's news.
+            if (shown === master) stationPlayer?.rest()
+            updateCustomLayout()
+        }
+    }
+
     /** Puts the playing song first whenever Media3 shuffles a queue that isn't in [keepTimelineOrderOn]'s care. */
     private val shuffleFromPlayingSong = ShuffleFromPlayingSong()
 
@@ -806,6 +863,14 @@ class StashPlaybackService : MediaLibraryService() {
     @OptIn(UnstableApi::class)
     override fun onCreate() {
         super.onCreate()
+
+        // The songs the listener named show their words, not a catalog's, and the covers they chose.
+        serviceScope.launch {
+            songEdits.all.collect { edits ->
+                com.stash.core.media.streaming.PlayingAs.hasOwnWords = { edits[it]?.named == true }
+                com.stash.core.media.streaming.PlayingAs.hasOwnCover = { edits[it]?.cover != null }
+            }
+        }
 
         // Listen Together: "With Maya +2 · <artist>" while a session runs. Otherwise the stock provider.
         val baseProvider = object : androidx.media3.session.DefaultMediaNotificationProvider(this) {
@@ -934,8 +999,11 @@ class StashPlaybackService : MediaLibraryService() {
                 cloudLinkResolver, ::cloudHttpDataSource, ::cloudAuthorizedHttpDataSource,
             ),
             cloudCopies = cloudCopyFinder,
+            ownFiles = ownFiles,
             // What each placeholder really opened, for what the playing song shows.
             onSlotOpened = playingAsKeeper::onSlotOpened,
+            // What each placeholder's service says of how loud it is, before its first frame.
+            onStreamPicked = { trackId, stream -> onStreamLevel(trackId, stream?.level) },
             // A song the Tidal app will play isn't looked up here too.
             beforeResolve = { song ->
                 playingSongClock.leaveTo(song.id) {
@@ -955,6 +1023,11 @@ class StashPlaybackService : MediaLibraryService() {
             scope = serviceScope,
         )
         engine.initialize()
+        engine.boosted = {
+            loudnessController.state.value.boostDb > 0f || songVolumes.given.value.let { volumes ->
+                engine.fadingItems().any { volumes.of(com.stash.core.media.output.songIdOf(it)) > 0f }
+            }
+        }
         crossfadeEngine = engine
         // Listen Together: focus pauses bypass ListenTogetherPlayer AND carry no focus reason (see the
         // CrossfadeEngine hooks). Outside a session events is null, so these do nothing.
@@ -1050,6 +1123,20 @@ class StashPlaybackService : MediaLibraryService() {
             headphonePreference = headphonePreference,
             onHeadphonesConnected = ::onHeadphonesConnected,
         ).apply { start() }
+        serviceScope.launch {
+            var started = false
+            var serviceStartup = true
+            try {
+                codecPreference.enabled.distinctUntilChanged().collect { enabled ->
+                    if (enabled) codecController.get().start(restore = serviceStartup)
+                    else if (started) codecController.get().stop()
+                    serviceStartup = false
+                    started = enabled
+                }
+            } finally {
+                if (started) codecController.get().stop()
+            }
+        }
 
         serviceScope.launch {
             streamingPreference.enabled.collect { allowed ->
@@ -1092,6 +1179,13 @@ class StashPlaybackService : MediaLibraryService() {
                     crossfadeEngine?.rebuildIdleOutputs()
                     if (retuned) crossfadeEngine?.masterPlayer?.let(::prepareSongReadings)
                 }
+        }
+
+        // Evening out streamed songs switched under a playing one: its player hears it by itself, this is for what shows
+        // the sound's path.
+        serviceScope.launch {
+            loudnessController.state.map { it.streams }.distinctUntilChanged().drop(1)
+                .collect { onTrackTransitionForLoudness(crossfadeEngine?.masterPlayer?.currentMediaItem) }
         }
 
         // The service is up — tell the repository so it (re)connects its
@@ -1465,8 +1559,9 @@ class StashPlaybackService : MediaLibraryService() {
         val master = crossfadeEngine?.masterPlayer
         master?.removeListener(browserQueueListener)
         if (master != null) {
-            mediaSession?.player = master
-            widgetFeed?.follow(master)
+            val shown = shownPlayer(master)
+            mediaSession?.player = shown
+            widgetFeed?.follow(shown)
             playingAsKeeper.onMaster(master)
             if (handoff.mediaItemIndex in 0 until master.mediaItemCount) {
                 master.seekTo(handoff.mediaItemIndex, handoff.positionMs)
@@ -1896,6 +1991,7 @@ class StashPlaybackService : MediaLibraryService() {
             .build()
         val renderersFactory = StashRenderersFactory(
             this, eqController, loudnessController, hiResOutputController, tuningController, mainPlayback = true,
+            songVolumes = songVolumes,
         )
         val player = ExoPlayer.Builder(this)
             .setRenderersFactory(renderersFactory)
@@ -1912,6 +2008,8 @@ class StashPlaybackService : MediaLibraryService() {
         // Tuning: each play asks the readings book once, at its first frame, and tells what it settled on.
         session.shift.readings = songReadings
         session.shift.onHeld = tuningController::reportHeld
+        // Loudness: each play takes its song's gain once, at its first frame.
+        session.level.levels = songLevels
         renderersFactory.onSongReading = { reading -> songReadings.heard(session, session.shift.held, reading) }
         // Each player normalizes its OWN song: the crossfade spare primes the
         // next song (a transition on the spare), so it fades in at that song's
@@ -1919,12 +2017,16 @@ class StashPlaybackService : MediaLibraryService() {
         player.addListener(object : Player.Listener {
             override fun onMediaItemTransition(mediaItem: MediaItem?, reason: Int) {
                 updateSessionLoudness(session, mediaItem)
+                prepareSongLevels(player)
                 prepareSongReadings(player)
             }
 
             override fun onTimelineChanged(timeline: androidx.media3.common.Timeline, reason: Int) {
                 // The next song may be another one now (a queue edit, shuffle).
-                if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) prepareSongReadings(player)
+                if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) {
+                    prepareSongLevels(player)
+                    prepareSongReadings(player)
+                }
             }
         })
         player.addAnalyticsListener(object : AnalyticsListener {
@@ -2107,14 +2209,10 @@ class StashPlaybackService : MediaLibraryService() {
         // Phase 2 — fire only when the spare has buffered at least the fade
         // length ahead, so it can't stall mid-fade (a barely-READY spare
         // glitches on cold streams). Buffer is song time: the fade plays fade × speed of it.
-        if (remaining <= fade && engine.isPreparedFor(nextItem) &&
-            engine.spareBufferedMs() >= wallToMediaMs(fade, speed)
-        ) {
-            val fadeMs = minOf(fade, remaining - HANDOFF_MARGIN_MS)
-            if (fadeMs >= MIN_FADE_MS) {
-                crossfadePollJob?.cancel() // swap restarts the poll on the new master
-                engine.performTransition(fadeMs) { newMaster -> onCrossfadeSwap(newMaster) }
-            }
+        val fadeMs = crossfadeLengthNow(remaining, fade) ?: return
+        if (engine.isPreparedFor(nextItem) && engine.spareBufferedMs() >= wallToMediaMs(fade, speed)) {
+            crossfadePollJob?.cancel() // swap restarts the poll on the new master
+            engine.performTransition(fadeMs) { newMaster -> onCrossfadeSwap(newMaster) }
         }
     }
 
@@ -2235,6 +2333,7 @@ class StashPlaybackService : MediaLibraryService() {
             speed = player.playbackParameters.speed,
             joinLeadMs = if (crossfadeEnabled) crossfadeDurationMs else 0L,
         )
+        songVolumes.nowPlays(trackId)
     }
 
     /**
@@ -2349,9 +2448,14 @@ class StashPlaybackService : MediaLibraryService() {
      * Test-visible per-transition hook for loudness gain. Resolves the
      * media item to a track row (matching the heart-button's
      * `mediaId.toLongOrNull()` convention) and pushes the computed gain
-     * to [LoudnessController]. No-ops when the id can't be parsed, the
-     * row is missing, or the track has no measured loudness yet — in
-     * those cases [computeGain] returns 0 dB which is the safe bypass.
+     * to [LoudnessController]: from its own measurement, else from what the
+     * service of its stream says ([songLevels]) while the listener has streamed
+     * songs evened out, else 0 dB, the safe bypass.
+     * No-ops when the id can't be parsed, or when there is neither a row nor
+     * a stream that says how loud it is.
+     *
+     * This is what the app knows of the song's gain (the sound's path as shown);
+     * what a player plays by is its own [com.stash.core.media.equalizer.SongLevelHold].
      *
      * Visibility is `internal` so unit tests can invoke the hook directly
      * without booting a full [MediaLibraryService] / [ExoPlayer].
@@ -2359,13 +2463,56 @@ class StashPlaybackService : MediaLibraryService() {
     internal fun onTrackTransitionForLoudness(mediaItem: MediaItem?) {
         val trackId = mediaItem?.mediaId?.toLongOrNull() ?: return
         serviceScope.launch {
-            val track = trackDao.getById(trackId) ?: return@launch
-            val gainDb = computeGain(track.loudnessLufs, track.truePeakDbfs)
-            loudnessController.setCurrentTrackGain(gainDb)
+            if (!songLevels.read(trackId) && !songLevels.isStated(trackId)) return@launch
+            val gain = songLevels.gain(mediaItem.mediaId) ?: return@launch
+            loudnessController.setCurrentTrackGain(gain.heardDb(loudnessController.state.value.streams))
         }
     }
 
-    /** Looks up [mediaItem]'s loudness and sets it as [session]'s own gain (0 dB when unmeasured or unknown). */
+    /**
+     * How loud the songs about to play are, known before their first frames
+     * ([com.stash.core.media.equalizer.SongLevelHold] takes it there, once per play).
+     */
+    internal val songLevels: com.stash.core.media.equalizer.SongLevelBook by lazy {
+        com.stash.core.media.equalizer.SongLevelBook(
+            log = { android.util.Log.i("SongLevel", it) },
+            row = { trackId ->
+                trackDao.getById(trackId)?.let { com.stash.core.media.equalizer.MeasuredLevel(it.loudnessLufs, it.truePeakDbfs) }
+            },
+        )
+    }
+
+    /** Reads how loud [player]'s current song and the one after it are, so their first frames find the answer waiting. */
+    private fun prepareSongLevels(player: Player) {
+        val next = player.nextMediaItemIndex.takeIf { it != C.INDEX_UNSET }?.let(player::getMediaItemAt)
+        for (item in listOfNotNull(player.currentMediaItem, next)) {
+            val trackId = item.mediaId.toLongOrNull() ?: continue
+            // A Listen Together item plays the host's recording: nothing said of the row is about it.
+            if (com.stash.core.media.output.songKeyOf(item) != item.mediaId) continue
+            when (item.localConfiguration?.uri?.scheme?.lowercase()) {
+                // A placeholder: said when its stream is picked ([onStreamLevel]).
+                com.stash.core.media.streaming.STASH_RESOLVE_SCHEME, null -> Unit
+                // A stream's own address carries what its service said.
+                "http", "https" -> songLevels.heard(trackId, com.stash.core.media.streaming.StreamStamp.levelOn(item.mediaMetadata.extras))
+                // A file: only its own measurement says.
+                else -> songLevels.heard(trackId, null)
+            }
+            serviceScope.launch { songLevels.read(trackId) }
+        }
+    }
+
+    /** The stream picked for [trackId] is [level] loud by its service's word (null: it doesn't say, or it is a file). Any thread. */
+    private fun onStreamLevel(trackId: Long, level: com.stash.core.model.StatedLevel?) {
+        songLevels.heard(trackId, level)
+        if (level == null) return
+        // The song that is up now was looked up before its stream was found: what shows the sound's path hears of it too.
+        serviceScope.launch {
+            val playing = crossfadeEngine?.masterPlayer?.currentMediaItem ?: return@launch
+            if (playing.mediaId == trackId.toString()) onTrackTransitionForLoudness(playing)
+        }
+    }
+
+    /** Looks up [mediaItem]'s measured loudness and sets it as [session]'s own gain (0 dB when unmeasured or unknown). */
     private fun updateSessionLoudness(
         session: com.stash.core.media.output.OutputSession,
         mediaItem: MediaItem?,
@@ -2781,7 +2928,8 @@ class StashPlaybackService : MediaLibraryService() {
                 m.setPlaybackSpeed(1f)
                 // A listener waits for the room's first load: never show the user's own song meanwhile.
                 // The session has already saved its position, and saves are gated while active.
-                if (!isHost) { m.stop(); m.clearMediaItems() }
+                // A live station isn't a song a host can bring along either: it ends here.
+                if (!isHost || m.currentMediaItem?.isBroadcast == true) { m.stop(); m.clearMediaItems() }
                 togetherListener = object : Player.Listener {
                     override fun onPlaybackStateChanged(playbackState: Int) {
                         when (playbackState) {
@@ -3329,11 +3477,13 @@ class StashPlaybackService : MediaLibraryService() {
                         // when streaming-aware Auto support lands.
                         val all = playlistDao.getAllVisible(includeStreamable = false).first()
                         val visible = playlistsForAuto(all)
-                            // getAllVisible always shows the user's own playlists (Library); here one
+                            // getAllVisible always shows the lists made in Stash (Library); here one
                             // with downloads off still needs a downloaded track, as before. An
                             // EXISTS per playlist, not its whole track list (N+1 on every open).
                             .filter { p ->
-                                !p.sourceId.startsWith("custom_") || p.syncEnabled ||
+                                p.source != com.stash.core.model.MusicSource.BOTH ||
+                                    p.type != com.stash.core.model.PlaylistType.CUSTOM ||
+                                    p.sourceId.startsWith("share:") || p.syncEnabled ||
                                     playlistDao.hasDownloadedTrack(p.id)
                             }
                         // ONE "Liked Songs" row for every like source (likedTracksForAuto), counted
@@ -3534,7 +3684,8 @@ class StashPlaybackService : MediaLibraryService() {
             val master = crossfadeEngine?.masterPlayer ?: return null
             val player = session.player
             val casting = castPlayer?.takeIf { it.isAttached }
-            return master.takeIf { player === master || (casting != null && player === casting) }
+            // Music put back after a live station is set just before the session is pointed at the master again.
+            return master.takeIf { showsMaster(session, master) || (casting != null && player === casting) }
         }
 
         /** [COMMAND_PLAY_NEXT_SHUFFLED]: an error result whenever nothing was inserted. */
@@ -3579,14 +3730,13 @@ class StashPlaybackService : MediaLibraryService() {
                     com.stash.core.media.listen.ListenTogetherController.Command.Leave,
                 )
                 COMMAND_SET_SHUFFLE_ORDER -> {
-                    // Only on the master ExoPlayer holding the queue (not Listen Together's), and only a permutation of its timeline.
-                    val order = args.getIntArray(EXTRA_SHUFFLE_ORDER)
+                    // Only on the master ExoPlayer holding the queue (not Listen Together's), and only a permutation of its
+                    // timeline, now or once the edit it was sent with has landed (ShuffleFromPlayingSong.order).
+                    val order = args.getIntArray(EXTRA_SHUFFLE_ORDER)?.takeIf { it.sorted() == it.indices.toList() }
                     val master = queuePlayer(session)
-                    if (order != null && master != null &&
-                        order.size == master.mediaItemCount && order.sorted() == order.indices.toList()
-                    ) {
-                        master.setShuffleOrder(androidx.media3.exoplayer.source.ShuffleOrder.DefaultShuffleOrder(order, android.os.SystemClock.elapsedRealtime()))
-                    } else {
+                    if (order != null && args.getBoolean(EXTRA_ORDERS_NEXT_QUEUE)) {
+                        shuffleFromPlayingSong.orderNextQueue(order)
+                    } else if (order == null || master == null || !shuffleFromPlayingSong.order(master, order)) {
                         android.util.Log.w("StashPlayback", "shuffle order refused (${order?.size} for ${master?.mediaItemCount})")
                     }
                 }

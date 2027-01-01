@@ -17,17 +17,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import com.stash.core.ui.components.StashModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,13 +35,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.stash.core.common.extensions.pluralize
 import com.stash.core.data.playlistfile.PlaylistTextExport
 import com.stash.core.model.community.PostTarget
 import com.stash.core.ui.components.LocalPostToCommunity
+import com.stash.core.ui.components.buttons.Button
+import com.stash.core.ui.components.buttons.OutlinedButton
+import com.stash.core.ui.components.buttons.TextButton
+import com.stash.feature.library.R
 
 /** Spec §5 share sheet. Keyed per playlist so each playlist gets its own ViewModel. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -70,7 +72,7 @@ fun ShareMixSheet(
     }
     StashModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Text(stringResource(R.string.hc_share_mix_925b8a), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.share_mix_title), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
             when (val s = state) {
                 ShareMixUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
@@ -78,38 +80,38 @@ fun ShareMixSheet(
                     var name by rememberSaveable { mutableStateOf(s.defaultName) }
                     var display by rememberSaveable { mutableStateOf(s.displayName.orEmpty()) }
                     var auto by rememberSaveable { mutableStateOf(true) }
-                    OutlinedTextField(name, { name = it.take(100) }, label = { Text(stringResource(R.string.hc_name_49ee30)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(display, { display = it.take(40) }, label = { Text(stringResource(R.string.hc_show_my_name_as_optional_f7f860)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(name, { name = it.take(100) }, label = { Text(stringResource(R.string.share_mix_name_label)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(display, { display = it.take(40) }, label = { Text(stringResource(R.string.share_mix_display_name_label)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(stringResource(R.string.hc_keep_it_updated_for_followers_6a1d2f), Modifier.weight(1f))
+                        Text(stringResource(R.string.share_mix_keep_updated), Modifier.weight(1f))
                         Switch(checked = auto, onCheckedChange = { auto = it })
                     }
                     s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     Button(onClick = { justCreated = true; viewModel.create(name, display.ifBlank { null }, auto) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) {
-                        Text(if (s.working) "Creating link…" else "Create link")
+                        Text(stringResource(if (s.working) R.string.share_mix_creating_link else R.string.share_mix_create_link))
                     }
                     postToCommunity?.let { post ->
-                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.hc_post_to_community_35b21e)) }
+                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.share_mix_post_community)) }
                     }
                 }
                 is ShareMixUiState.Shared -> {
                     Text(s.url, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { sendLink(context, s.name, trackCount, s.url) }) { Text(stringResource(R.string.hc_share_again_0bc896)) }
-                        OutlinedButton(onClick = { copy(context, s.url) }) { Text(stringResource(R.string.hc_copy_link_b75833)) }
+                        Button(onClick = { sendLink(context, s.name, trackCount, s.url) }) { Text(stringResource(R.string.share_mix_share_again)) }
+                        OutlinedButton(onClick = { copy(context, s.url) }) { Text(stringResource(R.string.share_mix_copy_link)) }
                     }
                     postToCommunity?.let { post ->
-                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }) { Text(stringResource(R.string.hc_post_to_community_35b21e)) }
+                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }) { Text(stringResource(R.string.share_mix_post_community)) }
                     }
                     if (s.canManage) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(stringResource(R.string.hc_keep_it_updated_for_followers_6a1d2f), Modifier.weight(1f))
+                            Text(stringResource(R.string.share_mix_keep_updated), Modifier.weight(1f))
                             Switch(checked = s.autoUpdate, onCheckedChange = viewModel::setAutoUpdate)
                         }
                         var confirm by remember { mutableStateOf(false) }
                         TextButton(onClick = { if (confirm) viewModel.stopSharing(onDismiss) else confirm = true }) {
-                            Text(if (confirm) "Tap again to stop sharing" else "Stop sharing", color = MaterialTheme.colorScheme.error)
+                            Text(stringResource(if (confirm) R.string.share_mix_stop_sharing_confirm else R.string.share_mix_stop_sharing), color = MaterialTheme.colorScheme.error)
                         }
                     }
                     s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -138,9 +140,9 @@ private fun ExportSection(
     Spacer(Modifier.height(16.dp))
     HorizontalDivider()
     Spacer(Modifier.height(12.dp))
-    Text(stringResource(R.string.hc_export_0095a9), style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.share_mix_export_title), style = MaterialTheme.typography.titleMedium)
     Text(
-        "A text file with a song a line, \"Artist - Title\". Other apps and playlist converters can read it.",
+        stringResource(R.string.share_mix_export_desc),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -149,7 +151,7 @@ private fun ExportSection(
         onClick = { picker.launch(viewModel.fileName(playlistName)) },
         enabled = !state.working && trackCount > 0,
         modifier = Modifier.fillMaxWidth(),
-    ) { Text(if (state.working) "Saving…" else "Save as text file") }
+    ) { Text(stringResource(if (state.working) R.string.share_mix_saving else R.string.share_mix_save_text_file)) }
     state.message?.let {
         Text(it, color = if (state.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -175,9 +177,9 @@ private fun YouTubeMusicExport(playlistId: Long, playlistName: String, trackCoun
         ) {
             Text(
                 when {
-                    !yt.working -> if (yt.playlistUrl != null) "Add another copy to YouTube Music" else "Add to YouTube Music"
-                    yt.total > 0 -> "Finding songs ${yt.done} of ${yt.total}…"
-                    else -> "Adding…"
+                    !yt.working -> stringResource(if (yt.playlistUrl != null) R.string.youtube_export_add_another else R.string.youtube_export_add)
+                    yt.total > 0 -> stringResource(R.string.youtube_export_finding_progress, yt.done, yt.total)
+                    else -> stringResource(R.string.youtube_export_adding)
                 },
             )
         }
@@ -186,16 +188,17 @@ private fun YouTubeMusicExport(playlistId: Long, playlistName: String, trackCoun
         Text(it, color = if (yt.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
     }
     yt.playlistUrl?.let { url ->
-        TextButton(onClick = { openUrl(context, url) }) { Text(stringResource(R.string.hc_open_in_youtube_music_3a4a8a)) }
+        TextButton(onClick = { openUrl(context, url) }) { Text(stringResource(R.string.youtube_export_open)) }
     }
     if (yt.missing.isNotEmpty()) {
         Spacer(Modifier.height(4.dp))
-        Text("${yt.missingTitle} (${yt.missing.size}):", style = MaterialTheme.typography.labelLarge)
+        Text(stringResource(R.string.youtube_export_missing_header, yt.missingTitle.orEmpty(), yt.missing.size), style = MaterialTheme.typography.labelLarge)
         yt.missing.take(MAX_MISSING_SHOWN).forEach { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (yt.missing.size > MAX_MISSING_SHOWN) {
-            Text("and ${yt.missing.size - MAX_MISSING_SHOWN} more", style = MaterialTheme.typography.bodySmall)
+            val extra = yt.missing.size - MAX_MISSING_SHOWN
+            Text(pluralStringResource(R.plurals.youtube_export_and_more, extra, extra), style = MaterialTheme.typography.bodySmall)
         }
-        TextButton(onClick = { copyList(context, yt.missing) }) { Text(stringResource(R.string.hc_copy_the_list_06003a)) }
+        TextButton(onClick = { copyList(context, yt.missing) }) { Text(stringResource(R.string.youtube_export_copy_list)) }
     }
 }
 
@@ -207,14 +210,16 @@ private fun openUrl(context: Context, url: String) {
 
 private fun copyList(context: Context, lines: List<String>) {
     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-        .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.hc_songs_not_added_7f0070), lines.joinToString("\n")))
+        .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.youtube_export_clipboard_label), lines.joinToString("\n")))
 }
 
 private fun sendLink(context: Context, name: String, count: Int, url: String) {
-    val intent = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "$name: ${pluralize(count, "track")} on Stash · $url") }
-    context.startActivity(Intent.createChooser(intent, "Share \"$name\""))
+    val text = context.resources.getQuantityString(R.plurals.share_mix_send_text, count, name, count, url)
+    val intent = Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text) }
+    context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_mix_chooser_title, name)))
 }
 
 private fun copy(context: Context, url: String) {
-    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(context.getString(R.string.hc_stash_mix_53f875), url))
+    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+        .setPrimaryClip(ClipData.newPlainText(context.getString(R.string.share_mix_clipboard_label), url))
 }

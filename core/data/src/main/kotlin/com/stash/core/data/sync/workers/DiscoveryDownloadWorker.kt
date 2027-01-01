@@ -20,6 +20,7 @@ import com.stash.core.data.db.dao.TrackDao
 import com.stash.core.data.db.entity.DownloadQueueEntity
 import com.stash.core.data.db.entity.TrackEntity
 import com.stash.core.data.files.TrackFileReplacement
+import com.stash.core.data.library.FirstNames
 import com.stash.core.data.mapper.toDomain
 import com.stash.core.data.R
 import com.stash.core.data.sync.DownloadQueueResumer
@@ -38,7 +39,6 @@ import com.stash.core.model.DownloadStatus
 import com.stash.core.model.Track
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
-import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
@@ -313,8 +313,8 @@ class DiscoveryDownloadWorker @AssistedInject constructor(
 
                 val trackEntity = trackDao.getById(queueItem.trackId) ?: return@async ItemResult.NOTHING
                 if (blocklistGuard.isBlocked(
-                        artist = trackEntity.artist,
-                        title = trackEntity.title,
+                        artist = FirstNames.artistOf(trackEntity),
+                        title = FirstNames.titleOf(trackEntity),
                         spotifyUri = null,
                         youtubeId = null,
                     )) {
@@ -402,7 +402,7 @@ class DiscoveryDownloadWorker @AssistedInject constructor(
         trackEntity: TrackEntity,
         outcome: TrackDownloadOutcome.Success,
     ) {
-        val fileSize = try { File(outcome.filePath).length() } catch (_: Exception) { 0L }
+        val fileSize = fileReplacement.sizeOf(outcome.filePath)
         val meta = audioDurationExtractor.extract(outcome.filePath)
 
         val recorded = trackDao.markAsDownloaded(

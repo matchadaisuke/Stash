@@ -3,6 +3,8 @@ package com.stash.feature.nowplaying.ui
 import com.stash.feature.nowplaying.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.res.stringResource
+import com.stash.feature.nowplaying.R
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -55,6 +57,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 import kotlin.math.roundToInt
+import com.stash.core.ui.components.tvStepKeys
 
 /** Height of the track bar in dp. */
 private val TrackHeight = 4.dp
@@ -165,7 +168,10 @@ fun GlowingProgressBar(
     // to TalkBack, and one a frame buried it: while a song played, a finger on the player's buttons went unheard.
     val saidProgress = progressFraction(displayMs / 1_000L * 1_000L, totalMs)
 
-    val playbackPositionDesc = stringResource(R.string.hc_playback_position_2412c0)
+    val posDesc = stringResource(R.string.np_cd_playback_position)
+    val posState = stringResource(R.string.np_a11y_playback_position_state, formatTime(displayMs), formatTime(totalMs))
+    val back10Label = stringResource(R.string.np_a11y_back_10s)
+    val forward10Label = stringResource(R.string.np_a11y_forward_10s)
     Column(modifier = modifier.fillMaxWidth()) {
         Canvas(
             modifier = Modifier
@@ -174,21 +180,33 @@ fun GlowingProgressBar(
                 // A bare Canvas was invisible to TalkBack: name it, read the position, and let
                 // accessibility services seek (setProgress, plus ±10 s actions) when seekable.
                 .semantics {
-                    contentDescription = playbackPositionDesc
-                    stateDescription = "${formatTime(displayMs)} of ${formatTime(totalMs)}"
+                    contentDescription = posDesc
+                    stateDescription = posState
                     progressBarRangeInfo = ProgressBarRangeInfo(saidProgress, 0f..1f)
                     if (seekable && totalMs > 0L) {
                         setProgress { target -> seekTo(target); true }
                         customActions = listOf(
-                            CustomAccessibilityAction("Back 10 seconds") {
+                            CustomAccessibilityAction(back10Label) {
                                 seekTo(seekStepMs(displayMs, totalMs, -SEEK_STEP_MS).toFloat() / totalMs); true
                             },
-                            CustomAccessibilityAction("Forward 10 seconds") {
+                            CustomAccessibilityAction(forward10Label) {
                                 seekTo(seekStepMs(displayMs, totalMs, SEEK_STEP_MS).toFloat() / totalMs); true
                             },
                         )
                     }
                 }
+                // A TV's remote: left and right scrub 10 s a press, and it seeks as the key is let go.
+                .then(if (!seekable || totalMs <= 0L) Modifier else Modifier.tvStepKeys(
+                    onStep = { steps ->
+                        if (!isDragging) dragProgress = pendingSeek ?: currentProgress
+                        isDragging = true
+                        dragProgress = (dragProgress + steps * SEEK_STEP_MS.toFloat() / currentTotalMs).coerceIn(0f, 1f)
+                    },
+                    onDone = {
+                        seekTo(dragProgress)
+                        isDragging = false
+                    },
+                ))
                 .then(if (!seekable) Modifier else Modifier.pointerInput(Unit) {
                     detectTapGestures { offset ->
                         seekTo(offset.x / size.width)

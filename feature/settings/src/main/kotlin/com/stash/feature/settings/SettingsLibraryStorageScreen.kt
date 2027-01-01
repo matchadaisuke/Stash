@@ -1,5 +1,9 @@
 package com.stash.feature.settings
 
+import com.stash.core.ui.components.StashAlertDialog
+import com.stash.core.ui.components.buttons.OutlinedButton
+import com.stash.core.ui.components.buttons.TextButton
+import com.stash.core.ui.components.tvFocusRingAround
 import com.stash.feature.settings.components.settingsTarget
 import com.stash.feature.settings.components.SettingsKey
 import android.app.Activity
@@ -22,11 +26,9 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -228,6 +230,7 @@ fun SettingsLibraryStorageScreen(
     listeningHistory: ListeningHistorySettingsViewModel = hiltViewModel(),
     stashBot: StashBotSettingsViewModel = hiltViewModel(),
     yourRecord: YourRecordSettingsViewModel = hiltViewModel(),
+    autoBackup: AutoBackupViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val webExportState by webExport.state.collectAsStateWithLifecycle()
@@ -518,6 +521,7 @@ fun SettingsLibraryStorageScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .tvFocusRingAround(above = 0.dp)
                                         .selectable(
                                             selected = selected == option.scope,
                                             role = Role.RadioButton,
@@ -567,7 +571,7 @@ fun SettingsLibraryStorageScreen(
             var selectedScope by remember { mutableStateOf(BackupImportScope.LIBRARY_MERGE) }
             val option = importScopeOptions.first { it.scope == selectedScope }
 
-            AlertDialog(
+            StashAlertDialog(
                 onDismissRequest = viewModel::onCancelImportDatabase,
                 containerColor = MaterialTheme.colorScheme.surface,
                 shape = MaterialTheme.shapes.large,
@@ -590,6 +594,7 @@ fun SettingsLibraryStorageScreen(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .tvFocusRingAround(above = 0.dp)
                                         .selectable(
                                             selected = selectedScope == option.scope,
                                             role = Role.RadioButton,
@@ -770,8 +775,8 @@ fun SettingsLibraryStorageScreen(
 
         // Send to computer: the downloads copied where a computer finds them over USB, for Stash for desktop.
         storageRows += {
-            Column(modifier = Modifier.settingsTarget(SettingsKey.SEND_TO_COMPUTER).padding(horizontal = SettingsRowPadH, vertical = SettingsRowPadV)) {
-                SendToComputerSection()
+            Column(modifier = Modifier.settingsTarget(SettingsKey.SEND_TO_COMPUTER)) {
+                SendToComputerSection(modifier = Modifier.padding(horizontal = SettingsRowPadH, vertical = SettingsRowPadV))
             }
         }
 
@@ -780,7 +785,7 @@ fun SettingsLibraryStorageScreen(
         Spacer(Modifier.height(12.dp))
         StreamCacheCard(
             downloadsBytes = uiState.totalStorageBytes,
-            downloadsOnPhone = externalTree == null,
+            downloadsInStashBytes = uiState.storageInStashBytes,
             modifier = Modifier.settingsTarget(SettingsKey.CACHE_LIMIT),
         )
         if (showLayoutSheet) {
@@ -796,9 +801,10 @@ fun SettingsLibraryStorageScreen(
         }
 
         // -- Backup & transfer ---------------------------------------------------------
+        val autoBackupRows = autoBackupRows(autoBackup)
         SettingsSectionLabel(stringResource(R.string.settings_backup_section))
         SettingsGroupCard(
-            rows = listOf(
+            rows = listOf<@Composable () -> Unit>(
                 {
                     SettingsNavRow(
                         title = stringResource(R.string.settings_storage_export_backup_button),
@@ -813,6 +819,7 @@ fun SettingsLibraryStorageScreen(
                         onClick = { importLauncher.launch(BACKUP_FILE_TYPES) },
                     )
                 },
+            ) + autoBackupRows + listOf<@Composable () -> Unit>(
                 {
                     SettingsNavRow(
                         title = stringResource(R.string.web_library_export_button),
@@ -964,7 +971,7 @@ private fun LibStorageMoveLibrarySection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.OutlinedButton(
+            OutlinedButton(
                 onClick = onStart,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.outlinedButtonColors(
@@ -1000,7 +1007,7 @@ private fun LibStorageMoveLibrarySection(
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.TextButton(
+            TextButton(
                 onClick = onCancel,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1030,7 +1037,7 @@ private fun LibStorageMoveLibrarySection(
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.TextButton(
+            TextButton(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1050,7 +1057,7 @@ private fun LibStorageMoveLibrarySection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.TextButton(
+            TextButton(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1099,7 +1106,7 @@ private fun LibStorageReorganizeSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.OutlinedButton(
+            OutlinedButton(
                 onClick = onStart,
                 modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.outlinedButtonColors(
@@ -1132,7 +1139,7 @@ private fun LibStorageReorganizeSection(
                 color = MaterialTheme.colorScheme.primary,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.TextButton(
+            TextButton(
                 onClick = onCancel,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1165,7 +1172,7 @@ private fun LibStorageReorganizeSection(
                 )
             }
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.TextButton(
+            TextButton(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -1185,7 +1192,7 @@ private fun LibStorageReorganizeSection(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(modifier = Modifier.height(8.dp))
-            androidx.compose.material3.TextButton(
+            TextButton(
                 onClick = onDismiss,
                 modifier = Modifier.fillMaxWidth(),
             ) {

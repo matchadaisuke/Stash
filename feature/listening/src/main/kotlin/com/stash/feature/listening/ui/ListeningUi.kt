@@ -23,7 +23,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -48,6 +47,9 @@ import coil3.compose.AsyncImage
 import com.stash.core.common.ArtUrlUpgrader
 import com.stash.core.data.listening.ListeningRange
 import com.stash.core.ui.components.CrispChipRow
+import com.stash.core.ui.components.buttons.IconButton
+import com.stash.core.ui.components.tvFocusRing
+import com.stash.core.ui.components.tvFocusRingAround
 import com.stash.core.ui.theme.StashTheme
 import com.stash.feature.listening.stats.ListeningInsights
 
@@ -107,7 +109,7 @@ internal fun StatsCard(
     if (onClick != null) {
         Surface(
             onClick = onClick,
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifier.fillMaxWidth().tvFocusRing(shape),
             shape = shape,
             color = colors.glassBackground,
             border = BorderStroke(1.dp, colors.glassBorder),
@@ -147,7 +149,7 @@ internal fun StatsSectionTitle(
                 text = action,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onAction).padding(4.dp),
+                modifier = Modifier.tvFocusRingAround(corner = 8.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onAction).padding(4.dp),
             )
         }
     }

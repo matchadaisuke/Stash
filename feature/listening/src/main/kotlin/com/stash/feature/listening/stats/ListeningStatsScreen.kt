@@ -32,7 +32,6 @@ import androidx.compose.material.icons.automirrored.rounded.TrendingDown
 import androidx.compose.material.icons.automirrored.rounded.TrendingFlat
 import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -70,6 +69,10 @@ import com.stash.core.data.genre.GenreShare
 import com.stash.core.data.listening.ListeningStatsCalculator.Bucket
 import com.stash.core.data.listening.ListeningStatsCalculator.Granularity
 import com.stash.core.ui.components.bottomChromePadding
+import com.stash.core.ui.components.buttons.IconButton
+import com.stash.core.ui.components.tvFocusRing
+import com.stash.core.ui.components.tvFocusRingAround
+import com.stash.core.ui.components.tvSeenRing
 import com.stash.core.ui.theme.StashTheme
 import com.stash.feature.listening.ListeningLabels
 import com.stash.feature.listening.R
@@ -480,6 +483,7 @@ private fun TopArtistsRow(artists: List<TopArtistUi>, onOpenArtist: (String) -> 
             Column(
                 modifier = Modifier
                     .width(size)
+                    .tvFocusRingAround()
                     .clip(RoundedCornerShape(12.dp))
                     .clickable { onOpenArtist(artist.name) }
                     .semantics(mergeDescendants = true) {
@@ -530,7 +534,7 @@ private fun TopSongsTitle(onPlay: () -> Unit, onSeeAll: () -> Unit) {
             text = "See all",
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).padding(4.dp),
+            modifier = Modifier.tvFocusRingAround(corner = 8.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).padding(4.dp),
         )
     }
 }
@@ -543,7 +547,8 @@ private fun StatsTitleText(text: String, modifier: Modifier = Modifier) {
 /** A small filled "Play" pill. */
 @Composable
 internal fun PlayPill(onClick: () -> Unit, label: String = "Play") {
-    Surface(onClick = onClick, shape = RoundedCornerShape(16.dp), color = MaterialTheme.colorScheme.primary) {
+    val shape = RoundedCornerShape(16.dp)
+    Surface(onClick = onClick, modifier = Modifier.tvSeenRing(shape), shape = shape, color = MaterialTheme.colorScheme.primary) {
         Row(
             modifier = Modifier.padding(start = 8.dp, end = 12.dp, top = 5.dp, bottom = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -578,6 +583,7 @@ private fun TopAlbumsRow(albums: List<TopAlbumRow>, onOpenAlbum: (String, String
             Column(
                 modifier = Modifier
                     .width(AlbumSize)
+                    .tvFocusRingAround(corner = 10.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .clickable { onOpenAlbum(album.album, album.artist) }
                     .semantics(mergeDescendants = true) {
@@ -668,7 +674,7 @@ private fun PastRecapsRow(
                 shape = MaterialTheme.shapes.medium,
                 color = colors.glassBackground,
                 border = androidx.compose.foundation.BorderStroke(1.dp, colors.glassBorder),
-                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = describe(name, line) },
+                modifier = Modifier.tvFocusRing(MaterialTheme.shapes.medium).semantics(mergeDescendants = true) { contentDescription = describe(name, line) },
             ) {
                 Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
                     Text(name, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
@@ -767,6 +773,7 @@ private fun DaysCard(s: ListeningStatsState, onOpenDay: (Long) -> Unit) {
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp))
                     .background(StashTheme.extendedColors.glassBackground)
+                    .tvFocusRing(RoundedCornerShape(10.dp))
                     .clickable { onOpenDay(busiest.day) }
                     .padding(horizontal = 12.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -845,7 +852,7 @@ private fun Highlight(
         modifier = Modifier
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .then(if (onClick != null) Modifier.tvFocusRing(MaterialTheme.shapes.medium).clickable(onClick = onClick) else Modifier)
             .semantics(mergeDescendants = true) {}
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,

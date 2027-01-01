@@ -10,6 +10,7 @@ import androidx.work.Constraints
 import androidx.work.WorkManager
 import coil3.SingletonImageLoader
 import android.util.Log
+import com.stash.core.common.DeviceWords
 import com.stash.core.common.startup.StartupSettled
 import com.stash.core.data.db.MixPinCleanup
 import com.stash.core.data.db.dao.ArtistProfileCacheDao
@@ -41,6 +42,7 @@ import com.stash.core.data.sync.workers.TagEnrichmentWorker
 import com.stash.core.data.sync.workers.ArtistGenreWorker
 import com.stash.core.data.sync.workers.TrackInfoEnrichmentWorker
 import com.stash.core.data.sync.workers.UpdateCheckWorker
+import com.stash.core.ui.components.isTv
 import com.stash.data.download.lossless.LosslessRetryScheduler
 import com.stash.data.download.lossless.relay.LosslessConfigFetcher
 import com.stash.data.download.ytdlp.YtDlpUpdateWorker
@@ -166,6 +168,10 @@ class StashApplication : Application(), Configuration.Provider {
     /** Save to Google Drive: resumes a waiting upload queue and, while backup is on, queues new downloads. */
     @Inject
     lateinit var cloudUploads: com.stash.data.cloud.upload.CloudUploads
+
+    /** Automatic backups to a folder the listener picked: off until they turn them on. */
+    @Inject
+    lateinit var autoBackups: com.stash.core.data.backup.AutoBackups
 
     @Inject
     lateinit var losslessSourcePreferences: com.stash.data.download.lossless.LosslessSourcePreferences
@@ -338,6 +344,9 @@ class StashApplication : Application(), Configuration.Provider {
     @Inject
     lateinit var owedTagLookups: com.stash.data.download.files.OwedTagLookups
 
+    @Inject
+    lateinit var songEdits: com.stash.core.data.library.SongEdits
+
     /** Gate for the one-time canonical re-key after schema 55, see [maybeEnqueueCanonicalRecompute]. */
     @Inject
     lateinit var canonicalRecomputeState: com.stash.core.data.library.CanonicalRecomputeState
@@ -372,6 +381,10 @@ class StashApplication : Application(), Configuration.Provider {
     /** The Mornye extensions that are ready, as sources for the play order; started only when this build has Mornye on. */
     @Inject
     lateinit var mornyeAddons: dagger.Lazy<com.stash.core.addons.MornyeAddons>
+
+    /** Which of them has to be verified again; started with them. */
+    @Inject
+    lateinit var mornyeRunOut: dagger.Lazy<com.stash.core.addons.MornyeRunOut>
 
     /** Forgets other Spotify accounts' sign-ins whose account is gone (a restore, a removal cut short). */
     @Inject
@@ -448,6 +461,7 @@ class StashApplication : Application(), Configuration.Provider {
         // Begin capturing the logcat tail as early as possible so the most
         // recent logs are available to attach when the user shares a report.
         logcatCapture.start()
+        DeviceWords.onTv = { this.isTv() }
         // When this start counts as settled (first screen drawn and its content in): the head-start work below waits for it.
         com.stash.app.startup.StartupWatcher.watch(this)
         // Mornye PR 1 spike: prove the Rust engine runs on this phone (debug builds only, logcat tag MornyeSelfTest).
@@ -526,7 +540,12 @@ class StashApplication : Application(), Configuration.Provider {
         addonRegistry.start(applicationScope, losslessConfigFetcher.refreshedAt)
         // Mornye extensions: sources only in a build that has them on (debug until the feature is released). Off the
         // main thread: the first look at the engine loads its native library (~5 ms on a Pixel 5, 2026-12-12).
-        if (BuildConfig.MORNYE_ENABLED) applicationScope.launch { mornyeAddons.get().start(applicationScope) }
+        if (BuildConfig.MORNYE_ENABLED) {
+            applicationScope.launch {
+                mornyeAddons.get().start(applicationScope)
+                mornyeRunOut.get().start(applicationScope)
+            }
+        }
         // This install's own pass for Stash's Tidal add-on, once the add-on offers its check (anti-leech step 3).
         tidalInstallPass.start(applicationScope, signedDefaultAddons.unpassed, losslessConfigFetcher.refreshedAt)
         losslessQuotaRefresher.start(applicationScope)
@@ -716,6 +735,7 @@ class StashApplication : Application(), Configuration.Provider {
             // Your record's taste once a day (nothing without an import): the mixes follow the newest plays
             com.stash.feature.record.taste.RecordTasteWorker.schedule(this@StashApplication)
             com.stash.data.lyrics.worker.SpicyLyricsExpiryWorker.schedulePeriodic(this@StashApplication)
+            autoBackups.ensureScheduled()
         }
         // Auto-sync used to be one delayed chain that nothing re-armed, so an
         // upgrading user with it on has no daily trigger yet. KEEP leaves an
@@ -817,6 +837,8 @@ class StashApplication : Application(), Configuration.Provider {
         if (!saverAtStart) ArtistImageBackfillWorker.enqueueOneTime(this)
         // Followed shared mixes: check on start, at most every 6 h (the worker gates per mix).
         if (!saverAtStart) com.stash.core.data.share.SharedMixFollowWorker.enqueue(this, force = false)
+        // What this phone shares goes out too if it changed without a sync (a new like, say). Unchanged, nothing is sent.
+        if (!saverAtStart) com.stash.core.data.share.SharedMixPublishWorker.enqueue(this)
         // v0.9.11: kick a background sweep that fills in bit-depth +
         // sample-rate for tracks downloaded before the columns existed.
         // The flag is set immediately on enqueue (not after success) so
@@ -885,6 +907,25 @@ class StashApplication : Application(), Configuration.Provider {
                 throw e
             } catch (e: Exception) {
                 Log.w("StashStartup", "tag lookup pass not queued", e)
+            }
+        }
+        // Before a sync can ask: an edited song is recognised by the names it came with.
+        applicationScope.launch {
+            try {
+                songEdits.keepFirstNames()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("StashStartup", "edited songs' first names not kept", e)
+            }
+        }
+        applicationScope.launch {
+            try {
+                com.stash.data.download.files.SongFileWork.scheduleIfOwed(applicationContext, songEdits)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("StashStartup", "edited songs' files not queued", e)
             }
         }
         // No automatic lyrics walk over the library (owner decision 2026-10-21): the word-synced

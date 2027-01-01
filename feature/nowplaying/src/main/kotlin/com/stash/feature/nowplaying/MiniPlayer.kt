@@ -3,6 +3,7 @@ package com.stash.feature.nowplaying
 import com.stash.feature.nowplaying.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -53,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
@@ -62,6 +64,8 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +83,9 @@ import com.stash.core.ui.ambient.LocalAlbumChrome
 import com.stash.core.ui.components.LocalListenTogetherRole
 import com.stash.core.ui.components.chromeGlass
 import com.stash.core.ui.components.motion.pressScale
+import com.stash.core.ui.components.tvFocusRing
+import com.stash.core.ui.components.tvFocusRingAround
+import com.stash.core.ui.components.tvInnerButtons
 import com.stash.feature.nowplaying.listen.ListenTogetherViewModel
 import com.stash.feature.nowplaying.listen.MiniSessionFaces
 import com.stash.feature.nowplaying.ui.hasNextInQueue
@@ -96,7 +103,7 @@ import androidx.compose.ui.unit.toSize
 
 /*
  * The glass mini player, a port of the web player's phone mini player (stash-web
- * player/src/lib/ui/MiniPlayer.svelte, shell.css `.mini*`): a 60dp frosted card floating 8dp above
+ * player/src/lib/ui/MiniPlayer.svelte, shell.css `.mini*`): a 60dp frosted card (taller with large text) floating 8dp above
  * the tab bar with 8dp side margins and a 12dp radius; cover 44 (r6) | title / artist | queue 36 |
  * play 40 (filled with the album's accent, its onAccent ink on top) | next 36, 10dp apart; a 2dp
  * progress line in the accent along the top edge. The colours come from the app-wide album colour
@@ -106,6 +113,22 @@ import androidx.compose.ui.unit.toSize
 
 /** shell.css `.mini`: height 60, radius 12, 8 px from the tab bar and the sides. */
 private val MiniHeight = 60.dp
+
+/** The title (600 14/18) and the line under it (400 12/16). */
+private val TitleSize = 14.sp
+private val TitleLine = 18.sp
+private val UnderSize = 12.sp
+private val UnderLine = 16.sp
+
+/**
+ * The card's height: 60dp, and with large text as much more as its two lines need between the 8dp above and below (at the
+ * largest size the artist's name was cut in half). A line grows with its letters, which a phone set to large text may
+ * make grow less than twice, so it is counted from their size.
+ */
+internal fun miniPlayerHeight(density: Density): Dp = with(density) {
+    val lines = TitleSize.toDp() * (TitleLine.value / TitleSize.value) + UnderSize.toDp() * (UnderLine.value / UnderSize.value)
+    maxOf(MiniHeight, lines + 16.dp)
+}
 private val MiniShape = RoundedCornerShape(12.dp)
 val MiniPlayerMargin = 8.dp
 
@@ -147,8 +170,41 @@ fun MiniPlayer(
     listen: ListenTogetherViewModel = hiltViewModel(),
     cast: com.stash.feature.nowplaying.cast.CastViewModel = hiltViewModel(),
     session: com.stash.feature.nowplaying.session.SessionRoomViewModel = hiltViewModel(),
+    onOpenRadio: () -> Unit = {},
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    uiState.broadcast?.let { live ->
+        Row(
+            modifier.fillMaxWidth().padding(start = MiniPlayerMargin, end = MiniPlayerMargin, bottom = MiniPlayerMargin)
+                .height(MiniHeight).clip(MiniShape).chromeGlass(MiniShape)
+                .clickable(role = Role.Button, onClick = onOpenRadio).padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(com.stash.core.ui.icons.RadioSignal.Icon, null, tint = LocalAlbumChrome.current.selectedTab)
+            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                Text(live.nowPlaying ?: live.station, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    when {
+                        live.failed -> stringResource(R.string.live_radio_failed_short)
+                        uiState.isBuffering -> stringResource(R.string.live_radio_connecting)
+                        live.nowPlaying != null -> live.station
+                        else -> stringResource(R.string.live_radio_title)
+                    },
+                    style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                )
+            }
+            if (!live.failed) MiniIconButton(onClick = viewModel::onPlayPauseClick) {
+                Icon(
+                    if (uiState.playWhenReady) Icons.Default.Pause else Icons.Default.PlayArrow,
+                    stringResource(if (uiState.playWhenReady) R.string.live_radio_pause else R.string.live_radio_resume),
+                )
+            }
+            MiniIconButton(onClick = viewModel::stopBroadcast) {
+                Icon(Icons.Default.Close, stringResource(R.string.live_radio_stop))
+            }
+        }
+        return
+    }
     // Where the music plays (Remote v2 §3): a speaker or a browser shows as a line under the title; a tap opens Play on.
     val playOn by cast.playOn.collectAsStateWithLifecycle()
     var showPlayOn by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
@@ -168,6 +224,7 @@ fun MiniPlayer(
         exit = slideOutVertically(targetOffsetY = { it }) + fadeOut(),
     ) {
         val press = remember { MutableInteractionSource() }
+        val prevSongLabel = stringResource(R.string.remote_cd_prev)
         val track = uiState.currentTrack
         // Swipe the song sideways to skip, with Now Playing's art threshold (rememberSwipeToSkip).
         // A listener can't skip the room's song; a host's skips go to the room, which decides.
@@ -206,19 +263,20 @@ fun MiniPlayer(
                             .playerSheetDrag(sheet)
                     },
                 )
-                .pressScale(press)
+                .pressScale(press, ringOnIt = MiniShape)
                 .dropShadow(MiniShape, MiniShadow)
                 .chromeGlass(MiniShape)
+                .tvInnerButtons()
                 .clickable(interactionSource = press, indication = ripple(), onClick = onExpand)
                 // The swipe's TalkBack equivalent. Next already has its button; Previous has none.
                 .semantics {
                     if (!isListener && canPrevious) {
                         customActions = listOf(
-                            CustomAccessibilityAction("Previous song") { viewModel.onSwipePrevious(); true },
+                            CustomAccessibilityAction(prevSongLabel) { viewModel.onSwipePrevious(); true },
                         )
                     }
                 }
-                .height(MiniHeight),
+                .height(miniPlayerHeight(LocalDensity.current)),
         ) {
             // The 2dp progress line along the top edge (clipped to the card's corners by the glass),
             // drawn in the draw phase so the album colour's crossfade only redraws it.
@@ -240,8 +298,10 @@ fun MiniPlayer(
                 modifier = Modifier
                     .fillMaxSize()
                     .then(contentLayer)
-                    // end 4 + the next slot's 6dp of spare width = the web's 10dp to the icon.
-                    .padding(start = 8.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+                    // end 4 + the next slot's 6dp of spare width = the web's 10dp to the icon. 6 over and under: the
+                    // controls' 48dp slots fit whole (they were squeezed to 44, and a TV's ring round them to an oval).
+                    // The 44dp cover stands in the middle of that, 8dp in, as before.
+                    .padding(start = 8.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
@@ -284,7 +344,7 @@ fun MiniPlayer(
                             }
                             AsyncImage(
                                 model = artRequest,
-                                contentDescription = stringResource(R.string.hc_album_art_1e9858),
+                                contentDescription = stringResource(R.string.np_cd_album_art),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .size(MiniArtSize)
@@ -338,7 +398,7 @@ fun MiniPlayer(
                                         ) { append(" · $artist") }
                                     }
                                 },
-                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = 14.sp, lineHeight = 18.sp),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontSize = TitleSize, lineHeight = TitleLine),
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
@@ -375,7 +435,7 @@ fun MiniPlayer(
                                         } else {
                                             androidx.compose.ui.res.stringResource(R.string.mini_session_live, name)
                                         },
-                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
+                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = UnderSize, lineHeight = UnderLine),
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -385,7 +445,7 @@ fun MiniPlayer(
                                 // "Chrome on Windows" in the accent, as Spotify's device line; a tap opens Play on.
                                 androidx.compose.foundation.layout.Row(
                                     verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.clickable(onClick = { showPlayOn = true }),
+                                    modifier = Modifier.tvFocusRingAround().clickable(onClick = { showPlayOn = true }),
                                 ) {
                                     Icon(
                                         Icons.Default.CastConnected,
@@ -396,7 +456,7 @@ fun MiniPlayer(
                                     Spacer(Modifier.size(4.dp))
                                     Text(
                                         text = playOn.playingOn?.takeIf { playOn.browser?.link == com.stash.core.media.cast.WebCastRemote.Link.READY || playOn.browser == null } ?: playOnLine,
-                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
+                                        style = MaterialTheme.typography.bodySmall.copy(fontSize = UnderSize, lineHeight = UnderLine),
                                         color = chrome.accent,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -405,7 +465,7 @@ fun MiniPlayer(
                             } else {
                                 Text(
                                     text = artist ?: "",
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 16.sp),
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = UnderSize, lineHeight = UnderLine),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
@@ -428,7 +488,7 @@ fun MiniPlayer(
                         MiniIconButton(onClick = onOpenQueue) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.QueueMusic,
-                                contentDescription = stringResource(R.string.hc_up_next_06ae79),
+                                contentDescription = stringResource(R.string.np_mini_up_next),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp),
                             )
@@ -444,15 +504,18 @@ fun MiniPlayer(
                     val playPress = remember { MutableInteractionSource() }
                     val wantsToPlay = uiState.playWhenReady || uiState.isPlaying
                     val loading = uiState.isBuffering && wantsToPlay
-                    val playAction = if (wantsToPlay) "Pause" else "Play"
-                    val playState = when {
-                        loading -> "Loading"
-                        uiState.isPlaying -> "Playing"
-                        else -> "Paused"
-                    }
+                    val playAction = stringResource(if (wantsToPlay) R.string.remote_cd_pause else R.string.remote_cd_play)
+                    val playState = stringResource(
+                        when {
+                            loading -> R.string.np_mini_loading
+                            uiState.isPlaying -> R.string.np_mini_playing
+                            else -> R.string.np_mini_paused
+                        },
+                    )
                     Box(
                         modifier = Modifier
                             .size(MiniTouchTarget)
+                            .tvFocusRing(CircleShape)
                             .clickable(
                                 interactionSource = playPress,
                                 indication = null,
@@ -468,7 +531,8 @@ fun MiniPlayer(
                         Box(
                             modifier = Modifier
                                 .size(40.dp)
-                                .pressScale(playPress)
+                                // The slot has the ring.
+                                .pressScale(playPress, ring = false)
                                 .clip(CircleShape)
                                 .drawBehind { drawRect(chrome.accent) }
                                 .indication(playPress, ripple(color = chrome.onAccent)),
@@ -509,7 +573,7 @@ fun MiniPlayer(
                         MiniIconButton(onClick = viewModel::onSkipNext) {
                             Icon(
                                 imageVector = Icons.Default.SkipNext,
-                                contentDescription = stringResource(R.string.hc_next_10ac3d),
+                                contentDescription = stringResource(R.string.np_cd_next),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp),
                             )
@@ -521,7 +585,7 @@ fun MiniPlayer(
     }
 }
 
-/** The cover, 8dp in from the card's top-left (PlayerSheetState.miniArtRect assumes both). */
+/** The cover, 8dp in from the card's left and centred in its height (PlayerSheetState.miniArtRect assumes both). */
 private val MiniArtSize = 44.dp
 
 /** The minimum touch target for every mini player control (Material's 48dp). */
@@ -536,6 +600,7 @@ private fun MiniIconButton(onClick: () -> Unit, content: @Composable () -> Unit)
     Box(
         modifier = Modifier
             .size(MiniTouchTarget)
+            .tvFocusRing(CircleShape)
             .clickable(
                 interactionSource = null,
                 indication = ripple(bounded = false, radius = 18.dp),

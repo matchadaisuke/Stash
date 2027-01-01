@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase
 import androidx.room.withTransaction
 import androidx.sqlite.db.SimpleSQLiteQuery
 import com.stash.core.common.TrackCanonical
+import com.stash.core.common.onThisDevice
 import com.stash.core.data.db.dao.CanonicalWordsRow
 import com.stash.core.data.db.entity.PlaylistTrackCrossRef
 import com.stash.core.data.db.entity.TrackEntity
@@ -72,11 +73,16 @@ private const val COMMUNITY_KEY_FILE = "community_preference.preferences_pb"
  * official list's cache (phase 4 §1). A new phone adds its add-ons again, as with any sign-in.
  *
  * And those that know songs and playlists by this library's row numbers, which are others in any other library:
- * `owed_tag_lookups`, the songs still owed a catalogue lookup; `like_mirror`, the likes on their way to Spotify, YouTube Music
- * and Last.fm; `playback_state`, the song and the queue that were playing last; and `art_backfill_schedule`, the newest song
- * whose cover was looked for. Put back, the likes would like and un-like other songs in the listener's own accounts, the paused
- * bar and Resume would show and play other songs, and new songs could wait hours for their covers. That the last three are bound
+ * `owed_tag_lookups`, the songs still owed a catalogue lookup; `song_edits`, what the songs the listener edited were called
+ * before; `like_mirror`, the likes on their way to Spotify, YouTube Music and Last.fm; `playback_state`, the song and the queue
+ * that were playing last; `art_backfill_schedule`, the newest song whose cover was looked for; and `song_volumes`, the volumes
+ * given to single songs. Put back, the likes would like and un-like other songs in the listener's own accounts, the paused bar
+ * and Resume would show and play other songs, "Put the original back" would rename other songs, new songs could wait hours for
+ * their covers, and other songs would play louder or quieter. That all but the first are bound
  * to their library ([LibraryBoundStore]) doesn't help here: a restore of the settings alone keeps the library, so none is counted.
+ *
+ * `auto_backup`, the automatic backups' folder and the files they saved: Android lets only the install that was given the
+ * folder write to it, so on another phone they would be on and save nothing.
  *
  * And every other file that holds a sign-in: `qbdlx_creds` (the Qobuz token, its app secret and
  * the account's email, which sat in a backup in plain text), `auth_tokens` (the Spotify,
@@ -99,9 +105,13 @@ private val NEVER_BACKED_UP = listOf(
     "listenbrainz.preferences_pb",
     "tidal_install_pass.preferences_pb",
     "owed_tag_lookups.preferences_pb",
+    "song_edits.preferences_pb",
     "like_mirror.preferences_pb",
     "playback_state.preferences_pb",
     "art_backfill_schedule.preferences_pb",
+    "song_volumes.preferences_pb",
+    "auto_backup.preferences_pb",
+    "bluetooth_codec_preferences.preferences_pb", // Headset addresses and names stay on this phone.
 )
 
 /** The same list, for the test that keeps `data_extraction_rules.xml` in step with it. */
@@ -1083,7 +1093,7 @@ class DatabaseBackupManager @Inject constructor(
         } catch (e: Exception) {
             LibrarySwaps.takeBack(context, before) // a count that isn't on the disk has moved on in memory all the same
             throw IllegalStateException(
-                "Stash couldn't get ready for the restore, so nothing was changed. Free up some space on your phone and try again.", e,
+                "Stash couldn't get ready for the restore, so nothing was changed. Free up some space on your phone and try again.".onThisDevice(), e,
             )
         }
     }

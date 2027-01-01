@@ -30,6 +30,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 /**
  * Locks the Refresh-confirm dialog state machine: tapping Refresh on a source
@@ -46,6 +50,8 @@ import org.junit.Test
  * seed the already-REFRESH case before constructing.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [33])
 class SyncViewModelTest {
 
     private val syncScheduler = mockk<com.stash.core.data.sync.SyncScheduler>(relaxed = true)
@@ -124,6 +130,7 @@ class SyncViewModelTest {
         downloadManager = downloadManager,
         spotifyAccountDao = spotifyAccountDao,
         downloadQueueResumer = downloadQueueResumer,
+        context = RuntimeEnvironment.getApplication(),
     )
 
     @Before fun setUp() {
@@ -572,11 +579,15 @@ class SyncViewModelTest {
             prefs.setArrivalChosen(pinNewPlaylists = true)
             syncScheduler.triggerManualSync(any())
         }
+        coVerify(exactly = 0) { playlistDao.leaveOwnPlaylistsUnpicked() }
         assertFalse(vm.uiState.value.showArrivalSheet)
         assertNull(vm.uiState.value.openManageFor)
     }
 
-    /** Save to this phone: Download mode, nothing pinned, and the playlists open to pick from. */
+    /**
+     * Save to this phone: Download mode, nothing pinned, and the playlists open to pick from. Those made in Stash are
+     * unpicked before the sync, which downloaded them otherwise.
+     */
     @Test
     fun `Save to this phone picks Download mode and opens the playlists`() = runTest {
         every { spotifyAccounts.spotifyAuthState } returns MutableStateFlow(mockk<AuthState.Connected>(relaxed = true))
@@ -588,6 +599,7 @@ class SyncViewModelTest {
         coVerifyOrder {
             streamingPreference.setEnabled(false)
             prefs.setArrivalChosen(pinNewPlaylists = false)
+            playlistDao.leaveOwnPlaylistsUnpicked()
             syncScheduler.triggerManualSync(any())
         }
         assertEquals(SyncSource.SPOTIFY, vm.uiState.value.openManageFor)

@@ -1,6 +1,7 @@
 package com.stash.feature.settings
 
 import android.content.Context
+import com.stash.core.ui.components.isTv
 import com.stash.feature.settings.components.SettingsKey
 
 /** Where a search result lives; the hub opens that page. */
@@ -49,10 +50,27 @@ fun searchSettings(
 
 /**
  * The index the hub searches: Your Stash's entries only when the app can open it ([yourStash]: the link is switched on in
- * this build), so a result never leads nowhere.
+ * this build), and none of the rows that aren't on their page now ([hidden]), so a result never leads nowhere.
  */
-internal fun searchableIndex(index: List<SettingsSearchEntry>, yourStash: Boolean): List<SettingsSearchEntry> =
-    if (yourStash) index else index.filter { it.page != SettingsPage.YOUR_STASH }
+internal fun searchableIndex(
+    index: List<SettingsSearchEntry>,
+    yourStash: Boolean,
+    hidden: Set<SettingsKey> = emptySet(),
+): List<SettingsSearchEntry> = index.filter { (yourStash || it.page != SettingsPage.YOUR_STASH) && it.key !in hidden }
+
+/**
+ * The cloud settings with no row to land on: all of them in a build without cloud storage ([available] false), and until an
+ * account is connected ([connected]) everything but Cloud storage itself, where one is. The backup switch is on the card of
+ * a Google Drive that is signed in ([driveSignedIn]).
+ */
+internal fun hiddenCloudSettings(available: Boolean, connected: Boolean, driveSignedIn: Boolean): Set<SettingsKey> = buildSet {
+    if (!available) add(SettingsKey.CLOUD_STORAGE)
+    if (!available || !connected) {
+        add(SettingsKey.PREFER_CLOUD_COPIES)
+        add(SettingsKey.CLOUD_FOLDERS)
+    }
+    if (!available || !driveSignedIn) add(SettingsKey.GDRIVE_BACKUP)
+}
 
 private fun normalize(s: String): String =
     s.lowercase().replace(Regex("[^a-z0-9]+"), " ").trim()
@@ -71,6 +89,8 @@ private fun words(s: String): List<String> {
  * strings the screens use where there is one, so a renamed row stays findable.
  */
 internal fun settingsSearchIndex(context: Context): List<SettingsSearchEntry> = settingsSearchIndex(context::getString)
+    // Not on a TV, which has no bottom bar to put in order.
+    .filterNot { it.key == SettingsKey.NAV_ORDER && context.isTv() }
 
 /** [settingsSearchIndex] with the string lookup handed in ([s]: a string resource id to its text), for the unit test. */
 internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> {
@@ -95,6 +115,7 @@ internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> 
         SettingsSearchEntry(s(R.string.settings_save_data_title), SettingsPage.AUDIO, listOf("save data", "mobile data", "metered", "low quality", "cellular"), key = SettingsKey.SAVE_DATA),
         SettingsSearchEntry(s(R.string.settings_prefer_tidal_aac_streaming_title), SettingsPage.AUDIO, key = SettingsKey.PREFER_TIDAL_AAC),
         SettingsSearchEntry(s(R.string.settings_prefer_cloud_copies_title), SettingsPage.AUDIO, listOf("dropbox", "onedrive", "google drive", "allowance", "own files"), key = SettingsKey.PREFER_CLOUD_COPIES),
+        SettingsSearchEntry(s(R.string.settings_play_own_files_first_title), SettingsPage.AUDIO, listOf("local", "on this device", "folder", "mp3", "flac", "data"), key = SettingsKey.PLAY_OWN_FILES),
         SettingsSearchEntry(s(R.string.settings_download_quality_title), SettingsPage.AUDIO, listOf("format", "flac", "aac", "opus", "mp3"), key = SettingsKey.DOWNLOAD_QUALITY),
         SettingsSearchEntry(s(R.string.settings_flac_quality_title), SettingsPage.AUDIO, listOf("max", "hi res", "cd", "24 bit", "192", "96", "48", "44.1", "khz", "sample rate", "dac"), key = SettingsKey.FLAC_QUALITY),
         SettingsSearchEntry(s(R.string.settings_auto_flac_upgrade_title), SettingsPage.AUDIO, key = SettingsKey.AUTO_FLAC_UPGRADE),
@@ -102,9 +123,12 @@ internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> 
         SettingsSearchEntry(s(R.string.settings_lossy_fallback_title), SettingsPage.AUDIO, listOf("jiosaavn", "youtube"), key = SettingsKey.LOSSY_FALLBACK),
         SettingsSearchEntry(s(R.string.settings_youtube_quality_title), SettingsPage.AUDIO, listOf("opus", "bitrate"), key = SettingsKey.YOUTUBE_QUALITY),
         SettingsSearchEntry(s(R.string.settings_hires_output_title), SettingsPage.AUDIO, listOf("usb", "dac", "dongle", "bit perfect", "bitperfect", "sample rate", "exclusive"), key = SettingsKey.HIRES_OUTPUT),
+        SettingsSearchEntry(s(R.string.settings_bluetooth_codec_title), SettingsPage.AUDIO, listOf("ldac", "aac", "aptx", "sbc", "headphones", "earbuds"), key = SettingsKey.BLUETOOTH_CODEC),
         SettingsSearchEntry(s(R.string.settings_tuning_title), SettingsPage.AUDIO, listOf("432", "440", "444", "528", "pitch", "concert pitch", "a4", "hz", "hertz", "frequency", "baroque", "retune"), key = SettingsKey.TUNING),
         SettingsSearchEntry(s(R.string.settings_equalizer_title), SettingsPage.EQUALIZER, listOf("eq", "sound", "bass", "bass boost", "treble", "look", "preset", "curve", "compare"), key = SettingsKey.EQUALIZER),
+        SettingsSearchEntry(s(R.string.sound_boost), SettingsPage.AUDIO, listOf("volume", "loud", "louder", "quiet", "amplify", "amplifier", "gain", "preamp", "max", "speaker", "song volume", "each song", "per song"), key = SettingsKey.VOLUME_BOOST),
         SettingsSearchEntry(s(R.string.settings_loudness_title), SettingsPage.AUDIO, listOf("loudness", "normalization", "normalisation", "volume", "replaygain", "level"), key = SettingsKey.LOUDNESS),
+        SettingsSearchEntry(s(R.string.settings_stream_loudness_title), SettingsPage.AUDIO, listOf("loudness", "normalization", "normalisation", "volume", "replaygain", "level", "stream", "streaming"), key = SettingsKey.STREAM_LOUDNESS),
         // Lossless sources
         SettingsSearchEntry(s(R.string.settings_lossless_sources_title), SettingsPage.LOSSLESS_SOURCES, listOf("routing", "allowance", "daily limit", "quota", "tidal", "qobuz"), key = SettingsKey.LOSSLESS_SOURCES),
         SettingsSearchEntry(s(R.string.tidal_app_row), SettingsPage.AUDIO, listOf("tidal", "own account", "subscription", "login", "sign in", "flac"), key = SettingsKey.TIDAL_APP),
@@ -131,6 +155,7 @@ internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> 
         SettingsSearchEntry(s(R.string.settings_storage_move_library_title), SettingsPage.LIBRARY, listOf("sd card", "external", "move library"), key = SettingsKey.MOVE_LIBRARY),
         SettingsSearchEntry(s(R.string.settings_storage_reorganize_title), SettingsPage.LIBRARY, listOf("organize", "folders"), key = SettingsKey.REORGANIZE),
         SettingsSearchEntry(s(R.string.settings_storage_backup_title), SettingsPage.LIBRARY, listOf("restore", "export", "import"), key = SettingsKey.BACKUP),
+        SettingsSearchEntry(s(R.string.settings_auto_backup_title), SettingsPage.LIBRARY, listOf("schedule", "scheduled", "every day", "daily", "weekly", "folder", "restore"), key = SettingsKey.AUTO_BACKUP),
         SettingsSearchEntry(s(R.string.settings_send_computer_title), SettingsPage.LIBRARY, listOf("transfer", "usb", "pc", "desktop", "copy", "file transfer", "stash for desktop"), key = SettingsKey.SEND_TO_COMPUTER),
         SettingsSearchEntry(s(R.string.settings_download_recommendations_title), SettingsPage.LIBRARY, listOf("run recommendations when", "wifi", "charging", "any network", "downloads"), key = SettingsKey.DOWNLOAD_RECOMMENDATIONS),
         SettingsSearchEntry(s(R.string.settings_stash_mixes_title), SettingsPage.LIBRARY, listOf("daily discover", "deep cuts", "first listen"), key = SettingsKey.STASH_MIXES),
@@ -138,6 +163,7 @@ internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> 
         SettingsSearchEntry(s(R.string.settings_qobuz_discovery_title), SettingsPage.LIBRARY, listOf("new releases", "qobuz playlists", "top albums"), key = SettingsKey.QOBUZ_DISCOVERY),
         SettingsSearchEntry(s(R.string.settings_library_health_title), SettingsPage.LIBRARY, listOf("duplicates", "missing", "flac upgrade"), key = SettingsKey.LIBRARY_HEALTH),
         SettingsSearchEntry(s(R.string.settings_lyrics_recheck_title), SettingsPage.PLAYBACK, listOf("lyrics", "synced"), key = SettingsKey.LYRICS_RECHECK),
+        SettingsSearchEntry(s(R.string.settings_lyrics_translate_title), SettingsPage.PLAYBACK, listOf("translation", "translator", "language", "firefox", "foreign"), key = SettingsKey.LYRICS_TRANSLATE),
         SettingsSearchEntry(s(R.string.settings_listening_history_title), SettingsPage.LIBRARY, listOf("plays", "stats", "import", "recap"), key = SettingsKey.LISTENING_HISTORY),
         // Library & Storage › Your record's switch (its row is feature:record's; this is its name for search). Also on Daily
         // Discover's page, which search can't open.
@@ -168,6 +194,7 @@ internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> 
         SettingsSearchEntry(s(R.string.settings_search_browse_title), SettingsPage.APPEARANCE, listOf("moods", "moments", "genres", "browse", "tiles", "search tab"), key = SettingsKey.SEARCH_BROWSE),
         SettingsSearchEntry(s(R.string.settings_ui_scale_title), SettingsPage.APPEARANCE, listOf("display size", "text size", "font", "zoom", "bigger", "smaller"), key = SettingsKey.UI_SCALE),
         SettingsSearchEntry(s(R.string.settings_ambient_motion_title), SettingsPage.APPEARANCE, listOf("now playing", "animation", "background", "battery", "ambient style"), key = SettingsKey.AMBIENT_MOTION),
+        SettingsSearchEntry(s(R.string.settings_nav_order_section), SettingsPage.APPEARANCE, listOf("bottom bar", "tabs", "reorder", "order", "buttons"), key = SettingsKey.NAV_ORDER),
         SettingsSearchEntry(s(R.string.settings_open_stash_on_section), SettingsPage.APPEARANCE, listOf("start tab", "launch", "startup"), key = SettingsKey.OPEN_STASH_ON),
         SettingsSearchEntry(s(R.string.settings_language_title), SettingsPage.APPEARANCE, listOf("locale", "translation", "translate"), key = SettingsKey.LANGUAGE),
         // About & Help
@@ -175,7 +202,7 @@ internal fun settingsSearchIndex(s: (Int) -> String): List<SettingsSearchEntry> 
         SettingsSearchEntry(s(R.string.settings_share_diagnostics_bundle), SettingsPage.ABOUT, listOf("logs", "bug", "report", "problem"), key = SettingsKey.DIAGNOSTICS),
         SettingsSearchEntry(s(R.string.settings_share_latest_crash), SettingsPage.ABOUT, listOf("crash", "bug"), key = SettingsKey.LATEST_CRASH),
         SettingsSearchEntry(s(R.string.settings_license_label), SettingsPage.ABOUT, listOf("open source"), key = SettingsKey.LICENSE),
-        SettingsSearchEntry(s(R.string.settings_open_source_notices), SettingsPage.ABOUT, listOf("licenses", "licences", "third party", "signalsmith", "mit", "ffmpeg", "gpl", "jellyfin"), key = SettingsKey.OPEN_SOURCE_NOTICES),
+        SettingsSearchEntry(s(R.string.settings_open_source_notices), SettingsPage.ABOUT, listOf("licenses", "licences", "third party", "signalsmith", "mit", "ffmpeg", "gpl", "jellyfin", "mozilla", "bergamot", "mpl"), key = SettingsKey.OPEN_SOURCE_NOTICES),
         SettingsSearchEntry(s(R.string.settings_about_star), SettingsPage.ABOUT, listOf("star", "github", "source code", "repository"), key = SettingsKey.ABOUT_STAR),
     )
 }
