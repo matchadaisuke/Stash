@@ -8,7 +8,7 @@
         <item quantity="other">%1$s 回再生</item>
     </plurals>
     <string name="record_since">%1$d年から · %2$s</string>
-    <string name="record_most_played">最も再生したアーティスト: %1$s</string>
+    <string name="record_most_played">最も再生したアーティスト：%1$s</string>
     <string name="record_most_played_label">最も再生</string>
     <string name="record_open">あなたのレコードを開く</string>
     <string name="record_card_more">オプションを表示</string>
@@ -23,7 +23,7 @@
     <string name="record_close">閉じる</string>
     <string name="record_webview_old_title">新しいAndroid System WebViewが必要です</string>
     <string name="record_webview_old_body">Google PlayからAndroid System WebViewを更新して、もう一度あなたのレコードを開いてください。</string>
-    <string name="record_stopped_title">あなたのレコードが停止しました</string>
+    <string name="record_stopped_title">記録が停止しました</string>
     <string name="record_stopped_body">ページの容量が不足したか、クラッシュしました。再生履歴は無事です。</string>
     <string name="record_open_again">もう一度開く</string>
     <string name="record_note_archive_failed">一部の再生履歴を読み取れませんでした。</string>
@@ -50,7 +50,7 @@
     <string name="record_ready_review">確認する</string>
     <string name="record_import_intro">これまで聴いてきたすべての年を、ひとつの場所に。Stashでの再生はすでに入っています。SpotifyかLast.fmから始めて、もう一方はいつでも追加できます。</string>
     <string name="record_import_ask_title">Spotifyにデータをリクエスト</string>
-    <string name="record_import_ask_body">Spotifyのプライバシーページで、両方にチェックを入れてください: %1$s（約5日: プレイリスト、高く評価した曲、過去1年分）と%2$s（最大30日: 最初の曲からのすべて）。</string>
+    <string name="record_import_ask_body">Spotifyのプライバシーページで、両方にチェックを入れてください：%1$s（約5日：プレイリスト、高く評価した曲、過去1年分）と%2$s（最大30日：最初の曲からのすべて）。</string>
     <string name="record_import_account_data">アカウントデータ</string>
     <string name="record_import_extended_history">拡張ストリーミング履歴</string>
     <string name="record_import_ask_button">Spotifyのプライバシーページを開く</string>
@@ -66,10 +66,10 @@
     <string name="record_import_working_title">再生履歴を取り込み中</string>
     <string name="record_import_opening">ファイルを開いています…</string>
     <string name="record_import_reading_one">ファイルを読み取っています…</string>
-    <string name="record_import_reading">ファイルを読み取り中: %1$d / %2$d</string>
-    <string name="record_import_saving">再生履歴を保存中: %1$s / %2$s</string>
+    <string name="record_import_reading">ファイルを読み取り中：%1$d / %2$d</string>
+    <string name="record_import_saving">再生履歴を保存中：%1$s / %2$s</string>
     <string name="record_import_saving_start">保存中…</string>
-    <string name="record_import_library">プレイリストと高く評価した曲を追加中: %1$s / %2$s曲</string>
+    <string name="record_import_library">プレイリストと高く評価した曲を追加中：%1$s / %2$s曲</string>
     <string name="record_import_library_start">プレイリストと高く評価した曲を追加中…</string>
     <string name="record_import_year">%1$d年を読み取り中</string>
     <string name="record_import_channel">あなたのレコード</string>
@@ -171,7 +171,7 @@
     <string name="record_lastfm_idle_bring">%1$sとしてスクロブルしたすべてを取り込みます。</string>
     <string name="record_lastfm_idle_bring_beside">%1$sとしてスクロブルしたすべてを取り込みます。すでにレコードにあるスクロブルは残ります。</string>
     <string name="record_lastfm_idle_stopped">%1$s / %2$sページで停止しました。続きから再開します。</string>
-    <string name="record_lastfm_idle_done">%2$sから%1$sを取り込み済みです（最終取り込み: %3$s）。</string>
+    <string name="record_lastfm_idle_done">%2$sから%1$sを取り込み済みです（最終取り込み：%3$s）。</string>
     <string name="record_lastfm_connect">Last.fmに接続</string>
     <string name="record_lastfm_bring">取り込む</string>
     <string name="record_lastfm_carry_on">続きから再開</string>
@@ -238,10 +238,10 @@
     <string name="record_mix_comma">"、"</string>
     <string name="record_mix_constants">ずっとそばにあった曲</string>
     <string name="record_mix_constants_sub">年を重ねても繰り返し戻ってきた曲</string>
-    <string name="record_mix_lost">再発見</string>
+    <string name="record_mix_lost">もう一度聴く</string>
     <string name="record_mix_lost_sub">しばらく聴いていないお気に入り</string>
     <string name="record_mix_repeat">あの頃のリピート</string>
-    <string name="record_mix_repeat_sub">止められずに再生し続けた曲</string>
+    <string name="record_mix_repeat_sub">繰り返し再生した曲</string>
     <string name="record_mix_started">始まり</string>
     <string name="record_mix_started_sub">お気に入りアーティストごとに最初に再生した曲</string>
     <string name="record_mix_year">あなたの%1$d年</string>
@@ -267,7 +267,7 @@
     </plurals>
     <string name="record_mix_card_repeat">夢中になった曲</string>
     <plurals name="record_mix_card_obsession">
-        <item quantity="other">%1$s: 2週間で%2$d回再生、%3$s</item>
+        <item quantity="other">%1$s：2週間で%2$d回再生、%3$s</item>
     </plurals>
     <string name="record_mix_card_week">あなたの年の中の今日</string>
     <string name="record_mix_card_year_now">今年これまで</string>
@@ -277,7 +277,7 @@
     </plurals>
     <string name="record_mix_card_started">始まりの場所</string>
     <string name="record_mix_card_from_to">%2$d年の%1$sから%4$d年の%3$sまで</string>
-    <string name="record_mix_card_lost">失われたお気に入り</string>
+    <string name="record_mix_card_lost">聴かなくなったお気に入り</string>
     <string name="record_mixes_shelf">あなたのレコードから</string>
     <string name="record_mixes_show_all">すべて表示</string>
     <string name="record_mixes_open">%1$sを開く</string>

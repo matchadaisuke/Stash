@@ -171,10 +171,10 @@
     </plurals>
     <string name="sync_saved_albums_title">保存済みアルバムを同期</string>
     <string name="sync_saved_albums_on">Spotifyで保存したアルバムが、その順序のまま「ライブラリ › アルバム」に届きます。「保存」をタップするまで何もダウンロードされません。</string>
-    <string name="sync_saved_albums_off">オフ: 保存済みアルバムは読み込まれません。すでにここにあるアルバムは、削除するまで残ります。</string>
+    <string name="sync_saved_albums_off">オフ：保存済みアルバムは読み込まれません。すでにここにあるアルバムは、削除するまで残ります。</string>
     <string name="sync_studio_only_title">スタジオ録音のみ</string>
     <string name="sync_studio_only_desc">高く評価した曲から、カバー、ライブ録音、UGCアップロードを除外します。その他のYouTubeプレイリストには影響しません。</string>
-    <!-- Sync tab overhaul: first-sync sheet -->
+    <!-- Sync tab overhaul：first-sync sheet -->
     <string name="sync_arrival_title">音楽をどのように取り込みますか？</string>
     <string name="sync_arrival_stream_title">すべてストリーミング</string>
     <string name="sync_arrival_recommended">おすすめ</string>
@@ -191,7 +191,7 @@
     <string name="sync_stack_explainer">ミックスを積み上げると、届いた曲がすべて保持されます。同期のたびに新しい曲が追加され、削除されることはありません。</string>
     <string name="sync_arrival_change_later">同期画面の上部からいつでも変更できます。</string>
 
-    <!-- Sync tab overhaul: nothing connected / ready -->
+    <!-- Sync tab overhaul：nothing connected / ready -->
     <string name="sync_firstrun_title">音楽を取り込みましょう</string>
     <string name="sync_firstrun_body">アカウントを接続して同期してください。すべてのプレイリスト、ミックス、高く評価した曲がホームとライブラリに表示されます。</string>
     <string name="sync_connect_spotify">Spotifyを接続</string>
@@ -200,7 +200,7 @@
     <string name="sync_connect_lastfm">スクロブルにはLast.fmも使用</string>
     <string name="sync_ready_body">「同期」をタップすると、すべてのプレイリスト、ミックス、高く評価した曲がホームとライブラリに表示されます。</string>
 
-    <!-- Sync tab overhaul: synced -->
+    <!-- Sync tab overhaul：synced -->
     <string name="sync_home_title">音楽の取り込みが完了しました</string>
     <string name="sync_home_summary">%1$s · %2$s · %3$s</string>
     <string name="sync_home_synced_ago">%1$sに同期</string>
@@ -209,7 +209,7 @@
     <string name="sync_account_spotify_named">Spotify · %1$s</string>
     <string name="sync_other_account_mixes_title">このアカウントのミックスを同期</string>
     <string name="sync_other_account_mixes_on">Daily Mixなどが同期のたびに届きます。</string>
-    <string name="sync_other_account_mixes_off">オフ: このアカウントのミックスは読み込まれないため、ホームに同じものが2つ表示されることはありません。</string>
+    <string name="sync_other_account_mixes_off">オフ：このアカウントのミックスは読み込まれないため、ホームに同じものが2つ表示されることはありません。</string>
     <plurals name="sync_songs_count">
         <item quantity="other">%d曲</item>
     </plurals>
@@ -239,26 +239,26 @@
     </plurals>
     <string name="sync_accounts_row">アカウント</string>
 
-    <!-- Sync tab overhaul: syncing -->
+    <!-- Sync tab overhaul：syncing -->
     <string name="sync_syncing_title">音楽を取り込んでいます</string>
     <string name="sync_syncing_body">取り込み済みの曲は再生できます。この画面を離れてもかまいません。</string>
     <string name="sync_stop">停止</string>
 
-    <!-- Sync tab overhaul: Offline -->
+    <!-- Sync tab overhaul：Offline -->
     <string name="sync_download_title">この端末上</string>
     <string name="sync_download_choose">保存するものを選択</string>
     <string name="sync_download_note">オフラインではダウンロード済みの曲のみが再生され、その他は非表示になります。同期とダウンロードでは引き続きネットワークを使用します。</string>
     <string name="sync_download_none">まだ何も保存されていません。</string>
     <string name="sync_saved_cd">保存済み</string>
 
-    <!-- Sync tab overhaul: History screen -->
+    <!-- Sync tab overhaul：History screen -->
     <string name="sync_history_title">履歴</string>
     <string name="sync_history_mixes_section">あなたのプレイリスト</string>
     <plurals name="sync_history_not_read">
         <item quantity="other">%d件のプレイリストを読み込めませんでした</item>
     </plurals>
     <plurals name="sync_history_not_read_detail">
-        <item quantity="other">%1$d件のプレイリストを読み込めませんでした: %2$s（そのまま保持されています）</item>
+        <item quantity="other">%1$d件のプレイリストを読み込めませんでした：%2$s（そのまま保持されています）</item>
     </plurals>
     <plurals name="sync_history_and_more">
         <item quantity="other">%1$s 他%2$d件</item>
@@ -272,11 +272,11 @@
     <plurals name="sync_history_failed_tracks">
         <item quantity="other">%d件失敗</item>
     </plurals>
-    <string name="sync_history_error">エラー: %s</string>
+    <string name="sync_history_error">エラー：%s</string>
     <string name="sync_history_diagnostics">診断情報</string>
     <string name="sync_history_no_details">これ以上の詳細は記録されていません</string>
 
-    <!-- Sync tab overhaul: an account\'s playlists -->
+    <!-- Sync tab overhaul：an account\'s playlists -->
     <string name="sync_manage_all_in_library">すべてライブラリ内</string>
     <string name="sync_manage_pick_to_save">この端末に保持するものを選択</string>
     <string name="sync_manage_save_all">すべて保存</string>
@@ -321,7 +321,7 @@
     <string name="sync_lastfm_explainer">最もよく再生・スクロブルする曲をもとに、Last.fmがおすすめする曲の入れ替え式プレイリストを作成します。更新のたびに新しい選曲に入れ替わります。曲はYouTube Music / Spotifyと照合され、ネットワーク設定に従って他の同期と同様にダウンロードされます。</string>
     <string name="sync_lastfm_find_it_hint">「ライブラリ → ミックス」の「Last.fmのおすすめ」で見つけられます。</string>
 
-    <!-- Failed Matches: find it yourself -->
+    <!-- Failed Matches：find it yourself -->
     <string name="failed_matches_find_hint">曲をタップして、自分で探してください。</string>
     <string name="failed_matches_find_label">自分で探す</string>
     <string name="failed_matches_find_label_or">または自分で探す</string>
@@ -508,7 +508,7 @@
     <string name="downloads_state_connection">接続を待機中</string>
     <string name="downloads_state_paused">一時停止中</string>
     <string name="downloads_state_retry_at">%1$sに再試行します</string>
-    <string name="downloads_state_storage_full">一時停止中: 端末の空き容量が不足しています</string>
+    <string name="downloads_state_storage_full">一時停止中：端末の空き容量が不足しています</string>
     <string name="downloads_subtitle_idle">キューと最近のダウンロード履歴</string>
     <string name="downloads_pause">一時停止</string>
     <string name="downloads_download_now">今すぐダウンロード</string>

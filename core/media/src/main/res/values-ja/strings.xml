@@ -2,15 +2,15 @@
 <resources>
     <string name="notification_action_like">高く評価した曲に追加</string>
     <string name="notification_action_unlike">高く評価した曲から削除</string>
-    <string name="notification_action_repeat_off">リピート オフ</string>
+    <string name="notification_action_repeat_off">リピートオフ</string>
     <string name="notification_action_repeat_all">全曲リピート</string>
     <string name="notification_action_repeat_one">1曲リピート</string>
-    <string name="notification_action_shuffle_on">シャッフル オン</string>
-    <string name="notification_action_shuffle_off">シャッフル オフ</string>
+    <string name="notification_action_shuffle_on">シャッフルオン</string>
+    <string name="notification_action_shuffle_off">シャッフルオフ</string>
     <string name="shuffle_play">シャッフル再生</string>
     <string name="resuming_channel_name">再生</string>
     <string name="resuming_notification_title">再開中…</string>
-    <string name="tidal_access_label">Stash: Tidalアプリで再生</string>
+    <string name="tidal_access_label">Stash：Tidalアプリで再生</string>
     <string name="cast_no_wifi">キャストできません。スマホをスピーカーと同じWi-Fiに接続してください</string>
     <string name="cast_on_browser_line">%1$sで再生中</string>
 
@@ -42,7 +42,7 @@
     <string name="session_end_private_first">先に「一緒に聴く」を終了してください</string>
     <string name="session_leave_first">先にこのセッションから退出してください</string>
     <string name="session_live_off">現在ライブ配信は利用できません</string>
-    <string name="session_your_station_off_air">あなたのステーションは放送を終了しています</string>
+    <string name="session_your_station_off_air">マイステーションは放送を終了しています</string>
     <string name="session_not_your_station">そのステーションはあなたのものではありません</string>
     <string name="session_live_blocked">コミュニティでライブ配信できません</string>
     <string name="session_slow_down">少し待ってから、もう一度お試しください</string>
@@ -66,9 +66,9 @@
     <string name="session_ended_named">%1$sのセッションが終了しました</string>
     <string name="session_ended">セッションが終了しました</string>
     <string name="session_deck_out">順番を2回逃したため、DJから外れました</string>
-    <string name="auto_live_channel">あなたのステーション</string>
+    <string name="auto_live_channel">マイステーション</string>
     <string name="auto_live_notice_title">%1$sが放送中です</string>
-    <string name="auto_live_notice_text">あなたのステーションが自動でライブ配信を開始しました。再生中の曲をみんなが聴けます。</string>
+    <string name="auto_live_notice_text">マイステーションが自動でライブ配信を開始しました。再生中の曲をみんなが聴けます。</string>
     <string name="auto_live_notice_end">セッションを終了</string>
     <plurals name="away_requests_title">
         <item quantity="other">待機中のリクエストが%d件あります</item>

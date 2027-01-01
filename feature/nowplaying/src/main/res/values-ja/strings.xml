@@ -4,7 +4,7 @@
     <string name="np_quality_when">変更は次の曲から適用されます</string>
     <string name="np_quality_lossless_title">ロスレス</string>
     <string name="np_quality_lossless_subtitle_active">FLACでストリーミング中</string>
-    <string name="np_quality_lossless_subtitle_off">オフ: JioSaavnまたはYouTubeから再生されます</string>
+    <string name="np_quality_lossless_subtitle_off">オフ：JioSaavnまたはYouTubeから再生されます</string>
     <string name="np_quality_lossless_subtitle_no_source">ロスレスのソースがまだ設定されていません</string>
     <string name="np_quality_save_data_title">データセーバー</string>
     <string name="np_quality_data_saver_subtitle">モバイルデータでは低音質でストリーミングします</string>
@@ -60,7 +60,7 @@
     <string name="np_action_view_artist">アーティストを表示</string>
     <string name="np_hidden_no_album">この曲にはアルバムが指定されていません</string>
     <string name="np_hidden_no_artist">この曲にはアーティストが指定されていません</string>
-    <string name="np_hidden_overflow">現在はメニュー内: この画面には空きがありません</string>
+    <string name="np_hidden_overflow">現在はメニュー内：この画面には空きがありません</string>
     <string name="lyrics_credit_uploaded_by">%1$sがアップロード</string>
     <string name="lyrics_credit_made_by">%1$sが作成</string>
     <string name="lyrics_credit_submitted_by">%1$sが投稿</string>
@@ -74,8 +74,8 @@
     <plurals name="listen_added_songs">
         <item quantity="other">%1$sが%2$d曲を追加しました</item>
     </plurals>
-    <string name="listen_skipped_unavailable">%1$sをスキップしました: %2$sは再生できません</string>
-    <string name="listen_skipped_unavailable_you">%1$sをスキップしました: あなたは再生できません</string>
+    <string name="listen_skipped_unavailable">%1$sをスキップしました：%2$sは再生できません</string>
+    <string name="listen_skipped_unavailable_you">%1$sをスキップしました：あなたは再生できません</string>
     <string name="listen_a_song">ある曲</string>
     <string name="listen_someone">誰か</string>
     <string name="listen_remove_from_up_next">次に再生から削除</string>
@@ -101,8 +101,8 @@
     <string name="np_tuning_song_already">この曲はすでにA = %1$s Hzです。シフトしていません。</string>
     <string name="np_tuning_song_no_pitch">この曲のチューニングを測定できませんでした。標準の録音として補正しました。</string>
     <string name="np_tuning_song_not_measured">この曲はまだ測定されていません。今回は標準の録音としてシフトして再生します。</string>
-    <string name="np_tuning_output_on">出力で測定: A = %1$s Hz</string>
-    <string name="np_tuning_output_off">出力で測定: A = %1$s Hz、%2$sセントずれています</string>
+    <string name="np_tuning_output_on">出力で測定：A = %1$s Hz</string>
+    <string name="np_tuning_output_off">出力で測定：A = %1$s Hz、%2$sセントずれています</string>
     <string name="np_tuning_measure_again">もう一度測定</string>
     <string name="np_tuning_measuring">測定中…</string>
     <string name="go_live_title">ライブ配信を開始</string>
@@ -111,7 +111,7 @@
     <string name="go_live_on_air">配信中</string>
     <string name="go_live_shares">ライブ配信を開始すると、再生する各曲、ステーション名、あなたの名前が、聴いているすべての人に共有されます。</string>
     <string name="go_live_name_label">ステーション名を付ける</string>
-    <string name="go_live_name_hint">例: Rawnの地下室</string>
+    <string name="go_live_name_hint">例：Rawnの地下室</string>
     <string name="go_live_host_label">あなたの名前</string>
     <string name="go_live_vibe_label">今夜は何をかけますか？</string>
     <string name="go_live_vibe_count">任意 · %1$d / %2$d</string>
@@ -131,9 +131,9 @@
     <string name="room_leave">退出</string>
     <string name="room_end">セッションを終了</string>
     <string name="room_share">ステーションを共有</string>
-    <string name="room_share_text">Stashで%1$sを聴いてみてください: %2$s</string>
+    <string name="room_share_text">Stashで%1$sを聴いてみてください：%2$s</string>
     <string name="room_about">このステーションについて</string>
-    <string name="room_about_host">ホスト: %1$s</string>
+    <string name="room_about_host">ホスト：%1$s</string>
     <plurals name="room_about_followers">
         <item quantity="other">フォロワー%d人</item>
     </plurals>
@@ -170,7 +170,7 @@
     <string name="room_all_reactions">すべてのリアクション</string>
     <string name="room_face_big">%1$s、全員の画面に大きく表示されます</string>
     <string name="room_feed_label">ルーム内</string>
-    <string name="room_feed_empty">まだ静かです。顔文字を送るか、挨拶してみましょう。</string>
+    <string name="room_feed_empty">まだ静かです。顔文字や挨拶を送れます。</string>
     <string name="room_say_label">何か言ってみましょう</string>
     <string name="room_song_options">曲のオプション</string>
     <string name="room_full_art">フルアート</string>
@@ -208,8 +208,8 @@
     <string name="life_joined">%1$sが聴き始めました</string>
     <string name="life_said">%1$s · %2$s</string>
     <string name="life_said_many">%1$s ×%2$d</string>
-    <string name="life_favourite_line">%1$sはみんなのお気に入りです</string>
-    <string name="life_favourite">みんなのお気に入り</string>
+    <string name="life_favourite_line">%1$sは人気の曲です</string>
+    <string name="life_favourite">人気の曲</string>
     <plurals name="room_visits">
         <item quantity="other">以前に%d回ここに来ました</item>
     </plurals>
@@ -234,7 +234,7 @@
     <string name="start_private">プライベート</string>
     <string name="start_private_body">招待された友達だけ、最大10人まで。</string>
     <string name="start_public">公開</string>
-    <string name="start_public_body">あなたのステーションを、コミュニティの誰でも聴けるように配信します。</string>
+    <string name="start_public_body">マイステーションを、コミュニティの誰でも聴けるように配信します。</string>
     <string name="start_public_community_off">先に設定 › 外観 › ホームレイアウトでコミュニティをオンにしてください。</string>
     <string name="start_public_unavailable">現在利用できません。</string>
     <string name="start_name">表示名</string>
@@ -254,11 +254,11 @@
     <string name="invite_share">共有</string>
     <string name="invite_copied">リンクをコピーしました</string>
     <string name="invite_clip">Stashの招待</string>
-    <string name="invite_share_text">Stashで一緒に聴こう: %1$s</string>
+    <string name="invite_share_text">Stashで一緒に聴こう：%1$s</string>
     <string name="invite_card_spoken">友達を招待。コードは%1$sです。</string>
     <string name="invite_qr_spoken">招待リンクのQRコード</string>
     <string name="private_hosted">%1$sのセッション</string>
-    <string name="private_yours">あなたのセッション</string>
+    <string name="private_yours">自分のセッション</string>
     <string name="private_unnamed">プライベートセッション</string>
     <string name="private_mark">プライベート</string>
     <string name="private_here">ここに%d人</string>
@@ -301,7 +301,7 @@
     <string name="private_end_all">全員のセッションを終了</string>
     <string name="private_end_body_alone">他に誰もいません。あなたのキューは元の状態に戻ります。</string>
     <string name="recap_title">%1$sでした</string>
-    <string name="recap_title_host">あなたのセッション</string>
+    <string name="recap_title_host">自分のセッション</string>
     <string name="recap_with">%1$sと一緒に</string>
     <string name="session_ended_plain">セッションが終了しました</string>
     <string name="recap_hours_minutes">%1$d時間%2$d分</string>
@@ -333,10 +333,10 @@
     <plurals name="recap_reacted">
         <item quantity="other">%d人がリアクションしました</item>
     </plurals>
-    <string name="recap_favourites">みんなのお気に入り</string>
+    <string name="recap_favourites">人気の曲</string>
     <string name="recap_saved">保存した曲</string>
     <string name="recap_most_saved">最も保存された曲</string>
-    <string name="recap_next_on">次回の配信: %1$s</string>
+    <string name="recap_next_on">次回の配信：%1$s</string>
     <string name="recap_done">完了</string>
     <string name="decks_title">デッキ上</string>
     <string name="decks_now">現在</string>
@@ -468,11 +468,11 @@
     <string name="better_match_now_video">%1$sからこの動画を再生中</string>
     <string name="better_match_undo">元に戻す</string>
     <string name="better_match_undone">元のバージョンに戻りました</string>
-    <string name="better_match_undo_failed">戻れませんでした: 曲が変わっています。</string>
+    <string name="better_match_undo_failed">戻れませんでした：曲が変わっています。</string>
     <string name="better_match_back_to_original">元のバージョンに戻る</string>
     <string name="better_match_back_to_original_detail">バージョンを選ぶ前にこの曲で再生されていたもの</string>
     <string name="better_match_restored">元のバージョンに戻りました</string>
-    <string name="better_match_restore_failed">元のバージョンに戻れませんでした: 曲が変わっています。</string>
+    <string name="better_match_restore_failed">元のバージョンに戻れませんでした：曲が変わっています。</string>
     <string name="better_match_failed">そのバージョンを再生できませんでした。あなたの曲は再生を続けます。</string>
     <string name="better_match_offline">オフラインのため、そのバージョンは再生できません。</string>
     <string name="better_match_cellular">設定でモバイルデータでのストリーミングがオフになっています。</string>
@@ -482,7 +482,7 @@
     <string name="signal_bt_matched">Bluetoothは曲自体のレートである%1$sに設定されているため、Androidはそのままにします。</string>
     <string name="signal_bt_never_bit_perfect">Bluetoothは常に再エンコードするため、ビットパーフェクトにはなりません。</string>
     <string name="signal_bt_open_developer_options">開発者向けオプションを開く</string>
-    <string name="signal_bt_turn_on_developer_options">開発者向けオプションは有効にするまで非表示です: 設定 › スマートフォン情報 › ビルド番号を7回タップしてください。</string>
+    <string name="signal_bt_turn_on_developer_options">開発者向けオプションは有効にするまで非表示です：設定 › スマートフォン情報 › ビルド番号を7回タップしてください。</string>
     <string name="radio_sheet_title">ラジオを開始</string>
     <string name="radio_sheet_subtitle">1曲から、またはいくつか組み合わせて</string>
     <string name="radio_sheet_close">閉じる</string>
