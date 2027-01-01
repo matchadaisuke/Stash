@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_new_from_artists">お気に入りアーティストの新着</string>
+    <string name="home_new_from_artists">アーティストの新着</string>
     <string name="home_because_you_like">高く評価した曲に関連</string>
     <string name="home_because_you_like_song">%1$sを高く評価しているため</string>
     <string name="home_song_card">%1$s（%2$s）</string>
@@ -24,16 +24,16 @@
     <string name="home_cd_dismiss_lossless_offline_banner">ロスレス利用不可のバナーを閉じる</string>
 
     <string name="home_updated_daily">毎日更新</string>
-    <string name="home_discover_title">発見</string>
+    <string name="home_discover_title">探索</string>
     <string name="home_your_mix">あなたのミックス</string>
     <string name="home_mix_building">作成中…</string>
     <string name="home_mix_empty">空です — 編集して追加してください</string>
     <string name="home_section_your_playlists">あなたのプレイリスト</string>
-    <string name="home_section_new_releases">新着リリース</string>
+    <string name="home_section_new_releases">ニューリリース</string>
     <string name="home_section_qobuz_playlists">Qobuzプレイリスト</string>
     <string name="home_qobuz_playlists_genre">Qobuzプレイリスト · %s</string>
     <string name="home_section_top_albums">トップアルバム</string>
-    <string name="home_section_made_for_you">あなた向け</string>
+    <string name="home_section_made_for_you">あなたへのおすすめ</string>
     <string name="home_section_radios">ラジオ</string>
     <string name="home_section_mood_decades">ムードと年代</string>
     <string name="home_section_your_mixes">あなたのミックス</string>

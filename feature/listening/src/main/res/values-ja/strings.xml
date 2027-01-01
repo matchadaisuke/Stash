@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="listening_title">あなたのリスニング</string>
-    <string name="listening_open">あなたのリスニングを開く</string>
+    <string name="listening_title">あなたの再生</string>
+    <string name="listening_open">あなたの再生を開く</string>
 
     <string name="listening_recent_album">アルバム · %1$s</string>
     <plurals name="listening_recent_playlist">
@@ -16,7 +16,7 @@
     <string name="listening_week_eyebrow">過去7日間</string>
     <string name="listening_about">約</string>
     <string name="listening_week_nothing">過去7日間の再生はありません</string>
-    <string name="listening_week_spoken">過去7日間で%1$s聴きました。%2$s。あなたのリスニングを開きます。</string>
+    <string name="listening_week_spoken">過去7日間で%1$s聴きました。%2$s。あなたの再生を開きます。</string>
 
     <plurals name="listening_stat_plays">
         <item quantity="other">回再生</item>

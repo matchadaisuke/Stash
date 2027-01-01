@@ -120,7 +120,7 @@
     <string name="go_live_not_now">今はしない</string>
     <string name="room_station">ステーション</string>
     <string name="room_collapse">折りたたむ</string>
-    <string name="room_menu">その他</string>
+    <string name="room_menu">もっと見る</string>
     <string name="room_live">ライブ</string>
     <plurals name="room_listening">
         <item quantity="other">%d人が聴いています</item>
@@ -519,7 +519,7 @@
     <plurals name="radio_sheet_near_more">
         <item quantity="other">%1$sと他%2$d件</item>
     </plurals>
-    <string name="radio_sheet_start">ラジオを開始</string>
+    <string name="radio_sheet_start">ミックスリストを開始</string>
     <string name="np_radio_options">ラジオのオプション</string>
     <string name="radio_sheet_start_from">%1$d件からラジオを開始</string>
     <plurals name="radio_station_and_more">

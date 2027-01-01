@@ -11,7 +11,7 @@
     <string name="community_segment_mine">あなたの投稿</string>
     <string name="community_hero_eyebrow">今週の1位</string>
     <string name="community_hero_eyebrow_all">1位</string>
-    <string name="community_share_card_title">あなたのも共有しよう</string>
+    <string name="community_share_card_title">あなたの曲も共有</string>
     <string name="community_share_card_body">曲やプレイリスト</string>
     <string name="community_kind_playlist">プレイリスト</string>
     <string name="community_kind_mix">ミックス</string>
@@ -44,11 +44,11 @@
     <string name="community_shuffle">シャッフル</string>
     <string name="community_empty_title">今週はまだ投稿がありません</string>
     <string name="community_empty_body">お気に入りの曲やプレイリストを共有しましょう。</string>
-    <string name="community_empty_action">最初の投稿をする</string>
+    <string name="community_empty_action">最初に投稿</string>
     <string name="community_new_empty_title">新着はまだありません</string>
     <string name="community_mine_empty_title">投稿中のものはありません</string>
     <string name="community_mine_empty_body">投稿は90日間公開されます。</string>
-    <string name="community_mine_empty_action">何か共有する</string>
+    <string name="community_mine_empty_action">共有する</string>
     <string name="community_error_title">コミュニティを読み込めませんでした</string>
     <string name="community_error_body">接続を確認して、もう一度お試しください。</string>
     <string name="community_retry">再試行</string>
@@ -64,8 +64,8 @@
     <string name="community_posted">コミュニティに投稿しました</string>
     <string name="community_posted_by">%1$sが投稿 · %2$s</string>
     <string name="community_play">再生</string>
-    <string name="community_like">いいね</string>
-    <string name="community_liked">いいね済み</string>
+    <string name="community_like">高評価</string>
+    <string name="community_liked">高評価済み</string>
     <string name="community_save_copy">コピーを保存</string>
     <string name="community_as_posted">投稿時点の内容です。%sさんのその後の変更はここに表示されません。</string>
     <string name="community_more_from">コミュニティのその他の投稿</string>

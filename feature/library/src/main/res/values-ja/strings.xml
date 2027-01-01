@@ -5,7 +5,7 @@
     <string name="playlist_rename">プレイリスト名を変更</string>
     <string name="playlist_rename_confirm">名前を変更</string>
     <string name="playlist_empty_title">まだ曲がありません</string>
-    <string name="playlist_empty_hint">曲の横の⋮をタップして「プレイリストに保存」を選ぶと、ここに表示されます。</string>
+    <string name="playlist_empty_hint">曲の横の⋮をタップして「再生リストに保存」を選ぶと、ここに表示されます。</string>
     <string name="playlist_file_kind">プレイリスト</string>
     <string name="playlist_file_from">ファイルから</string>
     <string name="playlist_file_nothing">このファイルから読み取れるものがありませんでした</string>
@@ -17,7 +17,7 @@
     <string name="library_playlist_removed_on_all_devices">すべてのデバイスから削除されます。</string>
 
     <string name="library_tab_songs">曲</string>
-    <string name="library_tab_liked">高く評価</string>
+    <string name="library_tab_liked">高く評価した曲</string>
     <string name="library_tab_playlists">プレイリスト</string>
     <string name="library_tab_artists">アーティスト</string>
     <string name="library_tab_albums">アルバム</string>

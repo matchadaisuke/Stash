@@ -295,7 +295,7 @@
     <string name="record_mix_save">プレイリストとして保存</string>
     <string name="record_mix_saving">保存中…</string>
     <string name="record_mix_open_saved">「%1$s」を開く</string>
-    <string name="record_mix_saved">「%1$s」をプレイリストに保存しました</string>
+    <string name="record_mix_saved">「%1$s」を再生リストに保存しました</string>
     <string name="record_mix_save_failed">今は保存できませんでした。もう一度お試しください。</string>
     <string name="record_mix_gone">そのミックスはもうあなたのレコードにありません。再生履歴に合わせてミックスも変わります。</string>
     <string name="record_mix_gone_back">あなたのレコードに戻る</string>
@@ -318,7 +318,7 @@
     <string name="record_mixes_lost_play">まだStashにない%1$sを再生</string>
     <string name="record_mixes_show_more">もっと表示</string>
     <string name="record_song_more">%1$sのその他のオプション</string>
-    <string name="record_song_like">高く評価</string>
+    <string name="record_song_like">高評価</string>
     <string name="record_song_unlike">評価を取り消す</string>
     <string name="record_like_failed">高く評価した曲に追加できませんでした</string>
     <string name="record_unlike_failed">高く評価した曲から削除できませんでした</string>

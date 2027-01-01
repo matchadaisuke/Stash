@@ -4,12 +4,12 @@
     <string name="listen_suggest_to_host">ホストに提案</string>
     <string name="listen_request">リクエスト</string>
 
-    <string name="vote_up">高く評価</string>
-    <string name="vote_down">低く評価</string>
+    <string name="vote_up">高評価</string>
+    <string name="vote_down">低評価</string>
     <plurals name="votes">
         <item quantity="other">%d票</item>
     </plurals>
-    <string name="vote_listen_first">まず聴いてください</string>
+    <string name="vote_listen_first">まず再生</string>
 
     <string name="mode_online_caption">ストリーミングとダウンロード済みの曲を再生</string>
     <string name="mode_offline_caption">ダウンロード済みの曲のみ</string>

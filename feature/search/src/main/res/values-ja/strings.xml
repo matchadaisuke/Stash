@@ -19,7 +19,7 @@
     <string name="mood_offline">オフラインではダウンロード済みの曲だけが再生されます。ムードやジャンルを見るにはオンラインに切り替えてください。</string>
     <string name="mood_song_card">%1$s（%2$s）</string>
 
-    <string name="search_hint">曲、アーティスト、アルバム…</string>
+    <string name="search_hint">曲、アルバム、アーティストを検索</string>
     <string name="search_section_songs">曲</string>
     <string name="search_section_artists">アーティスト</string>
     <string name="search_section_albums">アルバム</string>

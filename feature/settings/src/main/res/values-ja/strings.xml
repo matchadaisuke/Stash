@@ -39,7 +39,7 @@
     <string name="settings_bundle_recent_logs">ログと接続状態（パスワードは含まれません）</string>
     <string name="settings_share_diagnostics">診断情報を共有</string>
     <string name="settings_help_section">ヘルプ</string>
-    <string name="settings_about_section">情報</string>
+    <string name="settings_about_section">アプリについて</string>
     <string name="settings_update_on_latest">最新バージョンです（%1$s）</string>
     <string name="settings_update_available">アップデートがあります: %1$s</string>
     <!-- The update sheet (UpdateSheet.kt). Header: "Update available", "Stash 0.9.123", "You have 0.9.122 · 174 MB". -->
@@ -57,7 +57,7 @@
     <string name="update_sheet_all_notes">リリースノートをすべて見る</string>
     <string name="update_sheet_notes_on_github">GitHubで全文を見る</string>
     <string name="update_sheet_update_now">今すぐアップデート</string>
-    <string name="update_sheet_later">あとで</string>
+    <string name="update_sheet_later">後で</string>
     <string name="update_sheet_skip">このバージョンをスキップ</string>
     <string name="update_sheet_hide">非表示</string>
     <string name="update_sheet_close">閉じる</string>
@@ -199,7 +199,7 @@
     <string name="settings_spotify_others_sync_now_title">今すぐ同期しますか？</string>
     <string name="settings_spotify_others_sync_now_body">%1$sのプレイリストと高く評価した曲を今すぐ取り込むか、次回の同期で取り込んでください。</string>
     <string name="settings_spotify_others_sync_now">今すぐ同期</string>
-    <string name="settings_spotify_others_sync_later">あとで</string>
+    <string name="settings_spotify_others_sync_later">後で</string>
     <string name="settings_spotify_others_name_row">名前</string>
     <string name="settings_spotify_others_sync_label">このアカウントから同期</string>
     <string name="settings_spotify_others_playlists_title">プレイリスト</string>
@@ -386,7 +386,7 @@
     <string name="settings_title_button_queue">キュー</string>
     <string name="settings_title_button_radio">ラジオ</string>
     <string name="settings_title_button_speed">再生速度</string>
-    <string name="settings_title_button_save">プレイリストに保存</string>
+    <string name="settings_title_button_save">再生リストに保存</string>
     <string name="settings_title_button_share">共有</string>
     <string name="settings_title_button_download">ダウンロード</string>
     <string name="settings_title_button_album">アルバムを表示</string>
