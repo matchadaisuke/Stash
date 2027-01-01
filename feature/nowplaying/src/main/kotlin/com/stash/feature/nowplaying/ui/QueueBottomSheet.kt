@@ -490,7 +490,7 @@ fun QueueBottomSheet(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.MoreVert,
-                                        contentDescription = "Track options",
+                                        contentDescription = stringResource(R.string.hc_track_options_01020f),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -565,7 +565,7 @@ fun QueueBottomSheet(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.DragHandle,
-                                    contentDescription = "Drag to reorder",
+                                    contentDescription = stringResource(R.string.hc_drag_to_reorder_ae09f9),
                                     tint = if (isDragging) MaterialTheme.colorScheme.primary
                                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                     modifier = Modifier.size(24.dp),
@@ -678,7 +678,7 @@ private fun QueueHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Queue", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.hc_queue_722ad2), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             if (sourceLabel.isNotBlank()) {
                 Text(
                     "Playing from $sourceLabel",

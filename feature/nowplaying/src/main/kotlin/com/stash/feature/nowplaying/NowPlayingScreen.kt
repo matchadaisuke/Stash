@@ -2,6 +2,8 @@
 
 package com.stash.feature.nowplaying
 
+import com.stash.feature.nowplaying.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.BoundsTransform
@@ -990,7 +992,7 @@ fun NowPlayingScreen(
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { pendingWrongMatchDelete = null }) {
-                    androidx.compose.material3.Text("Cancel")
+                    androidx.compose.material3.Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -1025,7 +1027,7 @@ fun NowPlayingScreen(
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            androidx.compose.material3.Text("Find in FLAC")
+                            androidx.compose.material3.Text(stringResource(R.string.hc_find_in_flac_339ad9))
                         }
                     }
                     androidx.compose.material3.OutlinedButton(
@@ -1035,7 +1037,7 @@ fun NowPlayingScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        androidx.compose.material3.Text("Find a better match")
+                        androidx.compose.material3.Text(stringResource(R.string.hc_find_a_better_match_4a9606))
                     }
                     // Both deletes confirm first (pendingWrongMatchDelete below), as deletes do
                     // elsewhere: "Delete from library" looked exactly like the harmless option
@@ -1050,7 +1052,7 @@ fun NowPlayingScreen(
                             contentColor = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         ),
                     ) {
-                        androidx.compose.material3.Text("Delete from library")
+                        androidx.compose.material3.Text(stringResource(R.string.hc_delete_from_library_75e598))
                     }
                     androidx.compose.material3.Button(
                         onClick = {
@@ -1062,7 +1064,7 @@ fun NowPlayingScreen(
                             containerColor = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         ),
                     ) {
-                        androidx.compose.material3.Text("Delete and block forever")
+                        androidx.compose.material3.Text(stringResource(R.string.hc_delete_and_block_forever_2b44e5))
                     }
                 }
             },
@@ -1070,7 +1072,7 @@ fun NowPlayingScreen(
                 androidx.compose.material3.TextButton(
                     onClick = { showWrongMatchDialog = false },
                 ) {
-                    androidx.compose.material3.Text("Cancel")
+                    androidx.compose.material3.Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -2024,7 +2026,7 @@ private fun TitleLine(
             } else {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = "Open artist",
+                    contentDescription = stringResource(R.string.hc_open_artist_e94b6d),
                     tint = npInk().copy(alpha = 0.6f),
                     modifier = Modifier.size(18.dp),
                 )
@@ -2132,7 +2134,7 @@ private fun AlbumArtSection(
 
         AsyncImage(
             model = artRequest,
-            contentDescription = "Album art",
+            contentDescription = stringResource(R.string.hc_album_art_1e9858),
             contentScale = ContentScale.Crop,
             error = missingArt,
             fallback = missingArt,
@@ -2192,7 +2194,7 @@ private fun AlbumBackSection(
             ArtGlow()
             AsyncImage(
                 model = back.request,
-                contentDescription = "Back cover",
+                contentDescription = stringResource(R.string.hc_back_cover_69cbb8),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
@@ -2298,7 +2300,7 @@ private fun PlaybackControls(
         } else IconButton(onClick = onToggleShuffle) {
             Icon(
                 imageVector = Icons.Default.Shuffle,
-                contentDescription = "Shuffle",
+                contentDescription = stringResource(R.string.hc_shuffle_e8b4b4),
                 tint = if (shuffleEnabled) accentColor else npInk().copy(alpha = 0.6f),
                 modifier = Modifier.size(24.dp),
             )
@@ -2308,7 +2310,7 @@ private fun PlaybackControls(
         IconButton(onClick = onSkipPrevious) {
             Icon(
                 imageVector = Icons.Default.SkipPrevious,
-                contentDescription = "Previous",
+                contentDescription = stringResource(R.string.hc_previous_dd1f77),
                 tint = npInk(),
                 modifier = Modifier.size(36.dp),
             )
@@ -2350,7 +2352,7 @@ private fun PlaybackControls(
         IconButton(onClick = onSkipNext) {
             Icon(
                 imageVector = Icons.Default.SkipNext,
-                contentDescription = "Next",
+                contentDescription = stringResource(R.string.hc_next_10ac3d),
                 tint = npInk(),
                 modifier = Modifier.size(36.dp),
             )
@@ -2359,7 +2361,7 @@ private fun PlaybackControls(
         // Repeat; in a session, React.
         if (onReact != null) {
             IconButton(onClick = onReact) {
-                Icon(Icons.Default.AddReaction, contentDescription = "React", tint = npInk())
+                Icon(Icons.Default.AddReaction, contentDescription = stringResource(R.string.hc_react_50ce2d), tint = npInk())
             }
         } else IconButton(onClick = onCycleRepeatMode) {
             Icon(
@@ -2367,7 +2369,7 @@ private fun PlaybackControls(
                     RepeatMode.ONE -> Icons.Default.RepeatOne
                     else -> Icons.Default.Repeat
                 },
-                contentDescription = "Repeat",
+                contentDescription = stringResource(R.string.hc_repeat_702042),
                 tint = when (repeatMode) {
                     RepeatMode.OFF -> npInk().copy(alpha = 0.6f)
                     else -> accentColor
@@ -2410,7 +2412,7 @@ private fun QualityLine(
         ) {
             Icon(
                 imageVector = Icons.Default.Wifi,
-                contentDescription = "Streaming",
+                contentDescription = stringResource(R.string.hc_streaming_ac21d5),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(12.dp),
             )
@@ -2534,12 +2536,12 @@ private fun CustomSleepTimerDialog(
     val parsedMinutes = minutesText.toIntOrNull()
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom sleep timer") },
+        title = { Text(stringResource(R.string.hc_custom_sleep_timer_3de9f8)) },
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = minutesText,
                 onValueChange = { if (it.all(Char::isDigit)) minutesText = it },
-                label = { Text("Minutes") },
+                label = { Text(stringResource(R.string.hc_minutes_f670ea)) },
                 singleLine = true,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                     keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
@@ -2551,11 +2553,11 @@ private fun CustomSleepTimerDialog(
                 onClick = { parsedMinutes?.let(onConfirm) },
                 enabled = parsedMinutes != null && parsedMinutes > 0,
             ) {
-                Text("Start")
+                Text(stringResource(R.string.hc_start_a6122a))
             }
         },
         dismissButton = {
-            androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") }
+            androidx.compose.material3.TextButton(onClick = onDismiss) { Text(stringResource(R.string.hc_cancel_ea4788)) }
         },
     )
 }
@@ -2831,12 +2833,12 @@ private fun CustomSpeedDialog(
     val valid = parsed != null
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom speed") },
+        title = { Text(stringResource(R.string.hc_custom_speed_ebbe09)) },
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = text,
                 onValueChange = { new -> customSpeedInput(new)?.let { text = it } },
-                label = { Text("Speed (0.1 – 4.0)") },
+                label = { Text(stringResource(R.string.hc_speed_0_1_4_0_b303f3)) },
                 suffix = { Text("x") },
                 singleLine = true,
                 isError = text.isNotEmpty() && !valid,
@@ -2846,9 +2848,9 @@ private fun CustomSpeedDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = { parsed?.let(onConfirm) }, enabled = valid) { Text("Set") }
+            TextButton(onClick = { parsed?.let(onConfirm) }, enabled = valid) { Text(stringResource(R.string.hc_set_5d5b78)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
     )
 }
 

@@ -25,4 +25,24 @@
     <string name="search_section_albums">アルバム</string>
     <string name="search_track_view_album">アルバムを表示</string>
     <string name="search_track_view_artist">アーティストを表示</string>
+    <string name="hc_add_to_playlist_19d35f">再生リストに追加</string>
+    <string name="hc_add_to_queue_ff8e23">キューに追加</string>
+    <string name="hc_back_0557fa">戻る</string>
+    <string name="hc_cancel_ea4788">キャンセル</string>
+    <string name="hc_clear_dc30bc">クリア</string>
+    <string name="hc_clear_search_998338">検索をクリア</string>
+    <string name="hc_close_d3d2e6">閉じる</string>
+    <string name="hc_download_801ab2">ダウンロード</string>
+    <string name="hc_download_all_6e3e4c">すべてダウンロードしますか？</string>
+    <string name="hc_downloaded_a6a043">ダウンロード済み</string>
+    <string name="hc_more_actions_284716">その他の操作</string>
+    <string name="hc_now_playing_37089d">再生中</string>
+    <string name="hc_ok_e0aa02">OK</string>
+    <string name="hc_preview_31fde7">プレビュー</string>
+    <string name="hc_remove_1063e3">削除</string>
+    <string name="hc_retry_6327b4">再試行</string>
+    <string name="hc_search_133484">検索</string>
+    <string name="hc_start_radio_349948">ミックスリストを開始</string>
+    <string name="hc_stop_preview_348b70">プレビューを停止</string>
+    <string name="hc_waiting_to_download_9ff9c0">ダウンロード待ち</string>
 </resources>

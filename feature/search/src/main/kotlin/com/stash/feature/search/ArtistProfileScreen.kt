@@ -1,5 +1,6 @@
 package com.stash.feature.search
 
+import com.stash.feature.search.R
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -295,7 +296,7 @@ fun ArtistProfileScreen(
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.hc_back_0557fa),
                     tint = Color.White,
                 )
             }

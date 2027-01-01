@@ -1,5 +1,7 @@
 package com.stash.feature.library.share
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +32,7 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
     val link = MusicLinks.findUrl(text)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add from a link") },
+        title = { Text(stringResource(R.string.hc_add_from_a_link_ef7d77)) },
         text = {
             Column {
                 Text(
@@ -42,11 +44,11 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    placeholder = { Text("Paste a link") },
+                    placeholder = { Text(stringResource(R.string.hc_paste_a_link_f71178)) },
                     singleLine = true,
                     isError = text.isNotBlank() && link == null,
                     supportingText = if (text.isNotBlank() && link == null) {
-                        { Text("That isn't a supported music link") }
+                        { Text(stringResource(R.string.hc_that_isn_t_a_supported_music_link_c6fd3c)) }
                     } else {
                         null
                     },
@@ -55,8 +57,8 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { link?.let(onOpen) }, enabled = link != null) { Text("Open") }
+            TextButton(onClick = { link?.let(onOpen) }, enabled = link != null) { Text(stringResource(R.string.hc_open_c3bf44)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
     )
 }

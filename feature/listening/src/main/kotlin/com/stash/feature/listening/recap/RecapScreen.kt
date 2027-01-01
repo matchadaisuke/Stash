@@ -1,5 +1,7 @@
 package com.stash.feature.listening.recap
 
+import com.stash.feature.listening.R
+import androidx.compose.ui.res.stringResource
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -218,7 +220,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 private fun EmptyRecap(s: RecapUiState.Empty, onClose: () -> Unit, onRetry: () -> Unit, onOpenSettings: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(28.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = RecapInk.primary) }
+            IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.hc_close_d3d2e6), tint = RecapInk.primary) }
         }
         Spacer(Modifier.weight(1f))
         Text(s.title, style = RecapType.statement, color = RecapInk.primary)
@@ -245,7 +247,7 @@ private fun EmptyRecap(s: RecapUiState.Empty, onClose: () -> Unit, onRetry: () -
 private fun FetchingRecap(s: RecapUiState.Fetching, onClose: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(28.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-            IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, contentDescription = "Close", tint = RecapInk.primary) }
+            IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.hc_close_d3d2e6), tint = RecapInk.primary) }
         }
         Spacer(Modifier.weight(1f))
         Text(s.title, style = RecapType.statement, color = RecapInk.primary)
@@ -392,7 +394,7 @@ private fun Story(s: RecapUiState.Ready, viewModel: RecapViewModel, onClose: () 
                     )
                 }
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Close", tint = RecapInk.primary)
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.hc_close_d3d2e6), tint = RecapInk.primary)
                 }
             }
             // The cards: taps, holds and the swipe down are read here (buttons inside take theirs first).
@@ -655,7 +657,7 @@ private fun BottomActions(
                     Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = RecapBase, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Play your top songs", style = RecapType.name.copy(fontSize = 16.sp), color = RecapBase)
+                        Text(stringResource(R.string.hc_play_your_top_songs_866f1e), style = RecapType.name.copy(fontSize = 16.sp), color = RecapBase)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -1,5 +1,7 @@
 package com.stash.core.ui.selection
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,11 +29,11 @@ fun RemoveDownloadsConfirmDialog(
         text = { Text(removeDownloadsBody(totalBytes)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text("Remove", color = MaterialTheme.colorScheme.error)
+                Text(stringResource(R.string.hc_remove_1063e3), color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.hc_cancel_ea4788)) }
         },
     )
 }

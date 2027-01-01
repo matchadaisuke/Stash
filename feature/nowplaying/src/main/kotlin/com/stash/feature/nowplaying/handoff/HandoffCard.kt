@@ -1,5 +1,7 @@
 package com.stash.feature.nowplaying.handoff
 
+import com.stash.feature.nowplaying.R
+import androidx.compose.ui.res.stringResource
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -94,7 +96,7 @@ fun HandoffCard(modifier: Modifier = Modifier, viewModel: HandoffViewModel = hil
                 ) {
                     Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
                     IconButton(onClick = viewModel::noteShown) {
-                        Icon(Icons.Default.Close, contentDescription = "Close", tint = StashTheme.extendedColors.textTertiary, modifier = Modifier.size(18.dp))
+                        Icon(Icons.Default.Close, contentDescription = stringResource(R.string.hc_close_d3d2e6), tint = StashTheme.extendedColors.textTertiary, modifier = Modifier.size(18.dp))
                     }
                 }
             }
@@ -202,7 +204,7 @@ private fun OfferCard(offer: HandoffOffer, onContinue: () -> Unit, onDismiss: ()
                 colors = IconButtonDefaults.filledIconButtonColors(containerColor = MaterialTheme.colorScheme.primary),
                 modifier = Modifier.size(40.dp),
             ) {
-                Icon(Icons.Default.PlayArrow, contentDescription = "Continue here", tint = MaterialTheme.colorScheme.onPrimary)
+                Icon(Icons.Default.PlayArrow, contentDescription = stringResource(R.string.hc_continue_here_f8bc09), tint = MaterialTheme.colorScheme.onPrimary)
             }
             IconButton(onClick = onDismiss) {
                 Icon(Icons.Default.Close, contentDescription = "Dismiss Continue from ${offer.deviceName}", tint = extended.textTertiary, modifier = Modifier.size(20.dp))

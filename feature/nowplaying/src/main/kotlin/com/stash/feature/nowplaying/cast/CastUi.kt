@@ -379,7 +379,7 @@ private fun SpeakerList(speakers: List<CastDevice>, onPick: (CastDevice) -> Unit
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 12.dp)) {
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             Spacer(Modifier.width(16.dp))
-            Text("Looking for speakers…", style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.hc_looking_for_speakers_b6fa17), style = MaterialTheme.typography.bodyLarge)
         }
         Text(
             text = "Your phone and the speaker need to be on the same Wi-Fi.",

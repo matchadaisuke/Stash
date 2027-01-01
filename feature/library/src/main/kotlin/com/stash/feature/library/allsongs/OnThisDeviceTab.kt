@@ -1,5 +1,7 @@
 package com.stash.feature.library.allsongs
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -87,7 +89,7 @@ fun OnThisDeviceTab(
             TextButton(onClick = { showFolders = true }) {
                 Icon(Icons.Filled.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Folders")
+                Text(stringResource(R.string.hc_folders_60c750))
             }
         }
         if (scanning) {
@@ -118,7 +120,7 @@ fun OnThisDeviceTab(
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    TextButton(onClick = onClearSearch) { Text("Clear search") }
+                    TextButton(onClick = onClearSearch) { Text(stringResource(R.string.hc_clear_search_998338)) }
                 } else {
                     Text(
                         text = if (folders.isEmpty()) "Pick the folders to scan for music" else "No songs found in your folders",

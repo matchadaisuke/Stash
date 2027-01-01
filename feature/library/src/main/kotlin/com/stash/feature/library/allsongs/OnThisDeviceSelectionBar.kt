@@ -1,5 +1,7 @@
 package com.stash.feature.library.allsongs
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
@@ -78,7 +80,7 @@ fun BoxScope.OnThisDeviceSelectionBar(
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Delete ${pluralize(doomed.size, "song")}?") },
-            text = { Text("The files are deleted from your phone. This can't be undone.") },
+            text = { Text(stringResource(R.string.hc_the_files_are_deleted_from_your_phone_th_d58f26)) },
             confirmButton = {
                 TextButton(
                     enabled = doomed.isNotEmpty(),
@@ -87,9 +89,9 @@ fun BoxScope.OnThisDeviceSelectionBar(
                         confirmDelete = false
                         selection.clear()
                     },
-                ) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                ) { Text(stringResource(R.string.hc_delete_f2a6c4), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
         )
     }
 }

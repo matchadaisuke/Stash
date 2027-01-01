@@ -1,5 +1,7 @@
 package com.stash.feature.search
 
+import com.stash.feature.search.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -264,7 +266,7 @@ fun AlbumDiscoveryScreen(
             val count = state.downloadConfirmQueue.size
             AlertDialog(
                 onDismissRequest = vm::onDownloadAllDismissed,
-                title = { Text("Download all?") },
+                title = { Text(stringResource(R.string.hc_download_all_6e3e4c)) },
                 text = {
                     Text(
                         text = if (count == 0) {
@@ -276,14 +278,14 @@ fun AlbumDiscoveryScreen(
                 },
                 confirmButton = {
                     if (count == 0) {
-                        TextButton(onClick = vm::onDownloadAllDismissed) { Text("OK") }
+                        TextButton(onClick = vm::onDownloadAllDismissed) { Text(stringResource(R.string.hc_ok_e0aa02)) }
                     } else {
-                        Button(onClick = vm::onDownloadAllConfirmed) { Text("Download") }
+                        Button(onClick = vm::onDownloadAllConfirmed) { Text(stringResource(R.string.hc_download_801ab2)) }
                     }
                 },
                 dismissButton = {
                     if (count != 0) {
-                        TextButton(onClick = vm::onDownloadAllDismissed) { Text("Cancel") }
+                        TextButton(onClick = vm::onDownloadAllDismissed) { Text(stringResource(R.string.hc_cancel_ea4788)) }
                     }
                 },
             )

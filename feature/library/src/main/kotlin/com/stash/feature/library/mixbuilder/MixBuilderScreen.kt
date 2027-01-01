@@ -184,7 +184,7 @@ fun MixBuilderScreen(
                 IconButton(onClick = { if (!viewModel.back()) onBack() }, modifier = Modifier.offset(x = (-12).dp)) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.hc_back_0557fa),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }
@@ -237,7 +237,7 @@ fun MixBuilderScreen(
                         IconButton(onClick = { renaming = true }, modifier = Modifier.size(36.dp)) {
                             Icon(
                                 imageVector = Icons.Filled.Edit,
-                                contentDescription = "Rename",
+                                contentDescription = stringResource(R.string.hc_rename_904a83),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp),
                             )
@@ -332,7 +332,7 @@ fun MixBuilderScreen(
         StashModalBottomSheet(onDismissRequest = { allGenres = false }, sheetState = sheet) {
             Column(modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
               Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                Text("All genres", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(stringResource(R.string.hc_all_genres_3615ab), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(
                     text = "Pick one or two. A third takes the place of the first.",
                     style = MaterialTheme.typography.bodySmall,
@@ -365,7 +365,7 @@ fun MixBuilderScreen(
                         .fillMaxWidth()
                         .height(52.dp),
                     shape = RoundedCornerShape(26.dp),
-                ) { Text("Done", style = MaterialTheme.typography.titleSmall) }
+                ) { Text(stringResource(R.string.hc_done_f92965), style = MaterialTheme.typography.titleSmall) }
             }
         }
     }
@@ -462,7 +462,7 @@ private fun GenrePane(state: MixBuilderUiState, vm: MixBuilderViewModel, onAll: 
                 .clickable(role = Role.Button, onClick = onAll)
                 .padding(start = 8.dp, top = 8.dp, bottom = 8.dp),
         ) {
-            Text("All genres", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
+            Text(stringResource(R.string.hc_all_genres_3615ab), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
             Icon(Icons.Filled.ChevronRight, null, tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(20.dp))
         }
     }
@@ -974,7 +974,7 @@ private fun ClassicRow(classic: Boolean, onChange: (Boolean) -> Unit) {
             .padding(top = 4.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Classic mix", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
+            Text(stringResource(R.string.hc_classic_mix_c15288), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
             Text(
                 text = "Picks songs the way it always has",
                 style = MaterialTheme.typography.bodyMedium,
@@ -1245,7 +1245,7 @@ private fun AskStashBot(wide: Boolean, onClick: () -> Unit) {
             .heightIn(min = 48.dp)
             .then(if (wide) Modifier else Modifier.width(48.dp))
             .clickable(role = Role.Button, onClick = onClick)
-            .semantics { contentDescription = "Ask Stash Bot" },
+            .semantics { contentDescription = stringResource(R.string.hc_ask_stash_bot_e92930) },
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,

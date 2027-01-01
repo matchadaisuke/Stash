@@ -1,5 +1,7 @@
 package com.stash.feature.nowplaying.ui
 
+import com.stash.feature.nowplaying.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -171,7 +173,7 @@ fun GlowingProgressBar(
                 // A bare Canvas was invisible to TalkBack: name it, read the position, and let
                 // accessibility services seek (setProgress, plus ±10 s actions) when seekable.
                 .semantics {
-                    contentDescription = "Playback position"
+                    contentDescription = stringResource(R.string.hc_playback_position_2412c0)
                     stateDescription = "${formatTime(displayMs)} of ${formatTime(totalMs)}"
                     progressBarRangeInfo = ProgressBarRangeInfo(saidProgress, 0f..1f)
                     if (seekable && totalMs > 0L) {

@@ -1,5 +1,7 @@
 package com.stash.feature.nowplaying.remote
 
+import com.stash.feature.nowplaying.R
+import androidx.compose.ui.res.stringResource
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -249,7 +251,7 @@ private fun RemoteSheet(card: RemoteCard, viewModel: RemoteViewModel, onDismiss:
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconButton(onClick = viewModel::prev, modifier = Modifier.size(56.dp)) {
-                    Icon(Icons.Default.SkipPrevious, contentDescription = "Previous song", modifier = Modifier.size(32.dp))
+                    Icon(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.hc_previous_song_e9205c), modifier = Modifier.size(32.dp))
                 }
                 FilledIconButton(
                     onClick = { viewModel.playPause(card) },
@@ -264,7 +266,7 @@ private fun RemoteSheet(card: RemoteCard, viewModel: RemoteViewModel, onDismiss:
                     )
                 }
                 IconButton(onClick = viewModel::next, modifier = Modifier.size(56.dp)) {
-                    Icon(Icons.Default.SkipNext, contentDescription = "Next song", modifier = Modifier.size(32.dp))
+                    Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.hc_next_song_a63dc3), modifier = Modifier.size(32.dp))
                 }
             }
             card.volume?.let { VolumeBar(it, card.deviceName, onVolume = viewModel::volume) }

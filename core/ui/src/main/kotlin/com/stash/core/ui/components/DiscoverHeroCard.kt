@@ -1,5 +1,7 @@
 package com.stash.core.ui.components
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -170,7 +172,7 @@ fun DiscoverHeroCard(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Add,
-                            contentDescription = "Create a mix",
+                            contentDescription = stringResource(R.string.hc_create_a_mix_496b4a),
                             tint = Color.White.copy(alpha = 0.85f),
                             modifier = Modifier.size(18.dp),
                         )

@@ -1,5 +1,6 @@
 package com.stash.feature.library
 
+import com.stash.feature.library.R
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.material.icons.filled.DragHandle
@@ -404,7 +405,7 @@ fun PlaylistDetailScreen(
                                 color = extendedColors.textTertiary,
                                 modifier = Modifier.weight(1f),
                             )
-                            TextButton(onClick = { viewModel.stopEditOrder() }) { Text("Done") }
+                            TextButton(onClick = { viewModel.stopEditOrder() }) { Text(stringResource(R.string.hc_done_f92965)) }
                         }
                     }
                 } else if (!savedAlbum && !selection.isActive && state.searchQuery.isEmpty() && state.tracks.size >= 2) {
@@ -429,7 +430,7 @@ fun PlaylistDetailScreen(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             }
-                            TextButton(onClick = { selection.clear(); viewModel.startEditOrder() }) { Text("Edit order") }
+                            TextButton(onClick = { selection.clear(); viewModel.startEditOrder() }) { Text(stringResource(R.string.hc_edit_order_9cf04e)) }
                         }
                     }
                 }
@@ -906,7 +907,7 @@ fun PlaylistDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { trackToDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { trackToDelete = null }) { Text(stringResource(R.string.hc_cancel_ea4788)) }
             },
         )
     }
@@ -978,7 +979,7 @@ fun PlaylistDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBatchDelete = false }) { Text("Cancel") }
+                TextButton(onClick = { showBatchDelete = false }) { Text(stringResource(R.string.hc_cancel_ea4788)) }
             },
         )
     }
@@ -988,11 +989,11 @@ fun PlaylistDetailScreen(
         AlertDialog(
             onDismissRequest = { confirmResetOrder = false },
             title = { Text("$label?") },
-            text = { Text("Your order for this playlist is replaced. Songs keep downloading and playing as before.") },
+            text = { Text(stringResource(R.string.hc_your_order_for_this_playlist_is_replaced_3c270d)) },
             confirmButton = {
-                TextButton(onClick = { confirmResetOrder = false; viewModel.resetOrder() }) { Text("Replace") }
+                TextButton(onClick = { confirmResetOrder = false; viewModel.resetOrder() }) { Text(stringResource(R.string.hc_replace_0ebe6d)) }
             },
-            dismissButton = { TextButton(onClick = { confirmResetOrder = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmResetOrder = false }) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
         )
     }
 
@@ -1112,7 +1113,7 @@ private fun PlaylistHeader(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.hc_back_0557fa),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
@@ -1250,7 +1251,7 @@ private fun PlaylistHeader(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Search,
-                        contentDescription = "Filter tracks",
+                        contentDescription = stringResource(R.string.hc_filter_tracks_864796),
                         tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
@@ -1266,7 +1267,7 @@ private fun PlaylistHeader(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Share,
-                        contentDescription = "Share mix",
+                        contentDescription = stringResource(R.string.hc_share_mix_925b8a),
                         tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
@@ -1283,7 +1284,7 @@ private fun PlaylistHeader(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Image,
-                            contentDescription = "Set cover image",
+                            contentDescription = stringResource(R.string.hc_set_cover_image_0a94bb),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
                     }
@@ -1367,6 +1368,6 @@ private fun DownloadButton(
     }
     if (state.stalled) {
         Spacer(Modifier.width(8.dp))
-        TextButton(onClick = onTurnOff) { Text("Turn off", style = MaterialTheme.typography.labelLarge) }
+        TextButton(onClick = onTurnOff) { Text(stringResource(R.string.hc_turn_off_8e61d9), style = MaterialTheme.typography.labelLarge) }
     }
 }

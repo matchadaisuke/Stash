@@ -1,5 +1,7 @@
 package com.stash.feature.library.share
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import android.text.format.DateUtils
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -73,7 +75,7 @@ fun SharedMixScreen(
         is SharedMixUiState.Error -> {
             BareScreen(onBack) {
                 Text(st.message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                if (st.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text("Retry") } }
+                if (st.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text(stringResource(R.string.hc_retry_6327b4)) } }
             }
             return
         }
@@ -128,7 +130,7 @@ fun SharedMixScreen(
                     ) {
                         Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Play")
+                        Text(stringResource(R.string.hc_play_de3c73))
                     }
                     when {
                         s.isOwnMix -> Text(
@@ -146,7 +148,7 @@ fun SharedMixScreen(
                         ) {
                             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Following")
+                            Text(stringResource(R.string.hc_following_6f796b))
                         }
                         else -> {
                             OutlinedButton(
@@ -155,13 +157,13 @@ fun SharedMixScreen(
                                 modifier = Modifier.weight(1f),
                                 contentPadding = PaddingValues(vertical = 12.dp),
                                 shape = RoundedCornerShape(12.dp),
-                            ) { Text("Follow") }
+                            ) { Text(stringResource(R.string.hc_follow_3903aa)) }
                             IconButton(
                                 onClick = { viewModel.saveCopy(onJoinedPlaylist) },
                                 enabled = !s.busy,
                                 modifier = Modifier.size(48.dp).background(glass, RoundedCornerShape(12.dp)),
                             ) {
-                                Icon(Icons.Default.LibraryAdd, contentDescription = "Save a copy", tint = MaterialTheme.colorScheme.onSurface)
+                                Icon(Icons.Default.LibraryAdd, contentDescription = stringResource(R.string.hc_save_a_copy_eff1e9), tint = MaterialTheme.colorScheme.onSurface)
                             }
                         }
                     }

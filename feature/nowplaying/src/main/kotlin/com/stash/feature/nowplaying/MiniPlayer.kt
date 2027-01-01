@@ -1,5 +1,7 @@
 package com.stash.feature.nowplaying
 
+import com.stash.feature.nowplaying.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -282,7 +284,7 @@ fun MiniPlayer(
                             }
                             AsyncImage(
                                 model = artRequest,
-                                contentDescription = "Album art",
+                                contentDescription = stringResource(R.string.hc_album_art_1e9858),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .size(MiniArtSize)
@@ -426,7 +428,7 @@ fun MiniPlayer(
                         MiniIconButton(onClick = onOpenQueue) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Filled.QueueMusic,
-                                contentDescription = "Up next",
+                                contentDescription = stringResource(R.string.hc_up_next_06ae79),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp),
                             )
@@ -507,7 +509,7 @@ fun MiniPlayer(
                         MiniIconButton(onClick = viewModel::onSkipNext) {
                             Icon(
                                 imageVector = Icons.Default.SkipNext,
-                                contentDescription = "Next",
+                                contentDescription = stringResource(R.string.hc_next_10ac3d),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(22.dp),
                             )

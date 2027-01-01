@@ -1,5 +1,7 @@
 package com.stash.core.ui.components
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -207,7 +209,7 @@ fun DetailTrackRow(
             IconButton(onClick = onMoreClick, modifier = Modifier.size(32.dp)) {
                 Icon(
                     imageVector = Icons.Default.MoreVert,
-                    contentDescription = "More options",
+                    contentDescription = stringResource(R.string.hc_more_options_4dab36),
                     tint = extendedColors.textTertiary,
                     modifier = Modifier.size(18.dp),
                 )

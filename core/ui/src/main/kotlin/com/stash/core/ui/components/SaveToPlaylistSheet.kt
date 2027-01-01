@@ -1,5 +1,7 @@
 package com.stash.core.ui.components
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -252,7 +254,7 @@ fun PlaylistNameDialog(
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = if (it.text.length > PLAYLIST_NAME_MAX) it.copy(text = it.text.take(PLAYLIST_NAME_MAX)) else it },
-                label = { Text("Playlist name") },
+                label = { Text(stringResource(R.string.hc_playlist_name_feb4a6)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { confirm() }),
@@ -266,7 +268,7 @@ fun PlaylistNameDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(stringResource(R.string.hc_cancel_ea4788))
             }
         },
     )

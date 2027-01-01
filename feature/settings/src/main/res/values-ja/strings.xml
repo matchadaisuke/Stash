@@ -1934,4 +1934,7 @@
     <string name="tidal_app_open_info">アプリ情報を開く</string>
     <string name="tidal_app_cd_done">完了</string>
     <string name="tidal_app_cd_todo">まだ完了していません</string>
+    <string name="hc_owner_server_override_origin_03a10e">所有者サーバーの上書き（オリジン）</string>
+    <string name="hc_soundcloud_88b992">SoundCloud</string>
+    <string name="hc_stands_in_for_the_signed_config_s_tidal__f2aded">署名済み設定のTidalサーバーの代わりに使います。空欄で解除します。</string>
 </resources>

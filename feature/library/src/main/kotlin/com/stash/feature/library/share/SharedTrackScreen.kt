@@ -1,5 +1,7 @@
 package com.stash.feature.library.share
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,7 +60,7 @@ fun SharedTrackScreen(onBack: () -> Unit, viewModel: SharedTrackViewModel = hilt
         is SharedTrackUiState.Error -> {
             BareScreen(onBack) {
                 Text(s.message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                if (s.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text("Retry") } }
+                if (s.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text(stringResource(R.string.hc_retry_6327b4)) } }
             }
             return
         }
@@ -115,7 +117,7 @@ fun SharedTrackScreen(onBack: () -> Unit, viewModel: SharedTrackViewModel = hilt
                 ) {
                     Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Play")
+                    Text(stringResource(R.string.hc_play_de3c73))
                 }
                 OutlinedButton(
                     onClick = { viewModel.like() },
@@ -141,7 +143,7 @@ fun SharedTrackScreen(onBack: () -> Unit, viewModel: SharedTrackViewModel = hilt
 @Composable
 internal fun BareScreen(onBack: () -> Unit, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.hc_back_0557fa)) }
         Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) { content() }
         }

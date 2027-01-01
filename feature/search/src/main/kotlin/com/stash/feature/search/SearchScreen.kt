@@ -1,5 +1,6 @@
 package com.stash.feature.search
 
+import com.stash.feature.search.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.Surface
 import androidx.compose.material.icons.filled.Link
@@ -377,7 +378,7 @@ private fun SearchBar(
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,
-                contentDescription = "Search",
+                contentDescription = stringResource(R.string.hc_search_133484),
                 tint = MaterialTheme.colorScheme.primary,
             )
         },
@@ -390,7 +391,7 @@ private fun SearchBar(
                 IconButton(onClick = onClear) {
                     Icon(
                         imageVector = Icons.Default.Clear,
-                        contentDescription = "Clear search",
+                        contentDescription = stringResource(R.string.hc_clear_search_998338),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -451,7 +452,7 @@ private fun RecentSearches(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onClearAll) { Text("Clear") }
+                TextButton(onClick = onClearAll) { Text(stringResource(R.string.hc_clear_dc30bc)) }
             }
         }
         // By identity: two songs called "Intro" are two rows now, so the title alone would collide.
@@ -489,7 +490,7 @@ private fun RecentSearches(
                 IconButton(onClick = { onRemove(entry) }) {
                     Icon(
                         imageVector = Icons.Default.Clear,
-                        contentDescription = "Remove",
+                        contentDescription = stringResource(R.string.hc_remove_1063e3),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -838,12 +839,12 @@ private fun TopResultCard(
                     )
                     isPreviewPlaying -> Icon(
                         imageVector = Icons.Default.Stop,
-                        contentDescription = "Stop preview",
+                        contentDescription = stringResource(R.string.hc_stop_preview_348b70),
                         tint = MaterialTheme.colorScheme.primary,
                     )
                     else -> Icon(
                         imageVector = Icons.Default.PlayArrow,
-                        contentDescription = "Preview",
+                        contentDescription = stringResource(R.string.hc_preview_31fde7),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
@@ -858,7 +859,7 @@ private fun TopResultCard(
                     isDownloaded -> {
                         Icon(
                             imageVector = Icons.Default.CheckCircle,
-                            contentDescription = "Downloaded",
+                            contentDescription = stringResource(R.string.hc_downloaded_a6a043),
                             modifier = Modifier.size(24.dp),
                             tint = extendedColors.success,
                         )
@@ -874,7 +875,7 @@ private fun TopResultCard(
                         IconButton(onClick = onDownload) {
                             Icon(
                                 imageVector = Icons.Default.Download,
-                                contentDescription = "Download",
+                                contentDescription = stringResource(R.string.hc_download_801ab2),
                                 modifier = Modifier.size(24.dp),
                                 tint = MaterialTheme.colorScheme.onSurface,
                             )
@@ -952,7 +953,7 @@ private fun ErrorMessage(message: String, onRetry: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = onRetry) {
-                Text("Retry")
+                Text(stringResource(R.string.hc_retry_6327b4))
             }
         }
     }

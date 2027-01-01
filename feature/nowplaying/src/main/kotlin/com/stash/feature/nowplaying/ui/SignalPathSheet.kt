@@ -229,7 +229,7 @@ fun SignalPathSheet(
             if (onOpenSettings != null && v.quality == SignalQuality.RESAMPLED) {
                 Spacer(modifier = Modifier.height(8.dp))
                 TextButton(onClick = onOpenSettings, modifier = Modifier.align(Alignment.End)) {
-                    Text("Hi-Res output settings")
+                    Text(stringResource(R.string.hc_hi_res_output_settings_b519ef))
                 }
             }
         }

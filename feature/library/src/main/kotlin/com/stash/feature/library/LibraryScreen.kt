@@ -1,5 +1,6 @@
 package com.stash.feature.library
 
+import com.stash.feature.library.R
 import android.net.Uri
 import kotlin.math.absoluteValue
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -380,9 +381,9 @@ fun LibraryScreen(
                 confirmButton = {
                     TextButton(onClick = {
                         viewModel.downloadSelected(ids); selection.clear(); confirmDownloadIds = null
-                    }) { Text("Download") }
+                    }) { Text(stringResource(R.string.hc_download_801ab2)) }
                 },
-                dismissButton = { TextButton(onClick = { confirmDownloadIds = null }) { Text("Cancel") } },
+                dismissButton = { TextButton(onClick = { confirmDownloadIds = null }) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
             )
         }
         confirmRemoveDownloads?.let { tracks ->
@@ -534,7 +535,7 @@ fun LibraryScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBatchDelete = false }) { Text("Cancel") }
+                TextButton(onClick = { showBatchDelete = false }) { Text(stringResource(R.string.hc_cancel_ea4788)) }
             },
         )
     }
@@ -556,7 +557,7 @@ fun LibraryScreen(
         }
         AlertDialog(
             onDismissRequest = { showFlacConfirm = false },
-            title = { Text("Upgrade to FLAC?") },
+            title = { Text(stringResource(R.string.hc_upgrade_to_flac_6e5742)) },
             text = {
                 Column {
                     Text(
@@ -588,10 +589,10 @@ fun LibraryScreen(
                         showFlacConfirm = false
                         selection.clear()
                     },
-                ) { Text("Upgrade") }
+                ) { Text(stringResource(R.string.hc_upgrade_f68358)) }
             },
             dismissButton = {
-                TextButton(onClick = { showFlacConfirm = false }) { Text("Cancel") }
+                TextButton(onClick = { showFlacConfirm = false }) { Text(stringResource(R.string.hc_cancel_ea4788)) }
             },
         )
     }
@@ -764,7 +765,7 @@ private fun LibraryContent(
                 ) {
                     Icon(
                         Icons.Filled.Save,
-                        contentDescription = "On this device",
+                        contentDescription = stringResource(R.string.hc_on_this_device_d2f609),
                         tint = if (deviceTabActive) {
                             chrome.accent
                         } else {
@@ -796,7 +797,7 @@ private fun LibraryContent(
                 var newPlaylist by rememberSaveable { mutableStateOf(false) }
                 var pasteLink by remember { mutableStateOf(false) }
                 IconButton(onClick = { addMenu = true }) {
-                    Icon(Icons.Filled.Add, contentDescription = "Add music")
+                    Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.hc_add_music_1c0b3e))
                 }
                 DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
                     DropdownMenuItem(
@@ -805,12 +806,12 @@ private fun LibraryContent(
                         onClick = { addMenu = false; newPlaylist = true },
                     )
                     DropdownMenuItem(
-                        text = { Text("Add from a link") },
+                        text = { Text(stringResource(R.string.hc_add_from_a_link_ef7d77)) },
                         leadingIcon = { Icon(Icons.Filled.Link, contentDescription = null) },
                         onClick = { addMenu = false; pasteLink = true },
                     )
                     DropdownMenuItem(
-                        text = { Text("Import audio files") },
+                        text = { Text(stringResource(R.string.hc_import_audio_files_2cb596)) },
                         leadingIcon = { Icon(Icons.Filled.AudioFile, contentDescription = null) },
                         onClick = { addMenu = false; importPicker.launch(arrayOf("audio/*")) },
                     )
@@ -839,10 +840,10 @@ private fun LibraryContent(
                 if (searchOpen) onSearchQueryChanged("")
                 searchOpen = !searchOpen
             }) {
-                Icon(Icons.Filled.Search, contentDescription = "Search library")
+                Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.hc_search_library_72d0f5))
             }
             IconButton(onClick = { sortFilterOpen = true }) {
-                Icon(Icons.Filled.Tune, contentDescription = "Sort and filter")
+                Icon(Icons.Filled.Tune, contentDescription = stringResource(R.string.hc_sort_and_filter_e30338))
             }
         }
 
@@ -1102,7 +1103,7 @@ private fun ActiveFilterChip(label: String, onClear: () -> Unit) {
         trailingIcon = {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = "Clear filter",
+                contentDescription = stringResource(R.string.hc_clear_filter_f53b6f),
                 modifier = Modifier.size(18.dp),
             )
         },
@@ -1352,7 +1353,7 @@ private fun LikedTab(
             },
             dismissButton = {
                 TextButton(onClick = { trackToDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -1389,7 +1390,7 @@ private fun GlassSearchBar(
             leadingIcon = {
                 Icon(
                     imageVector = Icons.Default.Search,
-                    contentDescription = "Search",
+                    contentDescription = stringResource(R.string.hc_search_133484),
                     tint = extendedColors.textTertiary,
                 )
             },
@@ -1398,7 +1399,7 @@ private fun GlassSearchBar(
                     IconButton(onClick = { onQueryChange("") }) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Clear search",
+                            contentDescription = stringResource(R.string.hc_clear_search_998338),
                             tint = extendedColors.textTertiary,
                         )
                     }
@@ -1453,7 +1454,7 @@ private fun LocalImportStrip(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     androidx.compose.material3.TextButton(onClick = onCancel) {
-                        Text("Cancel")
+                        Text(stringResource(R.string.hc_cancel_ea4788))
                     }
                 }
                 androidx.compose.material3.LinearProgressIndicator(
@@ -1485,7 +1486,7 @@ private fun LocalImportStrip(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 androidx.compose.material3.TextButton(onClick = onDismiss) {
-                    Text("Dismiss")
+                    Text(stringResource(R.string.hc_dismiss_c8a59e))
                 }
             }
         }
@@ -1511,7 +1512,7 @@ private fun LocalImportStrip(
                     )
                 }
                 androidx.compose.material3.TextButton(onClick = onDismiss) {
-                    Text("Dismiss")
+                    Text(stringResource(R.string.hc_dismiss_c8a59e))
                 }
             }
         }
@@ -1661,7 +1662,7 @@ private fun PlaylistsGrid(
                         if (playlist.pinned) {
                             Icon(
                                 imageVector = Icons.Default.PushPin,
-                                contentDescription = "Pinned",
+                                contentDescription = stringResource(R.string.hc_pinned_3c5e89),
                                 tint = Color.White,
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
@@ -1694,7 +1695,7 @@ private fun PlaylistsGrid(
                                 if (playlist.pinned) {
                                     Icon(
                                         imageVector = Icons.Default.PushPin,
-                                        contentDescription = "Pinned",
+                                        contentDescription = stringResource(R.string.hc_pinned_3c5e89),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier
                                             .padding(start = 4.dp)
@@ -1951,12 +1952,12 @@ private fun PlaylistsGrid(
                         playlistToRemove = null
                     },
                 ) {
-                    Text("Remove", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.hc_remove_1063e3), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { playlistToRemove = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -2044,7 +2045,7 @@ private fun PlaylistsGrid(
             },
             dismissButton = {
                 TextButton(onClick = { playlistToDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -2322,7 +2323,7 @@ private fun TracksTab(
             },
             dismissButton = {
                 TextButton(onClick = { trackToDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -2583,12 +2584,12 @@ private fun ArtistsGrid(
                         artistToDelete = null
                     },
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.hc_delete_f2a6c4), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { artistToDelete = null }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.hc_cancel_ea4788))
                 }
             },
         )
@@ -2804,16 +2805,16 @@ private fun AlbumsGrid(
         AlertDialog(
             onDismissRequest = { albumToRemove = null },
             title = { Text("Remove \"${album.name}\"?") },
-            text = { Text("The album leaves your library. Its songs stay, and downloaded ones stay on your phone.") },
+            text = { Text(stringResource(R.string.hc_the_album_leaves_your_library_its_songs__9d5fb2)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         onRemoveAlbum(album)
                         albumToRemove = null
                     },
-                ) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                ) { Text(stringResource(R.string.hc_remove_1063e3), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { albumToRemove = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { albumToRemove = null }) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
         )
     }
 }
@@ -3121,7 +3122,7 @@ private fun EmptyTabMessage(message: String, onClear: (() -> Unit)? = null) {
             )
             // Emptied by the user's own search/filter (see noMatchMessage): one tap undoes it.
             if (onClear != null) {
-                TextButton(onClick = onClear) { Text("Show everything") }
+                TextButton(onClick = onClear) { Text(stringResource(R.string.hc_show_everything_8bca92)) }
             }
         }
     }
@@ -3231,12 +3232,12 @@ private fun MadePlaylistCard(playlist: Playlist, onClick: () -> Unit, onLongClic
         Column(modifier = Modifier.align(Alignment.BottomStart).padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(text = playlist.name, style = MaterialTheme.typography.bodyMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(imageVector = StashBot.Glyph, contentDescription = "Stash Bot", tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(16.dp))
+                Icon(imageVector = StashBot.Glyph, contentDescription = stringResource(R.string.hc_stash_bot_3574d5), tint = Color.White.copy(alpha = 0.9f), modifier = Modifier.size(16.dp))
                 Text(text = pluralize(playlist.trackCount, "track"), style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.8f))
             }
         }
         if (playlist.pinned) {
-            Icon(imageVector = Icons.Default.PushPin, contentDescription = "Pinned", tint = Color.White, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).size(16.dp))
+            Icon(imageVector = Icons.Default.PushPin, contentDescription = stringResource(R.string.hc_pinned_3c5e89), tint = Color.White, modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).size(16.dp))
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.stash.feature.settings
 
+import com.stash.feature.settings.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -116,9 +118,9 @@ internal fun TidalWireDebugRows(viewModel: TidalWireDebugViewModel = hiltViewMod
             value = origin,
             onValueChange = { origin = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Owner server override (origin)") },
+            label = { Text(stringResource(R.string.hc_owner_server_override_origin_03a10e)) },
             placeholder = { Text("http://127.0.0.1:8797") },
-            supportingText = { Text("Stands in for the signed config's Tidal server. Blank clears it.") },
+            supportingText = { Text(stringResource(R.string.hc_stands_in_for_the_signed_config_s_tidal__f2aded)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = {

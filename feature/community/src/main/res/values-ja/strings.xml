@@ -165,4 +165,10 @@
     <string name="autolive_from">開始</string>
     <string name="autolive_to">終了</string>
     <string name="autolive_hours_hint">この端末の時計で、09:00や17:30のような24時間表記です。終了が開始より前の場合、深夜をまたぎます。</string>
+    <string name="hc_cancel_ea4788">キャンセル</string>
+    <string name="hc_ok_e0aa02">OK</string>
+    <string name="hc_post_to_community_35b21e">コミュニティに投稿</string>
+    <string name="hc_see_my_posts_4d1764">自分の投稿を見る</string>
+    <string name="hc_show_my_name_as_f1bfa8">表示名</string>
+    <string name="hc_what_are_you_digging_06127a">今のお気に入りは？</string>
 </resources>

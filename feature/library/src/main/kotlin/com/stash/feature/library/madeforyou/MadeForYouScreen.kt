@@ -1,5 +1,7 @@
 package com.stash.feature.library.madeforyou
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -344,12 +346,12 @@ private fun Offer(state: MadeForYouUiState, vm: MadeForYouViewModel) {
         val body = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp)
         if (state.offer == OfferWhy.Gate) {
             BotKick("Stash Bot · for supporters")
-            Text("Playlists made from how you listen", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+            Text(stringResource(R.string.hc_playlists_made_from_how_you_listen_d2411c), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             Text(
                 "Say what you want to hear, or let it choose. Stash Bot reads your likes, plays, skips and playlists, builds from them, and finds new songs that fit.",
                 style = body, color = paper(0.9f), modifier = Modifier.padding(top = 16.dp),
             )
-            Text("Supporters get about 40 playlists a month.", style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = Paper, modifier = Modifier.padding(top = 14.dp))
+            Text(stringResource(R.string.hc_supporters_get_about_40_playlists_a_mont_ea25d0), style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = Paper, modifier = Modifier.padding(top = 14.dp))
         } else {
             // Round 5 of the mockups (2026-12-09): what a listener who is not a supporter sees once the week's are used.
             Fan(state.read?.covers.orEmpty().take(3))
@@ -364,8 +366,8 @@ private fun Offer(state: MadeForYouUiState, vm: MadeForYouViewModel) {
             )
             Box(Modifier.padding(top = 26.dp, bottom = 22.dp).fillMaxWidth().height(1.dp).background(paper(0.14f)))
             Kick("Supporting Stash")
-            Text("About 40 playlists a month", style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 27.sp), color = Paper, modifier = Modifier.padding(top = 10.dp))
-            Text("Made by Claude Opus 5.5, which reads more into what you play.", style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 23.sp), color = paper(0.8f), modifier = Modifier.padding(top = 8.dp))
+            Text(stringResource(R.string.hc_about_40_playlists_a_month_b3557f), style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, fontSize = 21.sp, lineHeight = 27.sp), color = Paper, modifier = Modifier.padding(top = 10.dp))
+            Text(stringResource(R.string.hc_made_by_claude_opus_5_5_which_reads_more_27d076), style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 23.sp), color = paper(0.8f), modifier = Modifier.padding(top = 8.dp))
         }
         Spacer(Modifier.height(28.dp))
         if (claim == null) {
@@ -415,7 +417,7 @@ internal fun TurnOnStashBot(busy: Boolean, onTurnOn: () -> Unit, onNotNow: () ->
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(start = 24.dp, end = 24.dp, top = 76.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             BotKick("Stash Bot is off")
-            Text("Turn on Stash Bot?", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+            Text(stringResource(R.string.hc_turn_on_stash_bot_d89943), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             Text(
                 "It makes playlists from how you listen. Each time you ask for one, or change one, Stash sends this to Claude, Anthropic's AI:",
                 style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp), color = paper(0.9f), modifier = Modifier.padding(top = 16.dp),
@@ -457,16 +459,16 @@ private fun Ask(state: MadeForYouUiState, vm: MadeForYouViewModel) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, top = 76.dp)) {
             // A free playlist is not Opus's, so nothing on a free listener's screens says it is.
             BotKick(if (state.free) "Stash Bot" else "Stash Bot · Claude Opus 5.5")
-            Text("What do you want to hear?", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+            Text(stringResource(R.string.hc_what_do_you_want_to_hear_7b9d6f), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             val style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium)
             BasicTextField(
                 value = state.ask, onValueChange = vm::setAsk, textStyle = style.copy(color = Paper), cursorBrush = SolidColor(Paper),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { vm.make() }),
-                modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 64.dp).semantics { contentDescription = "Say what you want to hear" },
+                modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 64.dp).semantics { contentDescription = stringResource(R.string.hc_say_what_you_want_to_hear_0cb90d) },
                 decorationBox = { inner ->
                     Box {
-                        if (state.ask.isEmpty()) Text("Say it in your own words", style = style, color = paper(0.5f))
+                        if (state.ask.isEmpty()) Text(stringResource(R.string.hc_say_it_in_your_own_words_359522), style = style, color = paper(0.5f))
                         inner()
                     }
                 },
@@ -548,8 +550,8 @@ private fun Surprise(covers: List<String>, enabled: Boolean, onClick: () -> Unit
             Sleeve(covers.getOrNull(0), 52.dp, Modifier.offset(x = 16.dp, y = 2.dp), corner = 6.dp)
         }
         Column(Modifier.padding(start = 16.dp)) {
-            Text("Surprise me", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 19.sp), color = Paper)
-            Text("It reads what you play, like and skip, then decides.", style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = Soft)
+            Text(stringResource(R.string.hc_surprise_me_fdc2ec), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 19.sp), color = Paper)
+            Text(stringResource(R.string.hc_it_reads_what_you_play_like_and_skip_the_578a63), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = Soft)
         }
     }
 }
@@ -815,7 +817,7 @@ private fun Making(state: MadeForYouUiState, onOpen: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = Paper, modifier = Modifier.size(18.dp))
-                            Text("Latest", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper)
+                            Text(stringResource(R.string.hc_latest_cd118d), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper)
                         }
                     }
                 }
@@ -836,7 +838,7 @@ private fun Making(state: MadeForYouUiState, onOpen: () -> Unit) {
                     Box(
                         Modifier.height(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClickLabel = "Show the waiting thoughts now") { pacer.showNow(feed); follow = true }.padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Text("Show now", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper) }
+                    ) { Text(stringResource(R.string.hc_show_now_3d9489), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper) }
                 }
             }
 
@@ -981,11 +983,11 @@ private fun Playlist(state: MadeForYouUiState, vm: MadeForYouViewModel, onOpenHo
                 // A saved playlist opens with Stash Bot off; one quiet row says what a change needs.
                 Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(32.dp)).background(Color(0xFF26262E)).padding(start = 20.dp, end = 10.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Want it longer, or slower?", style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Paper)
-                        Text("Turn on Stash Bot to ask for changes.", style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Soft)
+                        Text(stringResource(R.string.hc_want_it_longer_or_slower_a7d5aa), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Paper)
+                        Text(stringResource(R.string.hc_turn_on_stash_bot_to_ask_for_changes_668a93), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Soft)
                     }
                     Box(Modifier.padding(start = 12.dp).height(44.dp).clip(RoundedCornerShape(22.dp)).background(Paper).clickable(role = Role.Button, onClick = vm::askToTurnOn).padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
-                        Text("Turn on", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), color = Ink)
+                        Text(stringResource(R.string.hc_turn_on_d154a5), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), color = Ink)
                     }
                 }
                 return@Column
@@ -1003,7 +1005,7 @@ private fun Playlist(state: MadeForYouUiState, vm: MadeForYouViewModel, onOpenHo
                     value = state.draft, onValueChange = vm::setDraft, singleLine = true, enabled = !state.changing, textStyle = style.copy(color = Paper), cursorBrush = SolidColor(Paper),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { vm.change(state.draft) }),
-                    modifier = Modifier.weight(1f).semantics { contentDescription = "Ask Stash Bot for a change" },
+                    modifier = Modifier.weight(1f).semantics { contentDescription = stringResource(R.string.hc_ask_stash_bot_for_a_change_1fcbb5) },
                     decorationBox = { inner ->
                         Box {
                             if (state.draft.isEmpty()) Text(if (state.changing) "Changing it…" else "Ask Stash Bot for a change", style = style, color = paper(0.62f))
@@ -1013,7 +1015,7 @@ private fun Playlist(state: MadeForYouUiState, vm: MadeForYouViewModel, onOpenHo
                 )
                 Box(
                     Modifier.size(44.dp).clip(CircleShape).background(Paper).clickable(enabled = !state.changing && state.draft.isNotBlank(), role = Role.Button) { vm.change(state.draft) }
-                        .semantics { contentDescription = "Send" },
+                        .semantics { contentDescription = stringResource(R.string.hc_send_94966d) },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (state.changing) CircularProgressIndicator(Modifier.size(18.dp), color = Ink, strokeWidth = 2.dp)
@@ -1050,20 +1052,20 @@ private fun Head(state: MadeForYouUiState, version: Version, vm: MadeForYouViewM
         Row(Modifier.padding(top = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             Ghost(if (state.saved) Icons.Filled.Check else Icons.Filled.Add, if (state.saved) "Saved" else "Save", filled = state.saved, busy = state.saving, onClick = vm::keep)
             Box(
-                Modifier.shadow(18.dp, CircleShape).size(72.dp).clip(CircleShape).background(Paper).clickable(role = Role.Button) { vm.play() }.semantics { contentDescription = "Play" },
+                Modifier.shadow(18.dp, CircleShape).size(72.dp).clip(CircleShape).background(Paper).clickable(role = Role.Button) { vm.play() }.semantics { contentDescription = stringResource(R.string.hc_play_de3c73) },
                 contentAlignment = Alignment.Center,
             ) { Icon(Icons.Filled.PlayArrow, contentDescription = null, tint = Ink, modifier = Modifier.size(36.dp)) }
             Ghost(Icons.Filled.Shuffle, "Shuffle", filled = false, busy = false) { vm.play(shuffled = true) }
         }
         Row(Modifier.padding(top = 14.dp).heightIn(min = 22.dp), verticalAlignment = Alignment.CenterVertically) {
             if (state.saved) {
-                Text("On Home and in your Library. ", style = MaterialTheme.typography.bodySmall, color = Soft)
+                Text(stringResource(R.string.hc_on_home_and_in_your_library_cb2468), style = MaterialTheme.typography.bodySmall, color = Soft)
                 Text(
                     "Show me", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = Paper,
                     modifier = Modifier.clickable(role = Role.Button, onClick = onOpenHome).padding(vertical = 12.dp),
                 )
             } else if (state.saving) {
-                Text("Saving to your Library", style = MaterialTheme.typography.bodySmall, color = Soft)
+                Text(stringResource(R.string.hc_saving_to_your_library_0d1641), style = MaterialTheme.typography.bodySmall, color = Soft)
             }
         }
         if (version.did.isNotBlank()) {

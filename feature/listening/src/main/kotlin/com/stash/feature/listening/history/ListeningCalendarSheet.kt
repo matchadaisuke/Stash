@@ -1,5 +1,7 @@
 package com.stash.feature.listening.history
 
+import com.stash.feature.listening.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -91,7 +93,7 @@ internal fun ListeningCalendarSheet(
                 IconButton(
                     onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } },
                     enabled = pager.currentPage > 0,
-                ) { Icon(Icons.Rounded.ChevronLeft, contentDescription = "Previous month") }
+                ) { Icon(Icons.Rounded.ChevronLeft, contentDescription = stringResource(R.string.hc_previous_month_31092a)) }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = month.format(DateTimeFormatter.ofPattern("LLLL yyyy", locale)),
@@ -107,7 +109,7 @@ internal fun ListeningCalendarSheet(
                 IconButton(
                     onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } },
                     enabled = pager.currentPage < months.lastIndex,
-                ) { Icon(Icons.Rounded.ChevronRight, contentDescription = "Next month") }
+                ) { Icon(Icons.Rounded.ChevronRight, contentDescription = stringResource(R.string.hc_next_month_d0b3a5)) }
             }
             Spacer(Modifier.height(12.dp))
             val firstDow = WeekFields.of(locale).firstDayOfWeek
@@ -221,9 +223,9 @@ private fun Legend() {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Tap a day to jump to it", style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
+        Text(stringResource(R.string.hc_tap_a_day_to_jump_to_it_0a3542), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
         Spacer(Modifier.weight(1f))
-        Text("Less", style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
+        Text(stringResource(R.string.hc_less_1cfdf0), style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
         Spacer(Modifier.width(6.dp))
         for (level in 1..4) {
             Box(
@@ -235,7 +237,7 @@ private fun Legend() {
             )
         }
         Spacer(Modifier.width(6.dp))
-        Text("More", style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
+        Text(stringResource(R.string.hc_more_d3da97), style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
     }
 }
 

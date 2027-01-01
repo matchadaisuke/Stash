@@ -1,5 +1,7 @@
 package com.stash.core.ui.selection
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -84,7 +86,7 @@ fun SelectionTopBar(
             IconButton(onClick = onClose) {
                 Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = "Exit selection",
+                    contentDescription = stringResource(R.string.hc_exit_selection_8524fd),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }

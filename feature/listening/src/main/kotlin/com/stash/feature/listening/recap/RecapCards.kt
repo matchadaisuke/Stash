@@ -1,5 +1,7 @@
 package com.stash.feature.listening.recap
 
+import com.stash.feature.listening.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -368,7 +370,7 @@ private fun ColumnScope.GenresCard(card: RecapCard.Genres, colors: CardColors, m
         Spacer(Modifier.height(26.dp))
     }
     Spacer(Modifier.weight(1f))
-    Text("Share of your listening time · Genres from Last.fm", style = RecapType.small, color = RecapInk.tertiary)
+    Text(stringResource(R.string.hc_share_of_your_listening_time_genres_from_66e7ea), style = RecapType.small, color = RecapInk.tertiary)
 }
 
 @Composable
@@ -508,7 +510,7 @@ private fun ColumnScope.QuizCard(
     Spacer(Modifier.weight(0.7f))
     Eyebrow("Quick question", Modifier.rise(appear(mode, 0)))
     Spacer(Modifier.height(8.dp))
-    Text("Which song did you play the most?", style = RecapType.statement, color = RecapInk.primary, modifier = Modifier.rise(appear(mode, 120)))
+    Text(stringResource(R.string.hc_which_song_did_you_play_the_most_bff8b6), style = RecapType.statement, color = RecapInk.primary, modifier = Modifier.rise(appear(mode, 120)))
     Spacer(Modifier.height(24.dp))
     card.options.forEachIndexed { i, song ->
         val correct = i == card.correctIndex
@@ -707,7 +709,7 @@ private fun ColumnScope.StreakCard(card: RecapCard.Streak, colors: CardColors, m
             Text(daySummary(b.plays, b.listenedMs, card.estimated), style = RecapType.body, color = RecapInk.secondary)
             card.busiestSong?.let { s ->
                 Spacer(Modifier.height(18.dp))
-                Text("Most played that day", style = RecapType.small, color = RecapInk.tertiary)
+                Text(stringResource(R.string.hc_most_played_that_day_7ae781), style = RecapType.small, color = RecapInk.tertiary)
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RecapArt(s.art(), 48.dp, RoundedCornerShape(8.dp))
@@ -721,7 +723,7 @@ private fun ColumnScope.StreakCard(card: RecapCard.Streak, colors: CardColors, m
             // The day's song was already an earlier card's hero: the day's top songs as covers.
             if (card.busiestSong == null && card.dayTop.isNotEmpty()) {
                 Spacer(Modifier.height(18.dp))
-                Text("Most played that day", style = RecapType.small, color = RecapInk.tertiary)
+                Text(stringResource(R.string.hc_most_played_that_day_7ae781), style = RecapType.small, color = RecapInk.tertiary)
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     card.dayTop.forEach { s ->
@@ -778,7 +780,7 @@ private fun ColumnScope.SummaryPoster(card: RecapCard.Summary, period: RecapPeri
     Spacer(Modifier.weight(0.5f))
     Text(card.title, style = RecapType.statement.copy(fontSize = 28.sp, lineHeight = 32.sp), color = RecapInk.primary, maxLines = 2)
     Spacer(Modifier.height(14.dp))
-    if (card.estimated) Text("About", style = RecapType.small, color = RecapInk.tertiary)
+    if (card.estimated) Text(stringResource(R.string.hc_about_8f7f4c), style = RecapType.small, color = RecapInk.tertiary)
     Row(verticalAlignment = Alignment.Bottom) {
         Text("%,d".format(value), style = RecapType.big.copy(fontSize = 60.sp, lineHeight = 60.sp), color = colors.accent)
         Spacer(Modifier.width(10.dp))

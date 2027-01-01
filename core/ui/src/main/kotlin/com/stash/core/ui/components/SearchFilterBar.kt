@@ -1,5 +1,7 @@
 package com.stash.core.ui.components
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -78,7 +80,7 @@ fun SearchFilterBar(
                 IconButton(onClick = onClear) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Clear search",
+                        contentDescription = stringResource(R.string.hc_clear_search_998338),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }

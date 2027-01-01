@@ -1,5 +1,7 @@
 package com.stash.feature.search
 
+import com.stash.feature.search.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -135,7 +137,7 @@ fun AlbumHero(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.hc_back_0557fa),
                         tint = MaterialTheme.colorScheme.onSurface,
                     )
                 }
@@ -257,7 +259,7 @@ fun AlbumHero(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.hc_back_0557fa),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }

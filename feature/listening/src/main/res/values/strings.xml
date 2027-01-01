@@ -86,4 +86,29 @@
     <string name="recap_door_eyebrow_watch">Watch your recap</string>
     <!-- What a screen reader says for the Recap card. %1$s is its title ("Your October"), %2$s its line ("11 h · #1 Garden"). -->
     <string name="recap_door_cd">%1$s, %2$s. Opens your recap.</string>
+    <string name="hc_about_8f7f4c">About</string>
+    <string name="hc_back_0557fa">Back</string>
+    <string name="hc_back_to_today_19b182">Back to today</string>
+    <string name="hc_busiest_day_93f0a8">Busiest day</string>
+    <string name="hc_cancel_ea4788">Cancel</string>
+    <string name="hc_close_d3d2e6">Close</string>
+    <string name="hc_history_16d2b3">History</string>
+    <string name="hc_history_is_paused_1a4c80">History is paused</string>
+    <string name="hc_jump_to_a_day_cfc9f7">Jump to a day</string>
+    <string name="hc_less_1cfdf0">Less</string>
+    <string name="hc_more_d3da97">More</string>
+    <string name="hc_most_played_that_day_7ae781">Most played that day</string>
+    <string name="hc_next_month_d0b3a5">Next month</string>
+    <string name="hc_play_this_day_f04563">Play this day</string>
+    <string name="hc_play_your_top_songs_866f1e">Play your top songs</string>
+    <string name="hc_previous_month_31092a">Previous month</string>
+    <string name="hc_remove_1063e3">Remove</string>
+    <string name="hc_remove_this_day_c7d69e">Remove this day</string>
+    <string name="hc_resume_f1cefe">Resume</string>
+    <string name="hc_retry_6327b4">Retry</string>
+    <string name="hc_share_of_your_listening_time_genres_from_66e7ea">Share of your listening time · Genres from Last.fm</string>
+    <string name="hc_tap_a_day_to_jump_to_it_0a3542">Tap a day to jump to it</string>
+    <string name="hc_top_songs_5d824b">Top songs</string>
+    <string name="hc_which_song_did_you_play_the_most_bff8b6">Which song did you play the most?</string>
+    <string name="hc_your_history_starts_here_a0ad22">Your history starts here</string>
 </resources>

@@ -111,7 +111,7 @@ fun LinkImportScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (p.soundCloudSongs?.any { it.preview } == true) {
-                    Text("Previews are marked in your library and cannot be downloaded.", style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.hc_previews_are_marked_in_your_library_and__14bc22), style = MaterialTheme.typography.bodySmall)
                 }
                 if (p.partial) {
                     Spacer(Modifier.height(8.dp))
@@ -135,7 +135,7 @@ fun LinkImportScreen(
                 Spacer(Modifier.height(12.dp))
                 Actions(s, onOpenPlaylist, viewModel::add)
                 if (p.fromList != null && s.added == null && s.progress == null) {
-                    TextButton(onClick = viewModel::openList) { Text("Add the whole playlist instead") }
+                    TextButton(onClick = viewModel::openList) { Text(stringResource(R.string.hc_add_the_whole_playlist_instead_384e59)) }
                 }
                 s.message?.let {
                     Spacer(Modifier.height(8.dp))
@@ -159,7 +159,7 @@ private fun kindWord(kind: LinkKind) = when (kind) {
 private fun DownloadRow(on: Boolean, enabled: Boolean, kind: LinkKind, onChange: (Boolean) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Column(Modifier.weight(1f)) {
-            Text("Download", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            Text(stringResource(R.string.hc_download_801ab2), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
             Text(
                 if (kind == LinkKind.SONG) "Keep songs from links on this phone" else "Keep these songs on this phone",
                 style = MaterialTheme.typography.bodySmall,
@@ -211,7 +211,7 @@ private fun Actions(s: LinkImportUiState.Ready, onOpenPlaylist: (Long) -> Unit, 
                 modifier = Modifier.fillMaxWidth(),
                 contentPadding = PaddingValues(vertical = 12.dp),
                 shape = RoundedCornerShape(12.dp),
-            ) { Text("Open in your library") }
+            ) { Text(stringResource(R.string.hc_open_in_your_library_3313ce)) }
         }
         else -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
             if (!savedAlbum || s.download) Button(
@@ -238,7 +238,7 @@ private fun Actions(s: LinkImportUiState.Ready, onOpenPlaylist: (Long) -> Unit, 
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(vertical = 12.dp),
                     shape = RoundedCornerShape(12.dp),
-                ) { Text("Open") }
+                ) { Text(stringResource(R.string.hc_open_c3bf44)) }
             }
         }
     }

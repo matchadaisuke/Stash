@@ -1,5 +1,7 @@
 package com.stash.feature.listening.ui.charts
 
+import com.stash.feature.listening.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -145,7 +147,7 @@ internal fun ListeningHeatmap(
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Less", style = MaterialTheme.typography.labelSmall, color = labelColor)
+            Text(stringResource(R.string.hc_less_1cfdf0), style = MaterialTheme.typography.labelSmall, color = labelColor)
             Spacer(Modifier.width(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 shades.forEach { shade ->
@@ -153,7 +155,7 @@ internal fun ListeningHeatmap(
                 }
             }
             Spacer(Modifier.width(6.dp))
-            Text("More", style = MaterialTheme.typography.labelSmall, color = labelColor)
+            Text(stringResource(R.string.hc_more_d3da97), style = MaterialTheme.typography.labelSmall, color = labelColor)
         }
     }
     }

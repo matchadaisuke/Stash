@@ -1,5 +1,6 @@
 package com.stash.feature.community
 
+import com.stash.feature.community.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 import android.util.Log
@@ -183,14 +184,14 @@ internal fun PostConfirmSheet(
         properties = sheetBarsFollow(StashTheme.extendedColors.elevatedSurface),
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
-            Text("Post to Community", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.hc_post_to_community_35b21e), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(16.dp))
             when (val s = state) {
                 PostComposerViewModel.UiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                 is PostComposerViewModel.UiState.Problem -> {
                     Text(s.message, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(16.dp))
-                    TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text("OK") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(stringResource(R.string.hc_ok_e0aa02)) }
                 }
                 is PostComposerViewModel.UiState.Ready -> ReadyContent(
                     s,
@@ -242,7 +243,7 @@ private fun ReadyContent(
         OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(40) },
-            label = { Text("Show my name as") },
+            label = { Text(stringResource(R.string.hc_show_my_name_as_f1bfa8)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -274,10 +275,10 @@ private fun ReadyContent(
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
-    if (s.seeMyPosts) TextButton(onClick = onSeeMyPosts) { Text("See my posts") }
+    if (s.seeMyPosts) TextButton(onClick = onSeeMyPosts) { Text(stringResource(R.string.hc_see_my_posts_4d1764)) }
     Spacer(Modifier.height(16.dp))
     Button(onClick = { onPost(name) }, enabled = !s.posting && s.me?.blocked != true, modifier = Modifier.fillMaxWidth()) {
         Text(if (s.posting) "Posting…" else "Post")
     }
-    TextButton(onClick = onDismiss, enabled = !s.posting, modifier = Modifier.fillMaxWidth()) { Text("Cancel") }
+    TextButton(onClick = onDismiss, enabled = !s.posting, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.hc_cancel_ea4788)) }
 }

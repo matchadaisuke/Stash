@@ -1,5 +1,6 @@
 package com.stash.feature.nowplaying
 
+import com.stash.feature.nowplaying.R
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -643,7 +644,7 @@ private fun PinEditor(
             if (pins != NowPlayingAction.DefaultPins) {
                 item(key = "reset") {
                     Box(Modifier.fillMaxWidth().animateItem().padding(top = 8.dp), contentAlignment = Alignment.Center) {
-                        TextButton(onClick = onResetPins) { Text("Reset to Radio and Queue") }
+                        TextButton(onClick = onResetPins) { Text(stringResource(R.string.hc_reset_to_radio_and_queue_4d1f5d)) }
                     }
                 }
             }

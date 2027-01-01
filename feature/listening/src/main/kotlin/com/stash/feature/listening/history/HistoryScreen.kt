@@ -1,5 +1,7 @@
 package com.stash.feature.listening.history
 
+import com.stash.feature.listening.R
+import androidx.compose.ui.res.stringResource
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -336,9 +338,9 @@ fun HistoryScreen(
                 TextButton(onClick = {
                     viewModel.removeDay(day)
                     confirmRemoveDay = null
-                }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                }) { Text(stringResource(R.string.hc_remove_1063e3), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveDay = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmRemoveDay = null }) { Text(stringResource(R.string.hc_cancel_ea4788)) } },
         )
     }
 }
@@ -408,7 +410,7 @@ private fun HistoryTopBar(
         modifier = Modifier.fillMaxWidth().padding(end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.hc_back_0557fa)) }
         Text(
             text = "History",
             style = MaterialTheme.typography.titleLarge,
@@ -422,7 +424,7 @@ private fun HistoryTopBar(
             )
         }
         IconButton(onClick = onOpenCalendar, enabled = calendarEnabled) {
-            Icon(Icons.Rounded.CalendarMonth, contentDescription = "Jump to a day")
+            Icon(Icons.Rounded.CalendarMonth, contentDescription = stringResource(R.string.hc_jump_to_a_day_cfc9f7))
         }
     }
 }
@@ -490,12 +492,12 @@ private fun DayHeader(
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
-                        text = { Text("Play this day") },
+                        text = { Text(stringResource(R.string.hc_play_this_day_f04563)) },
                         leadingIcon = { Icon(Icons.Rounded.PlayArrow, contentDescription = null) },
                         onClick = { menuOpen = false; onPlayDay() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Remove this day") },
+                        text = { Text(stringResource(R.string.hc_remove_this_day_c7d69e)) },
                         leadingIcon = { Icon(Icons.Rounded.DeleteOutline, contentDescription = null) },
                         onClick = { menuOpen = false; onRemoveDay() },
                     )
@@ -527,14 +529,14 @@ private fun PausedCard(onResume: () -> Unit) {
             )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("History is paused", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                Text(stringResource(R.string.hc_history_is_paused_1a4c80), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                 Text(
                     "New listens aren't saved or scrobbled.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            TextButton(onClick = onResume) { Text("Resume") }
+            TextButton(onClick = onResume) { Text(stringResource(R.string.hc_resume_f1cefe)) }
         }
     }
 }
@@ -560,7 +562,7 @@ private fun ColdStartCard() {
                 Icon(Icons.Rounded.History, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.height(14.dp))
-            Text("Your history starts here", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text(stringResource(R.string.hc_your_history_starts_here_a0ad22), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Every song you listen to lands here, newest first. A song counts once you've heard half of it: " +
@@ -596,7 +598,7 @@ private fun LoadMoreFailed(onRetry: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = onRetry) { Text("Retry") }
+        TextButton(onClick = onRetry) { Text(stringResource(R.string.hc_retry_6327b4)) }
     }
 }
 
@@ -623,7 +625,7 @@ private fun BackToToday(onClick: () -> Unit, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(Icons.Rounded.ArrowUpward, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
-            Text("Back to today", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
+            Text(stringResource(R.string.hc_back_to_today_19b182), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
         }
     }
 }

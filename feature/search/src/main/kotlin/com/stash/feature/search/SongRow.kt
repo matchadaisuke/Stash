@@ -1,5 +1,6 @@
 package com.stash.feature.search
 
+import com.stash.feature.search.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -214,7 +215,7 @@ fun SongRow(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Stop,
-                        contentDescription = "Stop preview",
+                        contentDescription = stringResource(R.string.hc_stop_preview_348b70),
                         tint = androidx.compose.ui.graphics.Color.White,
                     )
                 }
@@ -231,7 +232,7 @@ fun SongRow(
                 if (isPlaying) {
                     Icon(
                         imageVector = Icons.Default.GraphicEq,
-                        contentDescription = "Now playing",
+                        contentDescription = stringResource(R.string.hc_now_playing_37089d),
                         modifier = Modifier.size(16.dp),
                         tint = MaterialTheme.colorScheme.primary,
                     )
@@ -292,7 +293,7 @@ fun SongRow(
                 isDownloaded -> {
                     Icon(
                         imageVector = Icons.Default.CheckCircle,
-                        contentDescription = "Downloaded",
+                        contentDescription = stringResource(R.string.hc_downloaded_a6a043),
                         modifier = Modifier.size(24.dp),
                         tint = extendedColors.success,
                     )
@@ -311,7 +312,7 @@ fun SongRow(
                     // it reads as informational rather than alerting.
                     Icon(
                         imageVector = Icons.Outlined.Schedule,
-                        contentDescription = "Waiting to download",
+                        contentDescription = stringResource(R.string.hc_waiting_to_download_9ff9c0),
                         modifier = Modifier.size(24.dp),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -320,7 +321,7 @@ fun SongRow(
                     IconButton(onClick = onDownload) {
                         Icon(
                             imageVector = Icons.Default.Download,
-                            contentDescription = "Download",
+                            contentDescription = stringResource(R.string.hc_download_801ab2),
                             modifier = Modifier.size(24.dp),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -369,7 +370,7 @@ fun SearchTrackMenu(
         IconButton(onClick = { menuOpen = true }, modifier = Modifier.size(40.dp)) {
             Icon(
                 imageVector = Icons.Default.MoreVert,
-                contentDescription = "More actions",
+                contentDescription = stringResource(R.string.hc_more_actions_284716),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -381,19 +382,19 @@ fun SearchTrackMenu(
             )
             if (role.canQueue) {
                 DropdownMenuItem(
-                    text = { Text("Add to queue") },
+                    text = { Text(stringResource(R.string.hc_add_to_queue_ff8e23)) },
                     leadingIcon = { Icon(Icons.Default.PlaylistAdd, contentDescription = null) },
                     onClick = { menuOpen = false; onAddToQueue() },
                 )
             }
             DropdownMenuItem(
-                text = { Text("Add to playlist") },
+                text = { Text(stringResource(R.string.hc_add_to_playlist_19d35f)) },
                 leadingIcon = { Icon(Icons.Default.PlaylistAddCheck, contentDescription = null) },
                 onClick = { menuOpen = false; onAddToPlaylist() },
             )
             if (role == com.stash.core.ui.components.ListenTogetherRole.NONE) {
                 DropdownMenuItem(
-                    text = { Text("Start radio") },
+                    text = { Text(stringResource(R.string.hc_start_radio_349948)) },
                     leadingIcon = { Icon(com.stash.core.ui.icons.RadioSignal.Icon, contentDescription = null) },
                     onClick = { menuOpen = false; onStartRadio() },
                 )

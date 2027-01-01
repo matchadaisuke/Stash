@@ -1,5 +1,6 @@
 package com.stash.feature.listening.stats
 
+import androidx.compose.ui.res.stringResource
 import android.text.format.DateFormat
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -143,7 +144,7 @@ fun ListeningStatsScreen(
             onBack = onBack,
             actions = {
                 IconButton(onClick = { onOpenHistory(null) }) {
-                    Icon(Icons.Rounded.History, contentDescription = "History")
+                    Icon(Icons.Rounded.History, contentDescription = stringResource(R.string.hc_history_16d2b3))
                 }
             },
         )
@@ -522,7 +523,7 @@ private fun TopSongsTitle(onPlay: () -> Unit, onSeeAll: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(start = Gutter, end = Gutter - 4.dp, top = 28.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        StatsTitleText("Top songs", Modifier.weight(1f))
+        StatsTitleText(stringResource(R.string.hc_top_songs_5d824b), Modifier.weight(1f))
         PlayPill(onPlay)
         Spacer(Modifier.width(12.dp))
         Text(
@@ -771,7 +772,7 @@ private fun DaysCard(s: ListeningStatsState, onOpenDay: (Long) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Busiest day", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.hc_busiest_day_93f0a8), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         ListeningLabels.absoluteDay(busiest.day, s.today),
                         style = MaterialTheme.typography.titleSmall,

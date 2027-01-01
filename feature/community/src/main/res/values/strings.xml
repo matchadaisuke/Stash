@@ -250,4 +250,10 @@
     <string name="autolive_from">From</string>
     <string name="autolive_to">To</string>
     <string name="autolive_hours_hint">24-hour times, like 09:00 and 17:30, on this phone\'s clock. An end before the start runs past midnight.</string>
+    <string name="hc_cancel_ea4788">Cancel</string>
+    <string name="hc_ok_e0aa02">OK</string>
+    <string name="hc_post_to_community_35b21e">Post to Community</string>
+    <string name="hc_see_my_posts_4d1764">See my posts</string>
+    <string name="hc_show_my_name_as_f1bfa8">Show my name as</string>
+    <string name="hc_what_are_you_digging_06127a">What are you digging?</string>
 </resources>

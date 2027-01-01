@@ -1,5 +1,7 @@
 package com.stash.core.ui.components
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -262,7 +264,7 @@ private fun TrackListItemRow(
             )
             isPlaying -> Icon(
                 imageVector = Icons.Default.GraphicEq,
-                contentDescription = "Now playing",
+                contentDescription = stringResource(R.string.hc_now_playing_37089d),
                 tint = primaryColor,
                 modifier = Modifier.size(PlayingIconSize),
             )
@@ -283,7 +285,7 @@ private fun TrackListItemRow(
             IconButton(onClick = onMoreClick, modifier = Modifier.size(MoreButtonSize)) {
                 Icon(
                     imageVector = Icons.Default.MoreVert,
-                    contentDescription = "More options",
+                    contentDescription = stringResource(R.string.hc_more_options_4dab36),
                     tint = extendedColors.textTertiary,
                     modifier = Modifier.size(18.dp),
                 )
@@ -297,7 +299,7 @@ private fun AvailabilityTag(downloaded: Boolean) {
     if (!downloaded) return
     Icon(
         imageVector = Icons.Default.DownloadDone,
-        contentDescription = "Downloaded",
+        contentDescription = stringResource(R.string.hc_downloaded_a6a043),
         tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f),
         modifier = Modifier.size(14.dp),
     )

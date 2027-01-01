@@ -1,5 +1,7 @@
 package com.stash.feature.library.share
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -68,7 +70,7 @@ fun ShareMixSheet(
     }
     StashModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Text("Share mix", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.hc_share_mix_925b8a), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
             when (val s = state) {
                 ShareMixUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
@@ -76,10 +78,10 @@ fun ShareMixSheet(
                     var name by rememberSaveable { mutableStateOf(s.defaultName) }
                     var display by rememberSaveable { mutableStateOf(s.displayName.orEmpty()) }
                     var auto by rememberSaveable { mutableStateOf(true) }
-                    OutlinedTextField(name, { name = it.take(100) }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(display, { display = it.take(40) }, label = { Text("Show my name as (optional)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(name, { name = it.take(100) }, label = { Text(stringResource(R.string.hc_name_49ee30)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(display, { display = it.take(40) }, label = { Text(stringResource(R.string.hc_show_my_name_as_optional_f7f860)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Keep it updated for followers", Modifier.weight(1f))
+                        Text(stringResource(R.string.hc_keep_it_updated_for_followers_6a1d2f), Modifier.weight(1f))
                         Switch(checked = auto, onCheckedChange = { auto = it })
                     }
                     s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -87,22 +89,22 @@ fun ShareMixSheet(
                         Text(if (s.working) "Creating link…" else "Create link")
                     }
                     postToCommunity?.let { post ->
-                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) { Text("Post to Community") }
+                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.hc_post_to_community_35b21e)) }
                     }
                 }
                 is ShareMixUiState.Shared -> {
                     Text(s.url, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { sendLink(context, s.name, trackCount, s.url) }) { Text("Share again") }
-                        OutlinedButton(onClick = { copy(context, s.url) }) { Text("Copy link") }
+                        Button(onClick = { sendLink(context, s.name, trackCount, s.url) }) { Text(stringResource(R.string.hc_share_again_0bc896)) }
+                        OutlinedButton(onClick = { copy(context, s.url) }) { Text(stringResource(R.string.hc_copy_link_b75833)) }
                     }
                     postToCommunity?.let { post ->
-                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }) { Text("Post to Community") }
+                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }) { Text(stringResource(R.string.hc_post_to_community_35b21e)) }
                     }
                     if (s.canManage) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Keep it updated for followers", Modifier.weight(1f))
+                            Text(stringResource(R.string.hc_keep_it_updated_for_followers_6a1d2f), Modifier.weight(1f))
                             Switch(checked = s.autoUpdate, onCheckedChange = viewModel::setAutoUpdate)
                         }
                         var confirm by remember { mutableStateOf(false) }
@@ -136,7 +138,7 @@ private fun ExportSection(
     Spacer(Modifier.height(16.dp))
     HorizontalDivider()
     Spacer(Modifier.height(12.dp))
-    Text("Export", style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.hc_export_0095a9), style = MaterialTheme.typography.titleMedium)
     Text(
         "A text file with a song a line, \"Artist - Title\". Other apps and playlist converters can read it.",
         style = MaterialTheme.typography.bodySmall,
@@ -184,7 +186,7 @@ private fun YouTubeMusicExport(playlistId: Long, playlistName: String, trackCoun
         Text(it, color = if (yt.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
     }
     yt.playlistUrl?.let { url ->
-        TextButton(onClick = { openUrl(context, url) }) { Text("Open in YouTube Music") }
+        TextButton(onClick = { openUrl(context, url) }) { Text(stringResource(R.string.hc_open_in_youtube_music_3a4a8a)) }
     }
     if (yt.missing.isNotEmpty()) {
         Spacer(Modifier.height(4.dp))
@@ -193,7 +195,7 @@ private fun YouTubeMusicExport(playlistId: Long, playlistName: String, trackCoun
         if (yt.missing.size > MAX_MISSING_SHOWN) {
             Text("and ${yt.missing.size - MAX_MISSING_SHOWN} more", style = MaterialTheme.typography.bodySmall)
         }
-        TextButton(onClick = { copyList(context, yt.missing) }) { Text("Copy the list") }
+        TextButton(onClick = { copyList(context, yt.missing) }) { Text(stringResource(R.string.hc_copy_the_list_06003a)) }
     }
 }
 
@@ -205,7 +207,7 @@ private fun openUrl(context: Context, url: String) {
 
 private fun copyList(context: Context, lines: List<String>) {
     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
-        .setPrimaryClip(ClipData.newPlainText("Songs not added", lines.joinToString("\n")))
+        .setPrimaryClip(ClipData.newPlainText(stringResource(R.string.hc_songs_not_added_7f0070), lines.joinToString("\n")))
 }
 
 private fun sendLink(context: Context, name: String, count: Int, url: String) {
@@ -214,5 +216,5 @@ private fun sendLink(context: Context, name: String, count: Int, url: String) {
 }
 
 private fun copy(context: Context, url: String) {
-    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("Stash mix", url))
+    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(stringResource(R.string.hc_stash_mix_53f875), url))
 }

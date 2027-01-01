@@ -1,5 +1,7 @@
 package com.stash.feature.library
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -458,7 +460,7 @@ private fun ArtistDetailHeader(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.hc_back_0557fa),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }
@@ -632,7 +634,7 @@ private fun ArtistDetailHeader(
             ) {
                 Icon(
                     imageVector = Icons.Default.Search,
-                    contentDescription = "Filter tracks",
+                    contentDescription = stringResource(R.string.hc_filter_tracks_864796),
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
             }

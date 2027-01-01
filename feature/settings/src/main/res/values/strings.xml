@@ -2098,4 +2098,7 @@
     <string name="tidal_app_open_info">Open App info</string>
     <string name="tidal_app_cd_done">Done</string>
     <string name="tidal_app_cd_todo">Not done yet</string>
+    <string name="hc_owner_server_override_origin_03a10e">Owner server override (origin)</string>
+    <string name="hc_soundcloud_88b992">SoundCloud</string>
+    <string name="hc_stands_in_for_the_signed_config_s_tidal__f2aded">Stands in for the signed config\'s Tidal server. Blank clears it.</string>
 </resources>

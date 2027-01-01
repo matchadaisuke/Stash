@@ -76,7 +76,7 @@ fun JoinSessionScreen(onBack: () -> Unit, onJoined: () -> Unit, viewModel: JoinS
             .padding(horizontal = 24.dp),
     ) {
         IconButton(onClick = onBack, modifier = Modifier.padding(top = 4.dp)) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.hc_back_0557fa))
         }
         AnimatedContent(targetState = state, transitionSpec = { fadeIn(androidx.compose.animation.core.tween(com.stash.core.ui.theme.StashMotion.SCREEN_SWAP_MS)) togetherWith fadeOut(androidx.compose.animation.core.tween(com.stash.core.ui.theme.StashMotion.SCREEN_SWAP_MS)) }, label = "join") { s ->
             when (s) {
@@ -166,7 +166,7 @@ private fun Ready(
                 ) { Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color(0xFF0D0D18).copy(alpha = 0.6f)) }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("NOW PLAYING", style = MaterialTheme.typography.labelSmall, color = muted, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.hc_now_playing_653d01), style = MaterialTheme.typography.labelSmall, color = muted, fontWeight = FontWeight.Bold)
                     Text(t.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(t.artist, style = MaterialTheme.typography.bodySmall, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -177,7 +177,7 @@ private fun Ready(
             OutlinedTextField(
                 value = viewModel.name,
                 onValueChange = viewModel::onNameChange,
-                label = { Text("Show my name as") },
+                label = { Text(stringResource(R.string.hc_show_my_name_as_f1bfa8)) },
                 singleLine = true,
                 enabled = !viewModel.joining,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
@@ -199,7 +199,7 @@ private fun Ready(
                     color = androidx.compose.material3.LocalContentColor.current,
                 )
                 Spacer(Modifier.width(10.dp))
-                Text("Joining…")
+                Text(stringResource(R.string.hc_joining_da0774))
             } else {
                 Text(if (here) "Open the session" else "Join")
             }

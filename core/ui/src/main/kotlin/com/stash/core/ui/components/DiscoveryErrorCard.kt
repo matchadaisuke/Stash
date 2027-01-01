@@ -1,5 +1,7 @@
 package com.stash.core.ui.components
 
+import com.stash.core.ui.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -70,7 +72,7 @@ fun DiscoveryErrorCard(
                 onClick = onRetry,
                 shape = RoundedCornerShape(12.dp),
             ) {
-                Text("Retry")
+                Text(stringResource(R.string.hc_retry_6327b4))
             }
         }
     }

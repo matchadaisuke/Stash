@@ -43,4 +43,16 @@
     <string name="made_playlist_delete_text">Songs you downloaded or liked stay. If you shared the playlist, its link stops working. This can\'t be undone.</string>
     <string name="made_playlist_delete_everywhere">It\'s deleted on all your devices.</string>
     <string name="made_playlist_delete_confirm">Delete</string>
+    <string name="hc_cancel_ea4788">Cancel</string>
+    <string name="hc_clear_search_998338">Clear search</string>
+    <string name="hc_create_a_mix_496b4a">Create a mix</string>
+    <string name="hc_downloaded_a6a043">Downloaded</string>
+    <string name="hc_exit_selection_8524fd">Exit selection</string>
+    <string name="hc_more_options_4dab36">More options</string>
+    <string name="hc_now_playing_37089d">Now playing</string>
+    <string name="hc_playlist_name_feb4a6">Playlist name</string>
+    <string name="hc_preview_31fde7">Preview</string>
+    <string name="hc_remove_1063e3">Remove</string>
+    <string name="hc_retry_6327b4">Retry</string>
+    <string name="hc_save_c9cc8c">Save</string>
 </resources>

@@ -45,7 +45,7 @@ fun SoundCloudAccountCard(viewModel: SoundCloudAccountViewModel = hiltViewModel(
             Text(stringResource(R.string.soundcloud_disconnect)) } },
         dismissButton = { TextButton(onClick = { disconnect = false }) { Text(stringResource(R.string.soundcloud_cancel)) } })
     if (ui.open && !ui.web) AlertDialog(onDismissRequest = viewModel::close,
-        title = { Text("SoundCloud") }, text = {
+        title = { Text(stringResource(R.string.hc_soundcloud_88b992)) }, text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Button(onClick = viewModel::web, enabled = !ui.busy, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.soundcloud_connect))

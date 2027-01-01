@@ -1,5 +1,7 @@
 package com.stash.feature.library.share
 
+import com.stash.feature.library.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -108,7 +110,7 @@ internal fun SharedHeroCover(urls: List<String>, onBack: () -> Unit) {
                 .size(44.dp)
                 .background(Color.Black.copy(alpha = 0.35f), CircleShape),
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.hc_back_0557fa), tint = Color.White)
         }
     }
 }

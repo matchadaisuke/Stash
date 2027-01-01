@@ -295,7 +295,7 @@ private fun LyricsMessage(
         )
         if (onRetry != null) {
             TextButton(onClick = onRetry, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)) {
-                Text("Try again", style = MaterialTheme.typography.labelLarge, color = accent())
+                Text(stringResource(R.string.hc_try_again_f915a9), style = MaterialTheme.typography.labelLarge, color = accent())
             }
         }
     }
@@ -441,7 +441,7 @@ internal fun CompactCover(
     val request = rememberNpArtRequest(artModel)
     AsyncImage(
         model = request,
-        contentDescription = "Album art, back to the cover",
+        contentDescription = stringResource(R.string.hc_album_art_back_to_the_cover_dcd3c4),
         contentScale = ContentScale.Crop,
         error = missingArt,
         fallback = missingArt,
@@ -493,7 +493,7 @@ internal fun LyricsMenuButton(
     Box {
         IconButton(onClick = { open = true }) {
             // Tune, not a second "more": this is the lyrics' own settings, beside the row's ⋮.
-            Icon(Icons.Default.Tune, contentDescription = "Lyrics options", tint = ink, modifier = Modifier.size(24.dp))
+            Icon(Icons.Default.Tune, contentDescription = stringResource(R.string.hc_lyrics_options_b6de04), tint = ink, modifier = Modifier.size(24.dp))
         }
         DropdownMenu(
             expanded = open,
@@ -503,7 +503,7 @@ internal fun LyricsMenuButton(
         ) {
             if (items.offset) {
                 DropdownMenuItem(
-                    text = { Text("Sync offset") },
+                    text = { Text(stringResource(R.string.hc_sync_offset_c6c41a)) },
                     leadingIcon = { Icon(Icons.Default.SyncAlt, contentDescription = null) },
                     trailingIcon = {
                         if (heardOffsetMs != 0L) {
@@ -519,7 +519,7 @@ internal fun LyricsMenuButton(
             }
             // The cover view's lyrics bar: the live line, or a quiet "View lyrics" when off.
             DropdownMenuItem(
-                text = { Text("Live line on cover") },
+                text = { Text(stringResource(R.string.hc_live_line_on_cover_434309)) },
                 leadingIcon = { Icon(Icons.Default.Subtitles, contentDescription = null) },
                 trailingIcon = {
                     com.stash.core.ui.components.StashSwitch(checked = liveEnabled, onCheckedChange = null)
@@ -616,7 +616,7 @@ private fun OffsetAdjustDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Adjust sync") },
+        title = { Text(stringResource(R.string.hc_adjust_sync_9738b4)) },
         text = {
             Column {
                 Text(
@@ -695,7 +695,7 @@ private fun OffsetAdjustDialog(
                         onValueChange = { customText = it },
                         modifier = Modifier.weight(1f),
                         singleLine = true,
-                        label = { Text("Seconds") },
+                        label = { Text(stringResource(R.string.hc_seconds_8f19a8)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     )
                     Spacer(Modifier.width(8.dp))
@@ -707,16 +707,16 @@ private fun OffsetAdjustDialog(
                         val v = customText.replace(',', '.').toFloatOrNull() ?: return@TextButton
                         sliderSeconds = v.coerceIn(-OFFSET_SLIDER_RANGE_S, OFFSET_SLIDER_RANGE_S)
                         apply(v)
-                    }) { Text("Set") }
+                    }) { Text(stringResource(R.string.hc_set_5d5b78)) }
                 }
                 TextButton(onClick = {
                     sliderSeconds = 0f
                     customText = "0.0"
                     apply(0f)
-                }) { Text("Reset to 0") }
+                }) { Text(stringResource(R.string.hc_reset_to_0_315f96)) }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.hc_done_f92965)) } },
     )
 }
 

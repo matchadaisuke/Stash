@@ -48,4 +48,24 @@
          of its artist (the first one credited on a collaboration). -->
     <string name="search_track_view_album">View Album</string>
     <string name="search_track_view_artist">View Artist</string>
+    <string name="hc_add_to_playlist_19d35f">Add to playlist</string>
+    <string name="hc_add_to_queue_ff8e23">Add to queue</string>
+    <string name="hc_back_0557fa">Back</string>
+    <string name="hc_cancel_ea4788">Cancel</string>
+    <string name="hc_clear_dc30bc">Clear</string>
+    <string name="hc_clear_search_998338">Clear search</string>
+    <string name="hc_close_d3d2e6">Close</string>
+    <string name="hc_download_801ab2">Download</string>
+    <string name="hc_download_all_6e3e4c">Download all?</string>
+    <string name="hc_downloaded_a6a043">Downloaded</string>
+    <string name="hc_more_actions_284716">More actions</string>
+    <string name="hc_now_playing_37089d">Now playing</string>
+    <string name="hc_ok_e0aa02">OK</string>
+    <string name="hc_preview_31fde7">Preview</string>
+    <string name="hc_remove_1063e3">Remove</string>
+    <string name="hc_retry_6327b4">Retry</string>
+    <string name="hc_search_133484">Search</string>
+    <string name="hc_start_radio_349948">Start radio</string>
+    <string name="hc_stop_preview_348b70">Stop preview</string>
+    <string name="hc_waiting_to_download_9ff9c0">Waiting to download</string>
 </resources>

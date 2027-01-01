@@ -1,5 +1,7 @@
 package com.stash.feature.search
 
+import com.stash.feature.search.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -91,7 +93,7 @@ internal fun GalleryViewer(photos: List<String>, startIndex: Int, onDismiss: () 
                 onClick = onDismiss,
                 modifier = Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp),
             ) {
-                Icon(Icons.Filled.Close, contentDescription = "Close", tint = Color.White)
+                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.hc_close_d3d2e6), tint = Color.White)
             }
             if (photos.size > 1) {
                 Text(

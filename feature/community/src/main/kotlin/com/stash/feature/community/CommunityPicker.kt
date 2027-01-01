@@ -1,5 +1,6 @@
 package com.stash.feature.community
 
+import com.stash.feature.community.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.pluralStringResource
 import android.util.Log
@@ -96,7 +97,7 @@ internal fun CommunityPicker(onPick: (PostTarget) -> Unit, onDismiss: () -> Unit
         properties = sheetBarsFollow(StashTheme.extendedColors.elevatedSurface),
     ) {
         Column(Modifier.padding(horizontal = 20.dp)) {
-            Text("What are you digging?", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.hc_what_are_you_digging_06127a), style = MaterialTheme.typography.titleLarge)
             Text(
                 "Your playlists and mixes, then recent songs",
                 style = MaterialTheme.typography.bodySmall,
