@@ -66,20 +66,29 @@ jobs:
             echo "Tag $LATEST is already merged."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            # -X ours: on conflicting hunks keep this fork's version.
-            git merge -X ours --no-edit "$LATEST" || true
+            # Upstream wins conflicts, except Japanese resources and this
+            # workflow (restored below). Code files this fork touched for
+            # string-resource migration must not silently drop upstream
+            # changes; if upstream reintroduces hardcoded strings, the
+            # untranslated check records them in the issue.
+            git merge -X theirs --no-edit "$LATEST" || true
             git diff --name-only --diff-filter=U | while read -r f; do
-              git checkout --ours -- "$f"
+              git checkout --theirs -- "$f"
               git add -- "$f"
             done
             if [ -f .git/MERGE_HEAD ]; then
               git commit --no-edit
             fi
-            # Restore Japanese resources exactly as this fork had them,
-            # in case upstream added/changed its own ja files.
+            # Restore Japanese resources and this workflow exactly as this
+            # fork had them.
             while read -r f; do
               git checkout "$PRE" -- "$f"
             done < /tmp/ja-files.txt
+            git checkout "$PRE" -- .github/workflows/sync-upstream.yml .github/i18n/ || true
+            # Re-add fork-only hc_* English entries (hardcoded-string
+            # migration) if the merge dropped them.
+            python3 .github/i18n/check.py readd-hc "$PRE" || true
+            git add -A -- '*/src/*/res/values/strings.xml' '*/*/src/*/res/values/strings.xml' || true
             if ! git diff --cached --quiet; then
               git commit -m "Restore Japanese resources after upstream sync"
             fi
@@ -255,11 +264,10 @@ jobs:
           NUM="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
           if [ "$COUNT" -gt 0 ]; then
             {
-              echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} の時点で、未翻訳の文字列が **${COUNT}件** あります（英語フォールバックで表示されます）。"
+              echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} の時点の日本語リソース点検結果です。未翻訳は英語フォールバックで表示され、リリースは止めません。"
               echo
-              cat /tmp/untranslated-details.md
-              echo
-              echo "翻訳の追加は別途判断します。このIssueは自動更新されます。"
+              cat /tmp/i18n-issue.md
+              echo "翻訳の追加・修正は別途判断します。このIssueは自動更新されます。"
             } > /tmp/issue-body.md
             if [ -n "$NUM" ]; then
               gh issue edit "$NUM" --repo "$GITHUB_REPOSITORY" --body-file /tmp/issue-body.md
@@ -271,4 +279,24 @@ jobs:
             gh issue close "$NUM" --repo "$GITHUB_REPOSITORY" --comment "未翻訳が0件になったため閉じます（上流タグ ${{ steps.sync.outputs.upstream_tag }}）。"
           else
             echo "No untranslated strings; no issue needed."
+          fi
+
+      - name: Record build failure in an issue
+        if: failure() && steps.decide.outputs.release == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="ビルド失敗 (Build failure)"
+          NUM="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITLE\" in:title" --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")"
+          {
+            echo "上流タグ ${{ steps.sync.outputs.upstream_tag }} のビルド／リリースが失敗しました。"
+            echo
+            echo "- 実行: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "- 次回定時実行で再試行されます（同じタグのReleaseが無いため）。"
+          } > /tmp/failure-body.md
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --repo "$GITHUB_REPOSITORY" --body-file /tmp/failure-body.md
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file /tmp/failure-body.md
           fi
