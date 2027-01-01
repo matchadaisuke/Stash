@@ -72,4 +72,16 @@
          up and down arrows move it, OK again leaves it there. The second one is read while the row is picked up. -->
     <string name="tv_reorder_pick_up">Move. Press OK, then up or down</string>
     <string name="tv_reorder_held">Moving. Press OK when it\'s in place</string>
+    <string name="hc_cancel_ea4788">Cancel</string>
+    <string name="hc_clear_search_998338">Clear search</string>
+    <string name="hc_create_a_mix_496b4a">Create a mix</string>
+    <string name="hc_downloaded_a6a043">Downloaded</string>
+    <string name="hc_exit_selection_8524fd">Exit selection</string>
+    <string name="hc_more_options_4dab36">More options</string>
+    <string name="hc_now_playing_37089d">Now playing</string>
+    <string name="hc_playlist_name_feb4a6">Playlist name</string>
+    <string name="hc_preview_31fde7">Preview</string>
+    <string name="hc_remove_1063e3">Remove</string>
+    <string name="hc_retry_6327b4">Retry</string>
+    <string name="hc_save_c9cc8c">Save</string>
 </resources>
