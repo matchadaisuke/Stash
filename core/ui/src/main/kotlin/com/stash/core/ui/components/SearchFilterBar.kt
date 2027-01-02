@@ -26,6 +26,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.stash.core.ui.components.buttons.IconButton
 import com.stash.core.ui.theme.StashTheme
+import androidx.compose.ui.res.stringResource
+import com.stash.core.ui.R
 
 /**
  * A search/filter text field for detail screens.

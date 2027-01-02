@@ -5,6 +5,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.stash.core.ui.components.StashAlertDialog
 import com.stash.core.ui.components.buttons.TextButton
+import androidx.compose.ui.res.stringResource
+import com.stash.core.ui.R
 
 /**
  * The one confirmation every multi-select list (Library Songs/Liked, album, artist, playlist and
